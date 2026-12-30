@@ -58,7 +58,7 @@ export const tdesign: DesignSystem = {
     page(base, 'start-design', 'Começar: design', DesignIdeasRegular, 'Bibliotecas do Figma.'),
     page(base, 'start-develop', 'Começar: código', CodeRegular, 'Instalar e usar em React.'),
     page(visual, 'color', 'Cor', ColorRegular, 'Paletas, papéis e estados.'),
-    page(visual, 'typography', 'Tipografia', TextFontSizeRegular, 'Fontes do sistema e a escala.'),
+    page(visual, 'type-scale', 'Tipografia', TextFontSizeRegular, 'Fontes do sistema e a escala.'),
     page(visual, 'spacing', 'Espaçamento', RulerRegular, 'Base de 8 e medidas.'),
     page(visual, 'layout-pattern', 'Layout', PhoneLaptopRegular, 'Áreas, colunas e telas.'),
     page(visual, 'shapes', 'Formas', ShapeUnionRegular, 'Raios e linhas.'),
