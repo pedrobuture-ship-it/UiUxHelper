@@ -4,6 +4,7 @@ import {
   TextBulletListSquareSearchRegular, TextBulletListTreeRegular, CaretDownRegular, TextboxAlignTopRegular, ArrowSwapRegular, OrganizationRegular,
   ColorRegular, CalendarLtrRegular, FormRegular, ClockRegular, ArrowUploadRegular,
   PersonCircleRegular, AlertBadgeRegular, CalendarMonthRegular, CardUiRegular, ChevronDownUpRegular, CommentRegular, TextBulletListRegular, MailInboxRegular, ImageRegular, ZoomInRegular, AppsListRegular, SpinnerIosRegular,
+  DataBarHorizontalRegular, QrCodeRegular, StarRegular, DocumentOnePageRegular, DataTrendingRegular, SlideMultipleRegular, TableRegular, TagMultipleRegular, TimelineRegular, TooltipQuoteRegular, DropRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
@@ -95,5 +96,17 @@ export const tdesign: DesignSystem = {
     entry(data, 'image-viewer', 'ImageViewer', ZoomInRegular, 'Amplia imagens.'),
     entry(data, 'list', 'List', AppsListRegular, 'Itens de mesma estrutura.'),
     entry(data, 'loading', 'Loading', SpinnerIosRegular, 'Espera em andamento.'),
+    entry(data, 'progress', 'Progress', DataBarHorizontalRegular, 'Andamento de uma tarefa.'),
+    entry(data, 'qrcode', 'QRCode', QrCodeRegular, 'Código para a câmera.'),
+    entry(data, 'rate', 'Rate', StarRegular, 'Nota em estrelas.'),
+    entry(data, 'skeleton', 'Skeleton', DocumentOnePageRegular, 'Molde enquanto carrega.'),
+    entry(data, 'statistic', 'Statistic', DataTrendingRegular, 'Número em destaque.'),
+    entry(data, 'swiper', 'Swiper', SlideMultipleRegular, 'Carrossel.'),
+    entry(data, 'table', 'Table', TableRegular, 'Dados em linhas e colunas.'),
+    entry(data, 'tag', 'Tag', TagMultipleRegular, 'Etiquetas.'),
+    entry(data, 'timeline', 'Timeline', TimelineRegular, 'Acontecimentos no tempo.'),
+    entry(data, 'tooltip', 'Tooltip', TooltipQuoteRegular, 'Dica ao passar o mouse.'),
+    entry(data, 'tree', 'Tree', TextBulletListTreeRegular, 'Conteúdo em níveis.'),
+    entry(data, 'watermark', 'Watermark', DropRegular, 'Marca d’água.'),
   ],
 }
