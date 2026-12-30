@@ -192,6 +192,5 @@ export const cloudscape: DesignSystem = {
     entry(ai, 'prompt-input', 'Prompt input', ComposeRegular, 'Campo para perguntar ou comandar.'),
     entry(ai, 'support-prompt-group', 'Support prompt group', ChatMultipleRegular, 'Sugestões de pergunta prontas.'),
     entry(ai, 'loading-bar', 'Loading bar', ArrowSyncRegular, 'Espera linear, sem duração conhecida.'),
-  // Temporário: só o que já tem arquivo.
-  ].filter((c) => c.load),
+  ],
 }
