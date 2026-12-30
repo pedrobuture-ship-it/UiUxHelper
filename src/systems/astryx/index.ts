@@ -14,7 +14,9 @@ import {
   ChevronDownUpRegular, LineHorizontal1Regular, GridRegular, LayoutColumnTwoRegular, ResizeRegular,
   ArrowSortRegular, LayoutRowTwoRegular, AppsRegular, StackRegular, TextBulletListSquareRegular, ListRegular,
   InfoRegular, TableRegular, TextBulletListTreeRegular, BadgeRegular, MegaphoneRegular, QuestionCircleRegular,
-  DataUsageRegular, SquareHintRegular, SpinnerIosRegular, CircleFilled,
+  DataUsageRegular, SquareHintRegular, SpinnerIosRegular, CircleFilled, WarningRegular, PanelBottomRegular,
+  SearchSquareRegular, WindowNewRegular, PanelRightRegular, ContactCardRegular, FullScreenMaximizeRegular,
+  LayerRegular, TooltipQuoteRegular, AlertRegular, CommentRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
@@ -157,5 +159,16 @@ export const astryx: DesignSystem = {
     entry(status, 'skeleton', 'Skeleton', SquareHintRegular, 'Esboço do conteúdo.'),
     entry(status, 'spinner', 'Spinner', SpinnerIosRegular, 'Espera sem prazo.'),
     entry(status, 'statusdot', 'Status dot', CircleFilled, 'Ponto de estado.'),
+    entry(overlays, 'alertdialog', 'Alert dialog', WarningRegular, 'Confirmar o irreversível.'),
+    entry(overlays, 'bottomsheet', 'Bottom sheet', PanelBottomRegular, 'Folha que sobe.'),
+    entry(overlays, 'commandpalette', 'Command palette', SearchSquareRegular, 'Lançador por teclado.'),
+    entry(overlays, 'dialog', 'Dialog', WindowNewRegular, 'Janela sobre a página.'),
+    entry(overlays, 'drawer', 'Drawer', PanelRightRegular, 'Painel lateral.'),
+    entry(overlays, 'hovercard', 'Hover card', ContactCardRegular, 'Resumo ao apontar.'),
+    entry(overlays, 'lightbox', 'Lightbox', FullScreenMaximizeRegular, 'Mídia em tela cheia.'),
+    entry(overlays, 'overlay', 'Overlay', LayerRegular, 'Sobre uma imagem.'),
+    entry(overlays, 'popover', 'Popover', TooltipQuoteRegular, 'Camada presa a um botão.'),
+    entry(overlays, 'toast', 'Toast', AlertRegular, 'Aviso breve.'),
+    entry(overlays, 'tooltip', 'Tooltip', CommentRegular, 'Dica curta.'),
   ],
 }
