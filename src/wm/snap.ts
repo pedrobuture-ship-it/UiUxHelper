@@ -2,6 +2,10 @@ import type { CSSProperties } from 'react'
 
 /** Parte da área de trabalho onde uma janela encaixa (fora o maximizar). */
 export type Zone = 'left' | 'right' | 'top' | 'bottom' | 'tl' | 'tr' | 'bl' | 'br'
+
+/** O que sobra para as janelas: o painel flutuante fica à esquerda, ou embaixo em telas estreitas (ver styles.css). */
+export const desktopArea = () =>
+  window.innerWidth > 700 ? { w: window.innerWidth - 60, h: window.innerHeight } : { w: window.innerWidth, h: window.innerHeight - 54 }
 export type Snap = 'max' | Zone | null
 
 /** Posição das duas divisórias, de 0 a 1. Vale para todas as janelas encaixadas. */

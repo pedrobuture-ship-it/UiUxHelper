@@ -12,9 +12,9 @@ function Clock() {
     return () => clearInterval(timer)
   }, [])
   return (
-    <time className="clock" dateTime={now.toISOString()}>
+    <time className="clock" dateTime={now.toISOString()} title={now.toLocaleDateString('pt-BR', { dateStyle: 'full' })}>
       <span>{now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</span>
-      <span>{now.toLocaleDateString('pt-BR')}</span>
+      <span>{now.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}</span>
     </time>
   )
 }
@@ -45,6 +45,7 @@ export function Panel({ windows, activeId, describe, dispatch, floating, launche
           return (
             <button
               key={win.id}
+              title={title}
               className={`task${active ? ' active' : ''}${win.minimized ? ' minimized' : ''}`}
               onClick={() => dispatch({ type: active ? 'minimize' : 'focus', id: win.id })}
               onContextMenu={(e) =>

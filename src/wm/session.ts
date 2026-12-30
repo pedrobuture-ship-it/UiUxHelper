@@ -1,5 +1,5 @@
 import { findComponent, systems } from '../systems/registry'
-import { half, type Split } from './snap'
+import { desktopArea, half, type Split } from './snap'
 import type { Target, Win } from './useWindows'
 
 /** As janelas abertas, guardadas no navegador para voltarem ao recarregar. */
@@ -30,14 +30,15 @@ export function loadSession(): Session | null {
       const { x, y, w, h } = win?.rect ?? {}
       if (typeof win?.id !== 'string' || ids.has(win.id) || !isTarget(win.target) || ![x, y, w, h, win.z].every(Number.isFinite)) return []
       ids.add(win.id)
-      const width = clamp(w, 340, window.innerWidth)
-      const height = clamp(h, 240, window.innerHeight)
+      const area = desktopArea()
+      const width = clamp(w, 340, area.w)
+      const height = clamp(h, 240, area.h)
       return [
         {
           id: win.id,
           target: win.target,
           // A tela pode ter encolhido: a janela não volta para fora dela.
-          rect: { x: clamp(x, 80 - width, window.innerWidth - 80), y: clamp(y, 0, window.innerHeight - 100), w: width, h: height },
+          rect: { x: clamp(x, 80 - width, area.w - 80), y: clamp(y, 0, area.h - 100), w: width, h: height },
           snap: snaps.includes(win.snap as string) ? win.snap : null,
           minimized: win.minimized === true,
           z: win.z,

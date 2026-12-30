@@ -1,6 +1,6 @@
 import { useEffect, useReducer, useState } from 'react'
 import { loadSession, saveSession } from './session'
-import { half, type Snap, type Split, type Zone } from './snap'
+import { desktopArea, half, type Snap, type Split, type Zone } from './snap'
 
 export type { Snap } from './snap'
 export type Rect = { x: number; y: number; w: number; h: number }
@@ -44,14 +44,13 @@ const showing = (wins: Win[], target: Target) => wins.find((w) => windowId(w.tar
 
 function initialRect(kind: Target['kind'], count: number): Rect {
   const [w, h] = kind === 'component' ? [900, 640] : [800, 540]
-  const width = Math.min(w, window.innerWidth - 24)
-  // Espaço ocupado pelo painel flutuante, com respiro.
-  const panel = 62
-  const height = Math.min(h, window.innerHeight - panel - 8)
+  const area = desktopArea()
+  const width = Math.min(w, area.w - 24)
+  const height = Math.min(h, area.h - 16)
   const offset = (count % 6) * 30
   return {
-    x: Math.max(12, Math.min((window.innerWidth - width) / 2 + offset, window.innerWidth - width - 12)),
-    y: Math.max(8, Math.min(40 + offset, window.innerHeight - height - panel)),
+    x: Math.max(12, Math.min((area.w - width) / 2 + offset, area.w - width - 12)),
+    y: Math.max(8, Math.min(40 + offset, area.h - height - 8)),
     w: width,
     h: height,
   }

@@ -324,10 +324,25 @@ a.file { color: inherit; text-align: center; text-decoration: none; }
 .launcher footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; padding: 9px 12px; background: #292c30; border-top: 1px solid #3b4045; color: #a1a9b1; }
 .empty { padding: 6px; color: #a1a9b1; }
 
+/* No computador o painel fica em pé, à esquerda, para não se confundir com o do sistema. */
+@media (min-width: 701px) {
+  .shell { --panel: 52px; flex-direction: row; }
+  .panel { order: -1; width: var(--panel); height: auto; flex-direction: column; padding: 6px 0; border-top-color: transparent; border-right-color: #4a4f55; }
+  .panel.floating { margin: 8px 0 8px 8px; border-color: #4a4f55; }
+  .tasks { flex-direction: column; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+  .task { flex: none; justify-content: center; height: 40px; margin: 0 4px; padding: 0; }
+  .task::before { top: 3px; bottom: 3px; left: 0; right: auto; width: 3px; height: auto; }
+  .task > span:not(.tile) { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+  .tray { flex-direction: column; align-items: center; padding: 6px 0; }
+  .clock { padding: 0; }
+  .show-desktop { width: auto; height: 10px; margin: 0 8px; border-left: 0; border-top: 1px solid #4a4f55; }
+  .launcher { top: 8px; bottom: auto; left: calc(var(--panel) + 16px); width: min(440px, calc(100% - var(--panel) - 24px)); height: min(540px, calc(100% - 16px)); }
+}
+
 @media (max-width: 700px) {
   .window { inset: 0 !important; width: auto !important; height: auto !important; border-radius: 0; }
   .handle, .tray, .flyout, .snap-bar, .assist, .divider { display: none; }
-  .task span, .clock span + span { display: none; }
+  .task > span:not(.tile), .clock span + span { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
