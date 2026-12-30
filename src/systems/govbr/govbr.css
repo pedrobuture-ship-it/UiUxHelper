@@ -52,6 +52,21 @@
 .gv-dark .br-tag.interaction-select { --color: var(--color-light); --color-rgb: var(--color-light-rgb); --interactive: var(--interactive-light); color: var(--color-light); }
 .gv-dark .br-skeleton { --interactive-dark: var(--blue-warm-vivid-70); --background-alternative: var(--blue-warm-vivid-80); animation-duration: 1.6s; }
 
+/* O campo continua branco no escuro, então o botão dentro dele usa o azul do tema claro. */
+.gv.gv-dark .br-input input ~ .br-button.br-button { --interactive: var(--interactive-light); --interactive-rgb: var(--interactive-light-rgb); color: var(--interactive-light); }
+
+/* Listas e painéis flutuantes são brancos: dentro deles valem as cores claras. */
+.gv-dark .br-select .br-list,
+.gv-dark .br-select .br-list .br-item {
+  --color: var(--color-light);
+  --color-rgb: var(--color-light-rgb);
+  --background: var(--background-light);
+  --interactive: var(--interactive-light);
+  --interactive-rgb: var(--interactive-light-rgb);
+  background-color: var(--background-light);
+  color: var(--color-light);
+}
+
 /* Fora do fluxo (camada da janela e calendário) a caixa só leva o CSS, sem pintar nada. */
 .overlay-host > .gv,
 .gv.gv-portal { display: contents; }

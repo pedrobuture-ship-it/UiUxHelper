@@ -1,5 +1,5 @@
 import {
-  CursorClickRegular, LineHorizontal1Regular, PersonCircleRegular, PersonRegular, SparkleRegular, SpinnerIosRegular, SquareRegular, TagRegular, TooltipQuoteRegular,
+  ArrowUploadRegular, CalendarLtrRegular, CheckboxCheckedRegular, ChevronDownRegular, CursorClickRegular, LineHorizontal1Regular, ListRegular, PersonCircleRegular, PersonRegular, RadioButtonRegular, SparkleRegular, SpinnerIosRegular, SquareRegular, TagRegular, TextBulletListRegular, TextBulletListTreeRegular, TextboxMoreRegular, TextboxRegular, ToggleRightRegular, TooltipQuoteRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
@@ -39,7 +39,7 @@ export const govbr: DesignSystem = {
     { kind: 'start', name: 'Como começar', url: 'https://www.gov.br/ds/como-comecar/introducao' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://gitlab.com/govbr-ds/bibliotecas/react-components' },
   ],
-  categories: [basics],
+  categories: [basics, forms],
   loadFrame: () => import('./Frame'),
   components: [
     entry(basics, 'button', 'Button', CursorClickRegular, 'Ações, com três níveis de ênfase.'),
@@ -51,5 +51,16 @@ export const govbr: DesignSystem = {
     entry(basics, 'tooltip', 'Tooltip', TooltipQuoteRegular, 'Esclarecimento curto ao passar o mouse.'),
     entry(basics, 'loading', 'Loading', SpinnerIosRegular, 'Indica que o sistema está trabalhando.'),
     entry(basics, 'skeleton', 'Skeleton', SquareRegular, 'Desenho do conteúdo que está carregando.'),
+    entry(forms, 'input', 'Input', TextboxRegular, 'Campo de texto de uma linha.'),
+    entry(forms, 'textarea', 'Textarea', TextboxMoreRegular, 'Texto longo e livre.'),
+    entry(forms, 'checkbox', 'Checkbox', CheckboxCheckedRegular, 'Liga ou desliga uma opção.'),
+    entry(forms, 'checkbox-group', 'Checkbox Group', TextBulletListTreeRegular, 'Várias opções sob um título.'),
+    entry(forms, 'radio', 'Radio', RadioButtonRegular, 'Uma opção que exclui as outras.'),
+    entry(forms, 'radio-group', 'Radio Group', TextBulletListRegular, 'Escolha única a partir de uma lista.'),
+    entry(forms, 'switch', 'Switch', ToggleRightRegular, 'Liga e desliga na hora.'),
+    entry(forms, 'select', 'Select', ChevronDownRegular, 'Lista de seleção com busca.'),
+    entry(forms, 'select-standard', 'Select Standard', ListRegular, 'A lista nativa do navegador.'),
+    entry(forms, 'datetimepicker', 'DateTimePicker', CalendarLtrRegular, 'Data e hora com calendário.'),
+    entry(forms, 'upload', 'Upload', ArrowUploadRegular, 'Envio de arquivos.'),
   ],
 }

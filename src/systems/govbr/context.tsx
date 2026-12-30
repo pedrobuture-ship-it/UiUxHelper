@@ -24,7 +24,6 @@ type WithCalendar = Element & { _flatpickr?: { calendarContainer: HTMLElement } 
 export function DatePicker(props: ComponentProps<typeof BrDateTimePicker>) {
   const box = useRef<HTMLDivElement>(null)
   const portal = useRef<HTMLDivElement>(null)
-  const dark = useContext(GovContext)
 
   useEffect(() => () => portal.current?.remove(), [])
   // Depois de cada desenho: a biblioteca recria o calendário quando algumas props mudam.
@@ -33,7 +32,8 @@ export function DatePicker(props: ComponentProps<typeof BrDateTimePicker>) {
     const calendar = nodes.find((n) => n._flatpickr)?._flatpickr?.calendarContainer
     if (!calendar) return
     portal.current ??= document.createElement('div')
-    portal.current.className = `${themeClass(dark)} gv-portal`
+    // O calendário é um cartão branco nos dois temas.
+    portal.current.className = `${themeClass(false)} gv-portal`
     if (!portal.current.isConnected) document.body.append(portal.current)
     if (calendar.parentElement !== portal.current) portal.current.replaceChildren(calendar)
   })
