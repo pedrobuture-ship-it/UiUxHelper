@@ -93,8 +93,8 @@ const doc: ComponentDoc = {
     example({
       imports: ['ActionBar', 'ActionButton', 'Cell', 'Column', 'Row', 'TableBody', 'TableHeader', 'TableView', 'Text'],
       icons: ['Copy', 'Delete'],
-      extraImports: [useStateImport],
-      setup: [line("const [selected, setSelected] = useState(new Set(['1']))")],
+      extraImports: [useStateImport, "import type { Selection } from '@react-spectrum/s2'"],
+      setup: [line("const [selected, setSelected] = useState<Selection>(new Set(['1']))")],
       body: jsx(
         'TableView',
         [

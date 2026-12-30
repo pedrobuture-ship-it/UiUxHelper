@@ -65,7 +65,7 @@ const doc: ComponentDoc = {
     example({
       imports: ['Button', 'FileTrigger'],
       extraImports: [useStateImport],
-      setup: [line('const [files, setFiles] = useState([])')],
+      setup: [line('const [files, setFiles] = useState<File[]>([])')],
       body: jsx(
         'FileTrigger',
         [
