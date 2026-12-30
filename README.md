@@ -102,6 +102,16 @@ Cada `Frame` e componente é carregado sob demanda, então uma empresa nova não
 - Os ícones de produtos e o logotipo da Adobe que vêm nos pacotes (inclusive no `PixelLoader`) não são exibidos: são marcas registradas. O `aiDisclaimer` dos exemplos é texto próprio, sem o link da Adobe.
 - A documentação citada é a de `spectrum.adobe.com` e `react-spectrum.adobe.com`, resumida com palavras próprias.
 
+## Particularidades do Ant Design
+
+- A pasta usa o `antd` 6, o `@ant-design/icons` e o `dayjs`. Ant Design Pro, ProComponents, X, Charts e Mobile são outros pacotes e não entraram; nem o que o `antd` marca como descontinuado (`List`, que deu lugar ao `Listy`, `BackTop` e `Dropdown.Button`).
+- Os estilos são gerados em execução (CSS-in-JS), com classes `ant-`. As regras de lista, tabela, link e título de `styles.css` deixam essas classes de fora: ao criar uma regra em `.page` ou `.usage`, faça o mesmo.
+- Menus, dicas, diálogos e avisos são levados para dentro da janela pelo `getPopupContainer` do `ConfigProvider` (`antd/Frame.tsx`). O `Tour` não o lê e mede o alvo em coordenadas da tela: o exemplo o monta numa caixa dentro da janela que coincide com a tela (`antd/components/tour.tsx`).
+- As páginas de fundamentos leem os valores dos tokens do pacote (`theme.getDesignToken` e `theme.useToken`), nos temas claro, escuro e compacto.
+- Em `pt_BR` o `DatePicker` mostra `AAAA-MM-DD`; para `DD/MM/AAAA`, passe `format`.
+- O logotipo do Ant Design e os ícones de marcas que vêm no `@ant-design/icons` não são exibidos, e as ilustrações da documentação não foram copiadas. As imagens dos exemplos são SVG próprios (`antd/art.ts`), e o texto usa a fonte do sistema.
+- A documentação do `antd` não tem um guia de acessibilidade à parte: a página reúne o que aparece nas especificações e diz o que ficou de fora.
+
 Um erro em um componente fica só na janela dele (`src/apps/Boundary.tsx`).
 
 ## Janelas, menus e pastas
