@@ -1,12 +1,14 @@
 import {
   SpacebarRegular, ColumnDoubleCompareRegular, ColumnTripleRegular, CursorClickRegular, IconsRegular, LayoutColumnTwoRegular, LineHorizontal1Regular, AddCircleRegular, ArrowAutofitWidthRegular, TableSimpleRegular, TextFontSizeRegular,
   LinkRegular, ChevronRightRegular, ChevronDownRegular, NavigationRegular, MoreHorizontalRegular, StepsRegular, TabDesktopRegular,
+  TextBulletListSquareSearchRegular, TextBulletListTreeRegular, CheckboxCheckedRegular, ColorRegular, CalendarLtrRegular, ClipboardTextEditRegular, TextboxRegular, NumberSymbolRegular, ClockRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
 const general = 'Geral'
 const layout = 'Leiaute'
 const navigation = 'Navegação'
+const entryData = 'Entrada de dados'
 
 type Load = ComponentEntry['load']
 const modules = import.meta.glob<Awaited<ReturnType<Load>>>(['./components/*.tsx', './pages/*.tsx'])
@@ -35,7 +37,7 @@ export const antd: DesignSystem = {
     { kind: 'start', name: 'Começar com React', url: 'https://ant.design/docs/react/introduce/' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/ant-design/ant-design' },
   ],
-  categories: [general, layout, navigation],
+  categories: [general, layout, navigation, entryData],
   loadFrame: () => import('./Frame'),
   components: [
     entry(general, 'button', 'Button', CursorClickRegular, 'Dispara uma ação, em cinco níveis de ênfase.'),
@@ -56,5 +58,14 @@ export const antd: DesignSystem = {
     entry(navigation, 'pagination', 'Pagination', MoreHorizontalRegular, 'Divide uma lista em páginas.'),
     entry(navigation, 'steps', 'Steps', StepsRegular, 'Etapas de uma tarefa em ordem.'),
     entry(navigation, 'tabs', 'Tabs', TabDesktopRegular, 'Alterna partes do mesmo assunto.'),
+    entry(entryData, 'auto-complete', 'AutoComplete', TextBulletListSquareSearchRegular, 'Texto livre com sugestões.'),
+    entry(entryData, 'cascader', 'Cascader', TextBulletListTreeRegular, 'Escolha em níveis encadeados.'),
+    entry(entryData, 'checkbox', 'Checkbox', CheckboxCheckedRegular, 'Marca uma ou várias opções.'),
+    entry(entryData, 'color-picker', 'ColorPicker', ColorRegular, 'Escolha livre de cor.'),
+    entry(entryData, 'date-picker', 'DatePicker', CalendarLtrRegular, 'Data ou período num calendário.'),
+    entry(entryData, 'form', 'Form', ClipboardTextEditRegular, 'Valores, validação e erros.'),
+    entry(entryData, 'input', 'Input', TextboxRegular, 'Campo de texto e variações.'),
+    entry(entryData, 'input-number', 'InputNumber', NumberSymbolRegular, 'Quantidades com limites e passo.'),
+    entry(entryData, 'time-picker', 'TimePicker', ClockRegular, 'Escolha de horário.'),
   ],
 }
