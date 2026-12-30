@@ -1,4 +1,5 @@
 import '@cloudscape-design/global-styles/index.css'
+import Box from '@cloudscape-design/components/box'
 import { I18nProvider } from '@cloudscape-design/components/i18n'
 import messages from '@cloudscape-design/components/i18n/messages/all.pt-BR'
 import * as t from '@cloudscape-design/design-tokens'
@@ -36,6 +37,8 @@ export default function CloudscapeFrame({ dark, children }: { dark: boolean; chi
     <CloudscapeContext.Provider value={dark}>
       <div className={themeClass(dark)}>
         <I18nProvider locale="pt-BR" messages={[messages]}>
+          {/* O tema (as variáveis dos tokens) só vem junto de um componente, e uma página pode não usar nenhum. */}
+          <Box display="none" />
           <div className="stage-frame" style={style}>
             {children}
           </div>
