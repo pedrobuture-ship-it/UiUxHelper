@@ -135,6 +135,7 @@ Cada `Frame` e componente é carregado sob demanda, então uma empresa nova não
 - O componente genérico `Icon`/`IconFont` baixa desenhos de um CDN: importe cada ícone pelo nome. Os ícones de logotipos não são exibidos.
 - A pilha de fontes do pacote não termina numa família genérica; `tdesign.css` acrescenta `sans-serif`.
 - As páginas de fundamentos leem os tokens do CSS do pacote (`tdesign/tokens.ts`). O TDesign não tem guia de escrita nem de acessibilidade: as páginas dizem isso e reúnem só o que as diretrizes afirmam.
+- No `npm run dev`, o `Tree` do pacote emite o aviso do React “state update on a component that hasn't mounted yet”: vem de dentro da biblioteca e não aparece na versão publicada.
 - Sem logotipo da Tencent nem do TDesign.
 
 Um erro em um componente fica só na janela dele (`src/apps/Boundary.tsx`).

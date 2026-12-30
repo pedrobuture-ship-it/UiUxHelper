@@ -1,4 +1,4 @@
-import { Avatar, Button, Comment, type CommentProps } from 'tdesign-react'
+import { Avatar, Comment, type CommentProps } from 'tdesign-react'
 import { ChatIcon, ThumbUpIcon } from 'tdesign-icons-react'
 import { useState } from 'react'
 import { jsx, line, propTable, raw } from '../../code'
@@ -10,7 +10,12 @@ import { example, icons, lines } from '../kit'
 function Demo({ values: v }: { values: Values }) {
   const [likes, setLikes] = useState(2)
   return (
-    <div className="td-full" style={{ maxWidth: 420, margin: '0 auto' }}>
+    <div
+      className="td-full"
+      style={{ maxWidth: 420, margin: '0 auto' }}
+      // O Comment já embrulha cada ação num Button: o clique (e o Enter) chega nele.
+      onClick={(e) => (e.target as Element).closest('button')?.querySelector('[data-like]') && setLikes(likes + 1)}
+    >
       <Comment
         avatar={v.avatar ? <Avatar>BR</Avatar> : undefined}
         author="Bruno Reis"
@@ -20,12 +25,12 @@ function Demo({ values: v }: { values: Values }) {
         actions={
           v.actions
             ? [
-                <Button key="like" variant="text" size="small" theme="default" icon={<ThumbUpIcon />} onClick={() => setLikes(likes + 1)} aria-label="Curtir">
-                  {likes}
-                </Button>,
-                <Button key="reply" variant="text" size="small" theme="default" icon={<ChatIcon />}>
-                  Responder
-                </Button>,
+                <span key="like" data-like className="row" style={{ gap: 4 }}>
+                  <ThumbUpIcon /> Curtir · {likes}
+                </span>,
+                <span key="reply" className="row" style={{ gap: 4 }}>
+                  <ChatIcon /> Responder
+                </span>,
               ]
             : undefined
         }
@@ -59,7 +64,7 @@ const doc: ComponentDoc = {
   ),
   code: (v) =>
     example({
-      imports: ['Comment', ...(v.avatar ? ['Avatar'] : []), ...(v.actions ? ['Button'] : [])],
+      imports: ['Comment', ...(v.avatar ? ['Avatar'] : [])],
       extraImports: [icons(!!v.actions && 'ThumbUpIcon', !!v.actions && 'ChatIcon')],
       body: jsx('Comment', [
         raw('avatar', v.avatar, 'avatar={<Avatar>BR</Avatar>}'),
@@ -70,8 +75,9 @@ const doc: ComponentDoc = {
         ...(v.actions
           ? lines(
               ['actions={[', 'actions'],
-              ['  <Button key="like" variant="text" size="small" icon={<ThumbUpIcon />} aria-label="Curtir">2</Button>,', 'actions'],
-              ['  <Button key="reply" variant="text" size="small" icon={<ChatIcon />}>Responder</Button>,', 'actions'],
+              ['  // o Comment já põe cada item dentro de um Button', 'actions'],
+              ['  <span key="like"><ThumbUpIcon /> Curtir</span>,', 'actions'],
+              ['  <span key="reply"><ChatIcon /> Responder</span>,', 'actions'],
               [']}', 'actions'],
             )
           : []),
@@ -83,7 +89,7 @@ const doc: ComponentDoc = {
     { name: 'avatar', type: 'TNode', default: '—', description: 'Imagem de quem escreveu.' },
     { name: 'datetime', type: 'TNode', default: '—', description: 'Quando.' },
     { name: 'content', type: 'TNode', default: '—', description: 'O comentário.' },
-    { name: 'actions', type: 'TNode[]', default: '—', description: 'Curtir, responder etc.' },
+    { name: 'actions', type: 'TNode[]', default: '—', description: 'Curtir, responder etc. Cada item vai dentro de um Button: passe só o conteúdo.' },
     { name: 'quote', type: 'TNode', default: '—', description: 'Trecho citado.' },
     { name: 'reply', type: 'TNode', default: '—', description: 'Respostas abaixo.' },
   ]),
