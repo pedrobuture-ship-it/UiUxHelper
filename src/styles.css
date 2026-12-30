@@ -348,7 +348,7 @@ a.file { color: inherit; text-align: center; text-decoration: none; }
 .page h4 { margin: 14px 0 6px; font-size: 13px; }
 .page a:where(:not([class*='ButtonBase'], [data-baseweb])) { color: var(--colorBrandForegroundLink); }
 .page code { font: 12px ui-monospace, monospace; }
-.page ul { display: flex; flex-direction: column; gap: 4px; }
+.page ul:where(:not([class*='awsui'])) { display: flex; flex-direction: column; gap: 4px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
 .info { display: flex; flex-direction: column; gap: 4px; padding: 12px; border: 1px solid var(--colorNeutralStroke2); border-radius: 6px; background: var(--colorNeutralBackground2); }
 .table-scroll { overflow-x: auto; }
@@ -397,4 +397,4 @@ a.file { color: inherit; text-align: center; text-decoration: none; }
 .chip { display: inline-block; width: 12px; height: 12px; margin-right: 5px; vertical-align: -1px; border: 1px solid var(--colorNeutralStroke1); border-radius: 3px; }
 .page td .copy.bar { padding: 0; }
 .page td .bar code:first-of-type { min-width: 0; white-space: nowrap; }
-.page ol { display: flex; flex-direction: column; gap: 4px; margin: 0; padding-left: 20px; }
+.page ol:where(:not([class*='awsui'])) { display: flex; flex-direction: column; gap: 4px; margin: 0; padding-left: 20px; }
