@@ -28,13 +28,16 @@ function Page() {
       <Section title="Grade">
         <Range label="Largura de cada bloco (colunas)" value={span} min={4} max={24} step={2} onChange={setSpan} />
         <Range label="Calha" value={gutter} min={0} max={48} step={8} unit="px" onChange={setGutter} />
-        <Row gutter={[gutter, gutter]}>
-          {Array.from({ length: 6 }, (_, i) => (
-            <Col key={i} span={span}>
-              <div style={block}>{span}</div>
-            </Col>
-          ))}
-        </Row>
+        {/* A calha é margem negativa no Row: o recuo igual impede a rolagem lateral da página. */}
+        <div style={{ paddingInline: gutter / 2 }}>
+          <Row gutter={[gutter, gutter]}>
+            {Array.from({ length: 6 }, (_, i) => (
+              <Col key={i} span={span}>
+                <div style={block}>{span}</div>
+              </Col>
+            ))}
+          </Row>
+        </div>
       </Section>
 
       <Section title="Cortes de tela">
