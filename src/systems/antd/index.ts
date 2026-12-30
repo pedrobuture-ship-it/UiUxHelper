@@ -9,6 +9,7 @@ import {
   PinRegular, AppGenericRegular, BorderOutsideRegular, SettingsRegular,
   HeartRegular, LightbulbRegular, BracesRegular, AccessibilityRegular, DesignIdeasRegular, CodeRegular,
   ColorFillRegular, WeatherMoonRegular, TextGrammarCheckmarkRegular, RulerRegular, PhoneLaptopRegular, ShapeUnionRegular, LayerDiagonalRegular, ShapesRegular, PlayCircleRegular, DrawImageRegular, CursorHoverRegular,
+  DocumentEditRegular, ControlButtonRegular, NumberRowRegular, KeyboardRegular, FormRegular, ContentViewRegular, TextBulletListRegular, MapRegular, MegaphoneLoudRegular, HourglassRegular, SquareRegular, ErrorCircleRegular, WindowRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
@@ -21,6 +22,7 @@ const feedback = 'Avisos e retorno'
 const other = 'Outros'
 const base = 'Fundamentos · Base'
 const visual = 'Fundamentos · Visual'
+const experience = 'Fundamentos · Conteúdo e experiência'
 
 type Load = ComponentEntry['load']
 const modules = import.meta.glob<Awaited<ReturnType<Load>>>(['./components/*.tsx', './pages/*.tsx'])
@@ -50,7 +52,7 @@ export const antd: DesignSystem = {
     { kind: 'start', name: 'Começar com React', url: 'https://ant.design/docs/react/introduce/' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/ant-design/ant-design' },
   ],
-  categories: [base, visual, general, layout, navigation, entryData, display, feedback, other],
+  categories: [base, visual, experience, general, layout, navigation, entryData, display, feedback, other],
   loadFrame: () => import('./Frame'),
   components: [
     page(base, 'principles', 'Valores', HeartRegular, 'Os quatro critérios de decisão.'),
@@ -70,6 +72,19 @@ export const antd: DesignSystem = {
     page(visual, 'motion', 'Movimento', PlayCircleRegular, 'Durações e curvas.'),
     page(visual, 'illustration', 'Ilustração', DrawImageRegular, 'HiTu e o que vem no pacote.'),
     page(visual, 'states', 'Estados', CursorHoverRegular, 'Mouse, foco, erro e desativado.'),
+    page(experience, 'content', 'Escrita', DocumentEditRegular, 'Tom, clareza e pontuação.'),
+    page(experience, 'buttons', 'Botões', ControlButtonRegular, 'Ênfase, ordem e rótulo.'),
+    page(experience, 'data-format', 'Formato de dados', NumberRowRegular, 'Números, datas e dados ocultos.'),
+    page(experience, 'data-entry', 'Entrada de dados', KeyboardRegular, 'Qual controle usar.'),
+    page(experience, 'forms', 'Formulários', FormRegular, 'Páginas de preenchimento.'),
+    page(experience, 'data-display', 'Exibição de dados', ContentViewRegular, 'Do resumo ao detalhe.'),
+    page(experience, 'data-list', 'Listas', TextBulletListRegular, 'Achar, carregar e agir.'),
+    page(experience, 'navigation-pattern', 'Padrões de navegação', MapRegular, 'Onde estou e para onde vou.'),
+    page(experience, 'feedback-pattern', 'Retorno', MegaphoneLoudRegular, 'Que aviso usar.'),
+    page(experience, 'loading-pattern', 'Carregamento', HourglassRegular, 'Esperas curtas e longas.'),
+    page(experience, 'emptystates', 'Estado vazio', SquareRegular, 'Explicar e apontar a saída.'),
+    page(experience, 'exceptions', 'Resultado e erro', ErrorCircleRegular, 'Desfechos, 403, 404 e 500.'),
+    page(experience, 'page-templates', 'Modelos de página', WindowRegular, 'Padrões que se repetem.'),
     entry(general, 'button', 'Button', CursorClickRegular, 'Dispara uma ação, em cinco níveis de ênfase.'),
     entry(general, 'float-button', 'FloatButton', AddCircleRegular, 'Botão que flutua sobre a página.'),
     entry(general, 'icon', 'Icon', IconsRegular, 'Ícones SVG em três estilos.'),
