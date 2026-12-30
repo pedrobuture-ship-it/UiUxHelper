@@ -45,3 +45,9 @@
 /* O React Aria mede o espaço livre pela tela; aqui o limite é a janela do visualizador. Listas longas rolam. */
 .overlay-host:has(> .sp-portal) { container-type: size; }
 .sp-portal [data-placement] :is([role='listbox'], [role='menu']) { max-height: 45cqh; }
+
+/* Amostras de tipografia e a peça da página de movimento. */
+.sp-type { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
+.sp-type > div { display: grid; grid-template-columns: 90px minmax(0, 1fr); align-items: baseline; gap: 12px; }
+.sp-type p { overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { .sp-motion { transition: none !important; } }

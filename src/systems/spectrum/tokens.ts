@@ -21,3 +21,17 @@ export function token(name: string, theme: Theme = 'light', scale: Scale = 'desk
 }
 
 export const px = (name: string, scale: Scale = 'desktop') => parseFloat(token(name, 'light', scale))
+
+interface Layer {
+  x: string
+  y: string
+  blur: string
+  spread: string
+  color: string
+}
+
+/** Uma sombra do Spectrum tem três camadas; devolve o valor pronto para box-shadow. */
+export function shadow(name: string, theme: Theme) {
+  const layers = (data as unknown as Record<string, { ref: Layer[] }>)[name].ref
+  return layers.map((l) => `${l.x} ${l.y} ${l.blur} ${l.spread} ${token(l.color.slice(1, -1), theme)}`).join(', ')
+}

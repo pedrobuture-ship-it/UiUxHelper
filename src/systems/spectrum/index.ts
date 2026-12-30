@@ -1,11 +1,12 @@
 import {
-  AccessibilityRegular, AlertRegular, AppsRegular, ArrowAutofitWidthRegular, ArrowBidirectionalLeftRightRegular, ArrowDownloadRegular, ArrowSyncRegular, ArrowUploadRegular, AttachRegular, BookOpenRegular, BracesRegular, ButtonRegular, CalendarAddRegular, CalendarEditRegular, CalendarLtrRegular, CalendarMonthRegular, CalendarWeekNumbersRegular, ChatRegular, CheckboxCheckedRegular, ChevronCircleDownRegular, ChevronDownRegular, ChevronDownUpRegular, ChevronRightRegular, CircleRegular, CircleSmallRegular, ClockRegular, CodeRegular, ColumnTripleRegular, CommentRegular, CompassNorthwestRegular, CursorClickRegular, DesignIdeasRegular, DismissRegular, DocumentRegular, FlashRegular, FormRegular, FullScreenMaximizeRegular, GaugeRegular, GlobeRegular, GridDotsRegular, GridRegular, GroupRegular, IconsRegular, ImageRegular, InfoRegular, LightbulbFilamentRegular, LineHorizontal1Regular, LineHorizontal3Regular, LinkRegular, LinkSquareRegular, ListRegular, MoreHorizontalRegular, NavigationRegular, NumberCircle1Regular, NumberSymbolRegular, NumberSymbolSquareRegular, OptionsRegular, PaintBrushRegular, PanelBottomRegular, PanelLeftContractRegular, PanelLeftRegular, PeopleRegular, PersonChatRegular, PersonRegular, QuestionCircleRegular, RadioButtonRegular, RibbonRegular, SearchRegular, SearchSparkleRegular, SendRegular, SettingsRegular, ShapesRegular, SparkleRegular, SpinnerIosRegular, SquareHintRegular, SquareRegular, SquareShadowRegular, TabDesktopRegular, TableRegular, TagMultipleRegular, TagRegular, TextBoldRegular, TextBulletListSquareSearchRegular, TextBulletListTreeRegular, TextParagraphRegular, TextboxMoreRegular, TextboxRegular, ThumbLikeRegular, ToggleLeftRegular, ToggleRightRegular, TooltipQuoteRegular, WarningRegular, WindowNewRegular, WindowRegular,
+  AccessibilityRegular, AlertRegular, AppsRegular, ArrowAutofitWidthRegular, ArrowBidirectionalLeftRightRegular, ArrowDownloadRegular, ArrowSyncRegular, ArrowUploadRegular, AttachRegular, BookOpenRegular, BracesRegular, ButtonRegular, CalendarAddRegular, CalendarEditRegular, CalendarLtrRegular, CalendarMonthRegular, CalendarWeekNumbersRegular, ChatRegular, CheckboxCheckedRegular, ChevronCircleDownRegular, ChevronDownRegular, ChevronDownUpRegular, ChevronRightRegular, CircleRegular, CircleSmallRegular, ClockRegular, CodeRegular, ColorRegular, ColumnTripleRegular, CommentRegular, CompassNorthwestRegular, CursorClickRegular, CursorHoverRegular, DesignIdeasRegular, DismissRegular, DocumentRegular, FlashRegular, FormRegular, FullScreenMaximizeRegular, GaugeRegular, GlobeRegular, GridDotsRegular, GridRegular, GroupRegular, IconsRegular, ImageRegular, InfoRegular, LayerDiagonalRegular, LightbulbFilamentRegular, LineHorizontal1Regular, LineHorizontal3Regular, LinkRegular, LinkSquareRegular, ListRegular, MoreHorizontalRegular, NavigationRegular, NumberCircle1Regular, NumberSymbolRegular, NumberSymbolSquareRegular, OptionsRegular, PaintBrushRegular, PanelBottomRegular, PanelLeftContractRegular, PanelLeftRegular, PeopleRegular, PersonChatRegular, PersonRegular, PhoneLaptopRegular, PlayCircleRegular, QuestionCircleRegular, RadioButtonRegular, RibbonRegular, RulerRegular, SearchRegular, SearchSparkleRegular, SendRegular, SettingsRegular, ShapeUnionRegular, ShapesRegular, SparkleRegular, SpinnerIosRegular, SquareHintRegular, SquareRegular, SquareShadowRegular, TabDesktopRegular, TableRegular, TagMultipleRegular, TagRegular, TextBoldRegular, TextBulletListSquareSearchRegular, TextBulletListTreeRegular, TextFontSizeRegular, TextParagraphRegular, TextboxMoreRegular, TextboxRegular, ThumbLikeRegular, ToggleLeftRegular, ToggleRightRegular, TooltipQuoteRegular, WarningRegular, WindowNewRegular, WindowRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 // A ordem das camadas do CSS da biblioteca precisa vir antes de qualquer componente.
 import './layers.css'
 
 const principios = 'Fundamentos · Base'
+const visual = 'Fundamentos · Visual'
 const acoes = 'Ações'
 const formularios = 'Formulários'
 const datas = 'Datas e horas'
@@ -48,7 +49,7 @@ export const spectrum: DesignSystem = {
     { kind: 'start', name: 'Instalação', url: 'https://react-spectrum.adobe.com/getting-started' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/adobe/react-spectrum' },
   ],
-  categories: [principios, acoes, formularios, datas, cor, navegacao, conteudo, status, sobreposicao, ia, utilitarios],
+  categories: [principios, visual, acoes, formularios, datas, cor, navegacao, conteudo, status, sobreposicao, ia, utilitarios],
   loadFrame: () => import('./Frame'),
   components: [
     page(principios, 'principles', 'Princípios', CompassNorthwestRegular, 'Racional, humano e focado.'),
@@ -58,6 +59,16 @@ export const spectrum: DesignSystem = {
     page(principios, 'internationalization', 'Internacionalização', GlobeRegular, 'Idiomas, formatos e direção.'),
     page(principios, 'start-design', 'Começar: design', DesignIdeasRegular, 'Por onde começar a desenhar.'),
     page(principios, 'start-develop', 'Começar: código', CodeRegular, 'Instalar e usar em React.'),
+    page(visual, 'color', 'Cor', ColorRegular, 'Paletas, fundos e papéis.'),
+    page(visual, 'typography', 'Tipografia', TextFontSizeRegular, 'Famílias, escala e estilos.'),
+    page(visual, 'spacing', 'Espaçamento', RulerRegular, 'A escala e quando usar cada passo.'),
+    page(visual, 'layout', 'Leiaute', PhoneLaptopRegular, 'Quadro do aplicativo e contêineres.'),
+    page(visual, 'shapes', 'Cantos e bordas', ShapeUnionRegular, 'Arredondamento e espessura.'),
+    page(visual, 'elevation', 'Elevação e camadas', LayerDiagonalRegular, 'Fundos, camadas e sombras.'),
+    page(visual, 'iconography', 'Iconografia', IconsRegular, 'Ícones de trabalho e de interface.'),
+    page(visual, 'illustration', 'Ilustração', ImageRegular, 'Quando e como ilustrar.'),
+    page(visual, 'motion', 'Movimento', PlayCircleRegular, 'Para que serve animar.'),
+    page(visual, 'states', 'Estados', CursorHoverRegular, 'Passar, apertar, focar e desativar.'),
     entry(acoes, 'button', 'Button', CursorClickRegular, 'Ações, com quatro níveis de ênfase e variantes especiais.'),
     entry(acoes, 'linkbutton', 'LinkButton', LinkSquareRegular, 'Um link com aparência de botão.'),
     entry(acoes, 'actionbutton', 'ActionButton', FlashRegular, 'Botão das tarefas do dia a dia.'),
