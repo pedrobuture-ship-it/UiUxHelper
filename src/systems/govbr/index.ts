@@ -1,5 +1,5 @@
 import {
-  AlertRegular, ArrowRightRegular, ArrowUploadRegular, CalendarLtrRegular, CheckboxCheckedRegular, ChevronDownRegular, ChevronDownUpRegular, ChevronRightRegular, ColumnTripleRegular, ContentViewRegular, CursorClickRegular, InfoRegular, LineHorizontal1Regular, ListRegular, MoreHorizontalRegular, NavigationRegular, PanelBottomRegular, PersonCircleRegular, PersonRegular, RadioButtonRegular, ShapesRegular, SparkleRegular, SpinnerIosRegular, SquareRegular, SquareShadowRegular, StepsRegular, TabDesktopRegular, TableRegular, TagRegular, TextBulletListRegular, TextBulletListSquareSearchRegular, TextBulletListTreeRegular, TextDirectionHorizontalRightRegular, TextboxMoreRegular, TextboxRegular, ToggleRightRegular, TooltipQuoteRegular, WindowHeaderHorizontalRegular, WindowRegular,
+  AccessibilityRegular, AlertRegular, ArrowRightRegular, ArrowUploadRegular, BracesRegular, CalendarLtrRegular, CheckboxCheckedRegular, ChevronDownRegular, ChevronDownUpRegular, ChevronRightRegular, ClipboardTextEditRegular, CodeRegular, ColorRegular, ColumnTripleRegular, CompassNorthwestRegular, ContentViewRegular, CursorClickRegular, CursorHoverRegular, DesignIdeasRegular, HourglassRegular, IconsRegular, ImageRegular, InfoRegular, LayerDiagonalRegular, LightbulbRegular, LineHorizontal1Regular, ListRegular, MegaphoneLoudRegular, MoreHorizontalRegular, NavigationRegular, PanelBottomRegular, PersonCircleRegular, PersonRegular, PhoneLaptopRegular, PlayCircleRegular, QuestionCircleRegular, RadioButtonRegular, RulerRegular, ShapeUnionRegular, ShapesRegular, SparkleRegular, SpinnerIosRegular, SquareRegular, SquareShadowRegular, StepsRegular, TabDesktopRegular, TableRegular, TagRegular, TextBulletListRegular, TextBulletListSquareSearchRegular, TextBulletListTreeRegular, TextDirectionHorizontalRightRegular, TextFontSizeRegular, TextLineSpacingRegular, TextboxMoreRegular, TextboxRegular, ToggleRightRegular, TooltipQuoteRegular, WindowHeaderHorizontalRegular, WindowRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
@@ -8,6 +8,9 @@ const forms = 'Formulários'
 const navigation = 'Navegação'
 const content = 'Conteúdo e layout'
 const overlays = 'Sobreposição e avisos'
+const base = 'Fundamentos · Base'
+const visual = 'Fundamentos · Visual'
+const experience = 'Fundamentos · Conteúdo e experiência'
 
 type Load = ComponentEntry['load']
 const modules = import.meta.glob<Awaited<ReturnType<Load>>>(['./components/*.tsx', './pages/*.tsx'])
@@ -21,6 +24,7 @@ const load = (folder: 'components' | 'pages') => (category: string, id: string, 
   load: modules[`./${folder}/${id}.tsx`],
 })
 const entry = load('components')
+const page = load('pages')
 
 export const govbr: DesignSystem = {
   id: 'govbr',
@@ -39,9 +43,30 @@ export const govbr: DesignSystem = {
     { kind: 'start', name: 'Como começar', url: 'https://www.gov.br/ds/como-comecar/introducao' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://gitlab.com/govbr-ds/bibliotecas/react-components' },
   ],
-  categories: [basics, forms, navigation, content, overlays],
+  categories: [base, visual, experience, basics, forms, navigation, content, overlays],
   loadFrame: () => import('./Frame'),
   components: [
+    page(base, 'principles', 'Princípios', CompassNorthwestRegular, 'Os cinco que guiam o padrão.'),
+    page(base, 'tokens', 'Tokens e temas', BracesRegular, 'Variáveis CSS, fundo claro e escuro.'),
+    page(base, 'accessibility', 'Acessibilidade', AccessibilityRegular, 'WCAG 2.1 AA e e-MAG.'),
+    page(base, 'start-design', 'Começar: design', DesignIdeasRegular, 'Por onde começar a desenhar.'),
+    page(base, 'start-develop', 'Começar: código', CodeRegular, 'Instalar e usar em React.'),
+    page(visual, 'color', 'Cor', ColorRegular, 'Paleta e papéis.'),
+    page(visual, 'typography', 'Tipografia', TextFontSizeRegular, 'Rawline e a escala.'),
+    page(visual, 'spacing', 'Espaçamento', RulerRegular, 'Múltiplos de 8.'),
+    page(visual, 'layout', 'Grade', PhoneLaptopRegular, '4, 8 e 12 colunas.'),
+    page(visual, 'shapes', 'Superfície', ShapeUnionRegular, 'Borda, canto e opacidade.'),
+    page(visual, 'elevation', 'Elevação', LayerDiagonalRegular, 'Sombras e camadas.'),
+    page(visual, 'iconography', 'Iconografia', IconsRegular, 'Font Awesome 5.'),
+    page(visual, 'motion', 'Movimento', PlayCircleRegular, 'Durações e acelerações.'),
+    page(visual, 'states', 'Estados', CursorHoverRegular, 'Respostas visuais.'),
+    page(visual, 'illustration', 'Ilustração', ImageRegular, 'Partes e regras.'),
+    page(experience, 'forms-pattern', 'Formulários', ClipboardTextEditRegular, 'Rótulo, ajuda e botões.'),
+    page(experience, 'density', 'Densidade', TextLineSpacingRegular, 'Mais ou menos respiro.'),
+    page(experience, 'notifications', 'Avisos', MegaphoneLoudRegular, 'Qual aviso usar.'),
+    page(experience, 'loading-pattern', 'Espera', HourglassRegular, 'Qual indicador usar.'),
+    page(experience, 'help', 'Ajuda e retorno', QuestionCircleRegular, 'Tirar dúvidas e ouvir.'),
+    page(experience, 'onboarding', 'Onboarding', LightbulbRegular, 'Apresentar o que é novo.'),
     entry(basics, 'button', 'Button', CursorClickRegular, 'Ações, com três níveis de ênfase.'),
     entry(basics, 'magic-button', 'Magic Button', SparkleRegular, 'O destaque de uma única ação.'),
     entry(basics, 'sign-in', 'Sign In', PersonCircleRegular, 'Botão de entrada na conta.'),

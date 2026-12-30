@@ -91,6 +91,7 @@
 .gv .source.code { display: flex; margin: 18px 0 0; padding: 0; background: #141618; color: #eff0f1; font-weight: 400; }
 .gv .source.code pre { margin: 0; background: none; color: inherit; }
 .gv .source.code pre code { background: none; color: inherit; }
+.gv .usage code { background: var(--background-alternative); color: inherit; }
 .gv .snippet pre { margin: 0; background: none; }
 .gv .snippet code { background: none; color: inherit; }
 .gv .usage h3 { font-size: 13px; line-height: 1.4; }
