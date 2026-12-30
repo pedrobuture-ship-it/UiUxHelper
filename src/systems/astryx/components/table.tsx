@@ -29,7 +29,7 @@ function Demo({ values }: { values: Values }) {
         hasHover={values.hasHover as boolean}
         plugins={{ ...(values.sortable ? { sort } : {}), ...(values.selectable ? { selection } : {}) }}
         columns={[
-          { key: 'id', header: 'Pedido', width: proportional(1, { minWidth: 72 }), sortable: values.sortable as boolean },
+          { key: 'id', header: 'Pedido', width: proportional(1, { minWidth: 104 }), sortable: values.sortable as boolean },
           { key: 'cliente', header: 'Cliente', width: proportional(2, { minWidth: 100 }), sortable: values.sortable as boolean },
           {
             key: 'status',
@@ -42,7 +42,7 @@ function Demo({ values }: { values: Values }) {
               </span>
             ),
           },
-          { key: 'valor', header: 'Valor', width: proportional(1, { minWidth: 72 }), align: 'end', sortable: values.sortable as boolean, renderCell: (o) => o.valor.toFixed(2).replace('.', ',') },
+          { key: 'valor', header: 'Valor', width: proportional(1, { minWidth: 96 }), align: 'end', sortable: values.sortable as boolean, renderCell: (o) => o.valor.toFixed(2).replace('.', ',') },
         ]}
       />
     </div>
