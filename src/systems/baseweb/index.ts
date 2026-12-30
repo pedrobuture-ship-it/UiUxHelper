@@ -1,11 +1,12 @@
 import {
-  AddSubtractCircleRegular, ArrowRightRegular, ArrowUploadRegular, BookOpenRegular, CalendarLtrRegular, CheckboxCheckedRegular, ChevronDownRegular, ChevronRightRegular, ClockRegular, ColumnTripleRegular, CursorClickRegular, EmojiSparkleRegular, FormRegular, GlobeClockRegular, LineHorizontal1Regular, LinkRegular, MoreHorizontalRegular, NavigationRegular, OptionsRegular, PanelBottomRegular, PanelLeftRegular, PasswordRegular, PaymentRegular, PersonCircleRegular, PhonePageHeaderRegular, PhoneRegular, PresenceAvailableRegular, RadioButtonRegular, StarRegular, StepsRegular, TabDesktopRegular, TagMultipleRegular, TagRegular, TextBulletListRegular, TextBulletListSquareSearchRegular, TextBulletListTreeRegular, TextFontRegular, TextHeader1Regular, TextboxMoreRegular, TextboxRegular, TimerRegular, ToggleRightRegular, WindowHeaderHorizontalRegular,
+  AddSubtractCircleRegular, ArrowRightRegular, ArrowUploadRegular, BookOpenRegular, CalendarLtrRegular, CheckboxCheckedRegular, ChevronDownRegular, ChevronDownUpRegular, ChevronRightRegular, ClockRegular, ColumnTripleRegular, ContentViewRegular, CursorClickRegular, DatabaseRegular, EmojiSparkleRegular, FormRegular, GlobeClockRegular, GridRegular, ImageRegular, LayoutColumnThreeRegular, LineHorizontal1Regular, LinkRegular, ListRegular, LocationRegular, MegaphoneRegular, MoreHorizontalRegular, NavigationRegular, OptionsRegular, PanelBottomRegular, PanelLeftRegular, PasswordRegular, PaymentRegular, PersonCircleRegular, PhonePageHeaderRegular, PhoneRegular, PresenceAvailableRegular, RadioButtonRegular, ReOrderDotsVerticalRegular, SquareRegular, StarRegular, StepsRegular, TabDesktopRegular, TableRegular, TableSimpleRegular, TagMultipleRegular, TagRegular, TextBulletListRegular, TextBulletListSquareSearchRegular, TextBulletListTreeRegular, TextFontRegular, TextHeader1Regular, TextboxMoreRegular, TextboxRegular, TimerRegular, ToggleRightRegular, WindowHeaderHorizontalRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
 const basics = 'Básicos'
 const forms = 'Formulários'
 const navigation = 'Navegação'
+const content = 'Conteúdo e layout'
 
 type Load = ComponentEntry['load']
 const modules = import.meta.glob<Awaited<ReturnType<Load>>>('./components/*.tsx')
@@ -35,7 +36,7 @@ export const baseweb: DesignSystem = {
     { kind: 'start', name: 'Instalação', url: 'https://baseweb.design/getting-started/setup/' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/uber/baseweb' },
   ],
-  categories: [basics, forms, navigation],
+  categories: [basics, forms, navigation, content],
   loadFrame: () => import('./Frame'),
   components: [
     entry(basics, 'button', 'Button', CursorClickRegular, 'Dispara uma ação.'),
@@ -83,5 +84,18 @@ export const baseweb: DesignSystem = {
     entry(navigation, 'menu', 'Menu', TextBulletListRegular, 'Lista de ações.'),
     entry(navigation, 'progress-steps', 'Progress steps', StepsRegular, 'Etapas de um processo.'),
     entry(navigation, 'tree-view', 'Tree view', TextBulletListTreeRegular, 'Hierarquia que abre e fecha.'),
+    entry(content, 'card', 'Card', ContentViewRegular, 'Imagem, texto e ação juntos.'),
+    entry(content, 'message-card', 'Message card', MegaphoneRegular, 'Divulgação com um destino.'),
+    entry(content, 'tile', 'Tile', TableSimpleRegular, 'Bloco grande para escolher.'),
+    entry(content, 'list', 'List', ListRegular, 'Linhas com ícone e texto.'),
+    entry(content, 'accordion', 'Accordion', ChevronDownUpRegular, 'Painéis que abrem no clique.'),
+    entry(content, 'table-semantic', 'Table semantic', TableRegular, 'A tabela para o dia a dia.'),
+    entry(content, 'data-table', 'Data table', DatabaseRegular, 'Tabela para muitos dados.'),
+    entry(content, 'dnd-list', 'Drag and drop list', ReOrderDotsVerticalRegular, 'Reordena arrastando.'),
+    entry(content, 'map-marker', 'Map marker', LocationRegular, 'Marcadores de mapa.'),
+    entry(content, 'block', 'Block', SquareRegular, 'Div com estilo por props.'),
+    entry(content, 'flex-grid', 'Flex grid', GridRegular, 'Grade de itens iguais.'),
+    entry(content, 'layout-grid', 'Layout grid', LayoutColumnThreeRegular, 'A grade da página.'),
+    entry(content, 'aspect-ratio-box', 'Aspect ratio box', ImageRegular, 'Reserva a proporção.'),
   ],
 }
