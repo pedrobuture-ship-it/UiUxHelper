@@ -4,7 +4,7 @@
 
 Este é um projeto independente da Buture Tech, **sem vínculo, patrocínio ou endosso** de nenhuma das empresas ou órgãos citados, atuais ou futuros.
 
-Nomes e marcas pertencem aos seus donos e aparecem só para identificar cada sistema de design. Nenhum logotipo oficial é usado: os ícones das pastas têm uma cor aproximada e duas letras. Nas páginas do GOV.BR não há brasão, a marca gov.br nem o botão de login oficial; órgãos, sistemas e pessoas dos exemplos são inventados. “Cloudscape” e “AWS” são marcas da Amazon.com, Inc. ou de suas afiliadas. Adobe, Adobe Spectrum e React Spectrum são nomes e marcas da Adobe, registradas ou não, nos Estados Unidos e/ou em outros países; a pasta Spectrum não usa logotipo, ícone de produto nem a fonte Adobe Clean. Ant Design é um projeto do Ant Group; a pasta Ant Design não usa o logotipo dele nem os ícones de marcas que vêm no pacote de ícones. PatternFly e Red Hat são nomes e marcas da Red Hat, LLC ou de suas afiliadas; a pasta PatternFly não usa o logotipo da Red Hat, o do PatternFly nem os ícones de marcas que vêm no pacote de ícones.
+Nomes e marcas pertencem aos seus donos e aparecem só para identificar cada sistema de design. Nenhum logotipo oficial é usado: os ícones das pastas têm uma cor aproximada e duas letras. Nas páginas do GOV.BR não há brasão, a marca gov.br nem o botão de login oficial; órgãos, sistemas e pessoas dos exemplos são inventados. “Cloudscape” e “AWS” são marcas da Amazon.com, Inc. ou de suas afiliadas. Adobe, Adobe Spectrum e React Spectrum são nomes e marcas da Adobe, registradas ou não, nos Estados Unidos e/ou em outros países; a pasta Spectrum não usa logotipo, ícone de produto nem a fonte Adobe Clean. Ant Design é um projeto do Ant Group; a pasta Ant Design não usa o logotipo dele nem os ícones de marcas que vêm no pacote de ícones. PatternFly e Red Hat são nomes e marcas da Red Hat, LLC ou de suas afiliadas; a pasta PatternFly não usa o logotipo da Red Hat, o do PatternFly nem os ícones de marcas que vêm no pacote de ícones. TDesign é um projeto da Tencent; a pasta TDesign não usa o logotipo da Tencent nem o do TDesign, e não mostra os ícones de marcas que vêm no pacote de ícones.
 
 A licença MIT deste projeto (arquivo `LICENSE`) cobre o código e os textos daqui. Ela não cobre as bibliotecas de terceiros nem as marcas.
 
@@ -38,6 +38,7 @@ A licença MIT deste projeto (arquivo `LICENSE`) cobre o código e os textos daq
 | Monaco Editor (Code editor do PatternFly) | Microsoft | MIT |
 | Codicons (fonte de ícones do Monaco Editor) | Microsoft | CC BY 4.0 |
 | dnd-kit (Drag and drop do PatternFly) | Claudéric Demers | MIT |
+| TDesign React e TDesign Icons, Copyright (c) 2021-present TDesign | Tencent e comunidade | MIT |
 | React | Meta | MIT |
 
 O texto completo das licenças de tudo que vai para o site, dependências indiretas inclusive, é gerado a cada `npm run build` em `dist/licencas.txt`.
