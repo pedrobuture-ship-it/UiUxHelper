@@ -5,6 +5,7 @@ import {
   ColorRegular, CalendarLtrRegular, FormRegular, ClockRegular, ArrowUploadRegular,
   PersonCircleRegular, AlertBadgeRegular, CalendarMonthRegular, CardUiRegular, ChevronDownUpRegular, CommentRegular, TextBulletListRegular, MailInboxRegular, ImageRegular, ZoomInRegular, AppsListRegular, SpinnerIosRegular,
   DataBarHorizontalRegular, QrCodeRegular, StarRegular, DocumentOnePageRegular, DataTrendingRegular, SlideMultipleRegular, TableRegular, TagMultipleRegular, TimelineRegular, TooltipQuoteRegular, DropRegular,
+  WarningRegular, WindowRegular, PanelRightExpandRegular, CompassNorthwestRegular, ChatEmptyRegular, AlertRegular, QuestionCircleRegular, WindowNewRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
@@ -13,6 +14,7 @@ const layout = 'Leiaute'
 const navigation = 'Navegação'
 const forms = 'Formulários'
 const data = 'Exibição de dados'
+const feedback = 'Avisos e retorno'
 
 type Load = ComponentEntry['load']
 const modules = import.meta.glob<Awaited<ReturnType<Load>>>(['./components/*.tsx', './pages/*.tsx'])
@@ -41,7 +43,7 @@ export const tdesign: DesignSystem = {
     { kind: 'start', name: 'Instalação', url: 'https://tdesign.tencent.com/react/getting-started' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/Tencent/tdesign-react' },
   ],
-  categories: [basics, layout, navigation, forms, data],
+  categories: [basics, layout, navigation, forms, data, feedback],
   loadFrame: () => import('./Frame'),
   components: [
     entry(basics, 'button', 'Button', CursorClickRegular, 'Dispara uma ação.'),
@@ -108,5 +110,13 @@ export const tdesign: DesignSystem = {
     entry(data, 'tooltip', 'Tooltip', TooltipQuoteRegular, 'Dica ao passar o mouse.'),
     entry(data, 'tree', 'Tree', TextBulletListTreeRegular, 'Conteúdo em níveis.'),
     entry(data, 'watermark', 'Watermark', DropRegular, 'Marca d’água.'),
+    entry(feedback, 'alert', 'Alert', WarningRegular, 'Aviso fixo na página.'),
+    entry(feedback, 'dialog', 'Dialog', WindowRegular, 'Janela sobre a página.'),
+    entry(feedback, 'drawer', 'Drawer', PanelRightExpandRegular, 'Painel que entra pela borda.'),
+    entry(feedback, 'guide', 'Guide', CompassNorthwestRegular, 'Passeio guiado.'),
+    entry(feedback, 'message', 'Message', ChatEmptyRegular, 'Retorno curto e passageiro.'),
+    entry(feedback, 'notification', 'Notification', AlertRegular, 'Aviso do sistema no canto.'),
+    entry(feedback, 'popconfirm', 'Popconfirm', QuestionCircleRegular, 'Confirmação junto do botão.'),
+    entry(feedback, 'popup', 'Popup', WindowNewRegular, 'Camada flutuante.'),
   ],
 }

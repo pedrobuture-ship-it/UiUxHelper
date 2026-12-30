@@ -1,5 +1,8 @@
 /* Ajustes do quadro. O CSS do TDesign é levado para dentro de .tdf pelo plugin escopo-tdesign (vite.config.ts). */
-.tdf {
+/* A segunda parte deixa de fora os pedaços do Guide, que só recebem a classe para ter os tokens. */
+.tdf:not([class*='t-guide']) {
+  /* O texto dos botões tem z-index: sem isto, ele passaria por cima dos diálogos da camada da janela. */
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -8,7 +11,8 @@
   background: var(--td-bg-color-container);
   color: var(--td-text-color-primary);
   font: var(--td-font-body-medium);
-
+}
+.tdf {
   /* Os nomes que os blocos comuns (systems/page.tsx) usam, apontando para os tokens do TDesign. */
   --colorNeutralBackground1: var(--td-bg-color-container);
   --colorNeutralBackground1Hover: var(--td-bg-color-container-hover);
