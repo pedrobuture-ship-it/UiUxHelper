@@ -60,6 +60,15 @@ Cada `Frame` e componente é carregado sob demanda, então uma empresa nova não
 - A fonte Uber Move é da empresa e não está incluída: o texto usa a fonte do sistema.
 - Versões antigas de componentes (`tabs`, `table`, `table-grid`, `checkbox`, `radio`) e utilitários internos ficaram de fora.
 
+## Particularidades do GOV.BR
+
+- O CSS do core é global. Um plugin PostCSS em `vite.config.ts` põe `.gv` na frente de cada seletor e deriva o tema escuro das regras oficiais de fundo escuro (`inverted`, `dark-mode`); o que o padrão mantém claro está em `outsideLight`. Ao atualizar o pacote, confira os dois temas.
+- Calendário e modal, que a biblioteca pendura no `body`, são levados para dentro de um quadro `.gv` (`govbr/context.tsx`).
+- A grade do padrão segue a largura da tela, não a da janela: cabeçalho e rodapé rolam de lado em janelas estreitas.
+- A fonte oficial, Rawline, não está incluída (licença não confirmada): o texto usa a Raleway.
+- Cookiebar e Scrim não têm componente React: os exemplos são a marcação do core.
+- Não use o brasão, a marca gov.br nem o botão oficial de login, e mantenha órgãos, sistemas e pessoas dos exemplos inventados.
+
 Um erro em um componente fica só na janela dele (`src/apps/Boundary.tsx`).
 
 ## Janelas, menus e pastas
