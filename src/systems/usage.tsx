@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 
 interface Example {
   caption: string
@@ -9,6 +9,8 @@ interface Props {
   intro: ReactNode
   sections?: { title: string; good: Example; bad: Example }[]
   tips?: string[]
+  /** Código do componente, para os que não vêm de uma biblioteca. */
+  source?: { name: string; code: string }
 }
 
 function Card({ good, caption, node }: Example & { good: boolean }) {
@@ -21,8 +23,26 @@ function Card({ good, caption, node }: Example & { good: boolean }) {
   )
 }
 
+function Source({ name, code }: { name: string; code: string }) {
+  const [copied, setCopied] = useState(false)
+  return (
+    <section className="source code">
+      <header>
+        <strong>{name}</strong>
+        <span />
+        <button type="button" onClick={() => navigator.clipboard.writeText(code).then(() => setCopied(true))}>
+          {copied ? 'Copiado ✓' : 'Copiar'}
+        </button>
+      </header>
+      <pre>
+        <code>{code}</code>
+      </pre>
+    </section>
+  )
+}
+
 /** Conteúdo da aba "Quando usar", igual para todos os componentes. */
-export function Usage({ intro, sections = [], tips = [] }: Props) {
+export function Usage({ intro, sections = [], tips = [], source }: Props) {
   return (
     <div className="usage">
       <p>{intro}</p>
@@ -45,6 +65,7 @@ export function Usage({ intro, sections = [], tips = [] }: Props) {
           </ul>
         </section>
       )}
+      {source && <Source {...source} />}
     </div>
   )
 }

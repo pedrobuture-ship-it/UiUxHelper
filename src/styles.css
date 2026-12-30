@@ -136,6 +136,8 @@ input[type='checkbox'] { accent-color: #3daee9; }
 .row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .stack { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .usage ul { margin: 0; padding-left: 18px; }
+.source.code { flex: none; max-height: 320px; margin-top: 18px; border: 1px solid #3b4045; border-radius: 6px; overflow: hidden; color: #eff0f1; }
+.source.code pre { padding: 8px 12px; }
 .example figcaption { font-size: 12px; opacity: .75; }
 .wide { width: min(420px, 100%); }
 .viewer { position: relative; }
