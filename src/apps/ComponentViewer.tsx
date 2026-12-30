@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useId, useMemo, useState, type ComponentType, type ReactNode } from 'react'
 import { OverlayHost } from '../systems/overlay'
-import type { ComponentDoc, ComponentEntry, Control, DesignSystem, Values } from '../systems/types'
+import type { ComponentDoc, ComponentEntry, Control, DesignSystem, PageDoc, Values } from '../systems/types'
 
 const tabs = ['Preview', 'Quando usar', 'Props'] as const
 
@@ -8,7 +8,7 @@ const defaults = (controls: Control[]): Values =>
   Object.fromEntries(controls.map((c) => [c.key, c.default]))
 
 export function ComponentViewer({ system, component }: { system: DesignSystem; component: ComponentEntry }) {
-  const [doc, setDoc] = useState<ComponentDoc>()
+  const [doc, setDoc] = useState<ComponentDoc | PageDoc>()
   const [failed, setFailed] = useState(false)
 
   useEffect(() => {
@@ -24,7 +24,36 @@ export function ComponentViewer({ system, component }: { system: DesignSystem; c
 
   if (failed) return <p className="loading">Não foi possível carregar. Recarregue a página.</p>
   if (!doc) return <p className="loading">Carregando…</p>
+  if ('Page' in doc) return <PageView system={system} component={component} doc={doc} />
   return <Loaded system={system} component={component} doc={doc} />
+}
+
+function PageView({ system, component, doc }: { system: DesignSystem; component: ComponentEntry; doc: PageDoc }) {
+  const [dark, setDark] = useState(true)
+  const Frame = useMemo(() => lazy(system.loadFrame), [system])
+
+  return (
+    <div className="viewer">
+      <div className="pagebar">
+        <span>{component.description}</span>
+        <label>
+          <input type="checkbox" checked={dark} onChange={(e) => setDark(e.target.checked)} /> Tema escuro
+        </label>
+        <a href={doc.source} target="_blank" rel="noreferrer">
+          Página oficial ↗
+        </a>
+      </div>
+      <div className="stage usage-tab">
+        <Suspense fallback={<p className="loading">Carregando…</p>}>
+          <Frame dark={dark}>
+            <article className="usage page">
+              <doc.Page dark={dark} />
+            </article>
+          </Frame>
+        </Suspense>
+      </div>
+    </div>
+  )
 }
 
 function Loaded({ system, component, doc }: { system: DesignSystem; component: ComponentEntry; doc: ComponentDoc }) {

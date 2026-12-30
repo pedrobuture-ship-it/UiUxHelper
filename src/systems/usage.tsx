@@ -41,6 +41,16 @@ function Source({ name, code }: { name: string; code: string }) {
   )
 }
 
+/** Um exemplo certo ao lado de um errado. */
+export function Compare({ good, bad }: { good: Example; bad: Example }) {
+  return (
+    <div className="examples">
+      <Card good {...good} />
+      <Card good={false} {...bad} />
+    </div>
+  )
+}
+
 /** Conteúdo da aba "Quando usar", igual para todos os componentes. */
 export function Usage({ intro, sections = [], tips = [], source }: Props) {
   return (
@@ -49,10 +59,7 @@ export function Usage({ intro, sections = [], tips = [], source }: Props) {
       {sections.map((s) => (
         <section key={s.title}>
           <h3>{s.title}</h3>
-          <div className="examples">
-            <Card good {...s.good} />
-            <Card good={false} {...s.bad} />
-          </div>
+          <Compare good={s.good} bad={s.bad} />
         </section>
       ))}
       {tips.length > 0 && (

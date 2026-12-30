@@ -55,13 +55,21 @@ export interface ComponentDoc {
   props: PropDoc[]
 }
 
+/** Página de fundamentos: teoria com demonstrações, sem controles nem tabela de props. */
+export interface PageDoc {
+  Page: ComponentType<{ dark: boolean }>
+  /** Página oficial que ela resume. */
+  source: string
+}
+
+/** Um item da pasta: componente ou página de fundamentos. */
 export interface ComponentEntry {
   id: string
   name: string
   description: string
   category: string
   icon: ComponentType
-  load: () => Promise<{ default: ComponentDoc }>
+  load: () => Promise<{ default: ComponentDoc | PageDoc }>
 }
 
 /** Uma empresa / design system. Cada um vira uma pasta na área de trabalho. */

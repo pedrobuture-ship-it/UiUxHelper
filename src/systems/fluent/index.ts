@@ -8,16 +8,20 @@ import {
   CheckboxCheckedRegular,
   ChevronDoubleRightRegular,
   ChevronDownRegular,
+  ColorBackgroundRegular,
   ColorFillRegular,
   ColorRegular,
   CommentRegular,
   DataBarHorizontalRegular,
   DividerShortRegular,
+  EmojiSparkleRegular,
   FormRegular,
   GridRegular,
   IconsRegular,
   ImageRegular,
   InfoRegular,
+  LayerRegular,
+  LayoutColumnTwoRegular,
   LightbulbRegular,
   LinkRegular,
   MegaphoneRegular,
@@ -32,12 +36,15 @@ import {
   PeopleRegular,
   PersonCircleRegular,
   PersonRegular,
+  PlayCircleRegular,
   RadioButtonRegular,
   RowTripleRegular,
   SearchRegular,
+  ShapesRegular,
   SlideMultipleRegular,
   SpinnerIosRegular,
   SquareHintRegular,
+  SquareShadowRegular,
   StarRegular,
   StepsRegular,
   TabDesktopRegular,
@@ -47,6 +54,7 @@ import {
   TagRegular,
   TextBulletListTreeRegular,
   TextDescriptionRegular,
+  TextFontRegular,
   TextTRegular,
   TextboxAlignTopRegular,
   TextboxRegular,
@@ -56,6 +64,7 @@ import {
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
+const visual = 'Fundamentos · Visual'
 const basics = 'Básicos'
 const forms = 'Formulários'
 const structure = 'Estrutura e navegação'
@@ -63,6 +72,17 @@ const feedback = 'Sobreposição e avisos'
 
 // Cada módulo de components/ vira um arquivo separado, carregado ao abrir a janela.
 const modules = import.meta.glob<Awaited<ReturnType<ComponentEntry['load']>>>('./components/*.tsx')
+
+const pageModules = import.meta.glob<Awaited<ReturnType<ComponentEntry['load']>>>('./pages/*.tsx')
+
+const page = (category: string, id: string, name: string, icon: ComponentEntry['icon'], description: string): ComponentEntry => ({
+  category,
+  id,
+  name,
+  icon,
+  description,
+  load: pageModules[`./pages/${id}.tsx`],
+})
 
 const entry = (
   category: string,
@@ -77,9 +97,17 @@ export const fluent: DesignSystem = {
   name: 'Fluent 2',
   vendor: 'Microsoft',
   docsUrl: 'https://fluent2.microsoft.design/components/web/react',
-  categories: [basics, forms, structure, feedback],
+  categories: [visual, basics, forms, structure, feedback],
   loadFrame: () => import('./Frame'),
   components: [
+    page(visual, 'color', 'Cor', ColorBackgroundRegular, 'Paletas, tokens e estados.'),
+    page(visual, 'typography', 'Tipografia', TextFontRegular, 'A escala de texto de cada plataforma.'),
+    page(visual, 'layout', 'Layout', LayoutColumnTwoRegular, 'Espaçamento, grade e telas.'),
+    page(visual, 'elevation', 'Elevação', LayerRegular, 'Sombras e profundidade.'),
+    page(visual, 'shapes', 'Formas', ShapesRegular, 'Formas, cantos e traços.'),
+    page(visual, 'material', 'Materiais', SquareShadowRegular, 'Sólido, acrílico, mica e fumaça.'),
+    page(visual, 'iconography', 'Ícones', EmojiSparkleRegular, 'Coleções, tamanhos e uso.'),
+    page(visual, 'motion', 'Movimento', PlayCircleRegular, 'Durações, curvas e coreografia.'),
     entry(basics, 'avatar', 'Avatar', PersonCircleRegular, 'Representa uma pessoa, equipe ou empresa.'),
     entry(basics, 'avatargroup', 'Avatar group', PeopleRegular, 'Mostra vários avatares juntos.'),
     entry(basics, 'badge', 'Badge', NumberCircle1Regular, 'Indica um status ou uma descrição curta.'),

@@ -25,7 +25,7 @@ export function Launcher({ onOpen }: { onOpen: (target: Target) => void }) {
         <input
           autoFocus
           type="search"
-          placeholder="Pesquisar componentes…"
+          placeholder="Pesquisar componentes e fundamentos…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => {
@@ -62,7 +62,7 @@ export function Launcher({ onOpen }: { onOpen: (target: Target) => void }) {
             })}
           </div>
         ))}
-        {!first && <p className="empty">Nenhum componente encontrado.</p>}
+        {!first && <p className="empty">Nada encontrado.</p>}
       </div>
       <footer>Buture Tech</footer>
     </nav>
