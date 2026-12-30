@@ -1,0 +1,60 @@
+import { useState } from 'react'
+import { systems } from '../systems/registry'
+import type { Target } from '../wm/useWindows'
+import { ComponentIcon, FolderIcon, LauncherIcon } from './icons'
+
+const normalize = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
+
+export function Launcher({ onOpen }: { onOpen: (target: Target) => void }) {
+  const [query, setQuery] = useState('')
+  const q = normalize(query.trim())
+  const groups = systems
+    .map((system) => ({
+      system,
+      components: system.components.filter((c) =>
+        normalize(`${c.name} ${system.name} ${system.vendor}`).includes(q),
+      ),
+    }))
+    .filter((g) => g.components.length > 0)
+  const first = groups[0]
+
+  return (
+    <nav className="launcher" aria-label="Lançador de aplicativos">
+      <header>
+        <LauncherIcon />
+        <input
+          autoFocus
+          type="search"
+          placeholder="Pesquisar componentes…"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && first) {
+              onOpen({ kind: 'component', systemId: first.system.id, componentId: first.components[0].id })
+            }
+          }}
+        />
+      </header>
+      <div className="launcher-list">
+        {groups.map(({ system, components }) => (
+          <div key={system.id}>
+            <button className="launcher-group" onClick={() => onOpen({ kind: 'folder', systemId: system.id })}>
+              <FolderIcon /> {system.name} <small>{system.vendor}</small>
+            </button>
+            {components.map((c) => (
+              <button
+                key={c.id}
+                className="launcher-item"
+                onClick={() => onOpen({ kind: 'component', systemId: system.id, componentId: c.id })}
+              >
+                <ComponentIcon /> <span>{c.name}</span> <small>{c.description}</small>
+              </button>
+            ))}
+          </div>
+        ))}
+        {!first && <p className="empty">Nenhum componente encontrado.</p>}
+      </div>
+      <footer>Buture Tech</footer>
+    </nav>
+  )
+}

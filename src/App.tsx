@@ -1,0 +1,120 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { ComponentViewer } from './apps/ComponentViewer'
+import { Explorer } from './apps/Explorer'
+import { ComponentIcon, FolderIcon } from './desktop/icons'
+import { Launcher } from './desktop/Launcher'
+import { Panel } from './desktop/Panel'
+import { findComponent, systems } from './systems/registry'
+import { snapStyle } from './wm/snap'
+import { useWindows, type Snap, type Target, type Win } from './wm/useWindows'
+import { Window } from './wm/Window'
+
+/** Link direto: #/<design-system>/<componente> ou #/<design-system> */
+function targetFromHash(): Target | undefined {
+  const [systemId, componentId] = location.hash.replace(/^#\/?/, '').split('/')
+  if (componentId) {
+    return findComponent(systemId, componentId) && { kind: 'component', systemId, componentId }
+  }
+  return systems.some((s) => s.id === systemId) ? { kind: 'folder', systemId } : undefined
+}
+
+function describe(win: Win) {
+  const { target } = win
+  if (target.kind === 'folder') {
+    const system = systems.find((s) => s.id === target.systemId)!
+    return { title: system.name, icon: <FolderIcon /> }
+  }
+  const { system, component } = findComponent(target.systemId, target.componentId)!
+  return { title: `${component.name} — ${system.name}`, icon: <ComponentIcon /> }
+}
+
+export function App() {
+  const { windows, active, dispatch } = useWindows()
+  const [launcherOpen, setLauncherOpen] = useState(false)
+  const [preview, setPreview] = useState<Snap>(null)
+  const booted = useRef(false)
+
+  const open = useCallback(
+    (target: Target) => {
+      dispatch({ type: 'open', target })
+      setLauncherOpen(false)
+    },
+    [dispatch],
+  )
+
+  useEffect(() => {
+    const fromHash = () => {
+      const target = targetFromHash()
+      if (target) open(target)
+    }
+    // Sem link direto, começa com a primeira pasta aberta.
+    open(targetFromHash() ?? { kind: 'folder', systemId: systems[0].id })
+    window.addEventListener('hashchange', fromHash)
+    return () => window.removeEventListener('hashchange', fromHash)
+  }, [open])
+
+  useEffect(() => {
+    // Na primeira renderização ainda não há janelas: não apaga o link direto.
+    if (!booted.current) {
+      booted.current = windows.length > 0
+      if (!booted.current) return
+    }
+    history.replaceState(null, '', active ? `#/${active.id}` : location.pathname + location.search)
+  }, [active?.id, windows.length])
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setLauncherOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  return (
+    <div className="shell">
+      <main className="desktop" onPointerDown={() => setLauncherOpen(false)}>
+        <ul className="desktop-icons">
+          {systems.map((system) => (
+            <li key={system.id}>
+              <button className="file" onClick={() => open({ kind: 'folder', systemId: system.id })}>
+                <FolderIcon />
+                <span>{system.name}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+
+        {preview && <div className="snap-preview" style={snapStyle(preview)} />}
+
+        {windows.map((win) => {
+          const { target } = win
+          return (
+            <Window
+              key={win.id}
+              win={win}
+              {...describe(win)}
+              active={win.id === active?.id}
+              dispatch={dispatch}
+              onSnapPreview={setPreview}
+            >
+              {target.kind === 'folder' ? (
+                <Explorer system={systems.find((s) => s.id === target.systemId)!} onOpen={open} />
+              ) : (
+                <ComponentViewer {...findComponent(target.systemId, target.componentId)!} />
+              )}
+            </Window>
+          )
+        })}
+      </main>
+
+      {launcherOpen && <Launcher onOpen={open} />}
+      <Panel
+        floating={!windows.some((w) => w.snap && !w.minimized)}
+        windows={windows}
+        activeId={active?.id}
+        describe={describe}
+        dispatch={dispatch}
+        launcherOpen={launcherOpen}
+        onToggleLauncher={() => setLauncherOpen((o) => !o)}
+      />
+    </div>
+  )
+}
