@@ -4,6 +4,7 @@ import {
   TextBulletListSquareSearchRegular, TextBulletListTreeRegular, CheckboxCheckedRegular, ColorRegular, CalendarLtrRegular, ClipboardTextEditRegular, TextboxRegular, NumberSymbolRegular, ClockRegular,
   ArrowSwapRegular, ArrowUploadRegular, ChevronUpDownRegular, MentionRegular, OptionsRegular, OrganizationRegular, RadioButtonRegular, StarRegular, ToggleRightRegular,
   PersonCircleRegular, AlertBadgeRegular, CalendarMonthRegular, SquareShadowRegular, SlideMultipleRegular, ChevronDownUpRegular, DocumentTextRegular, BoxRegular, ImageRegular, ListRegular,
+  ChatRegular, QrCodeRegular, SelectAllOnRegular, DataTrendingRegular, TableRegular, TagRegular, TimelineRegular, ChatHelpRegular, CompassNorthwestRegular, BranchForkRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
@@ -89,5 +90,15 @@ export const antd: DesignSystem = {
     entry(display, 'empty', 'Empty', BoxRegular, 'Quando não há o que mostrar.'),
     entry(display, 'image', 'Image', ImageRegular, 'Imagem com ampliação.'),
     entry(display, 'listy', 'Listy', ListRegular, 'Lista longa com grupos.'),
+    entry(display, 'popover', 'Popover', ChatRegular, 'Cartão flutuante com detalhes.'),
+    entry(display, 'qr-code', 'QRCode', QrCodeRegular, 'Endereço em código QR.'),
+    entry(display, 'segmented', 'Segmented', SelectAllOnRegular, 'Uma opção entre poucas.'),
+    entry(display, 'statistic', 'Statistic', DataTrendingRegular, 'Número em destaque.'),
+    entry(display, 'table', 'Table', TableRegular, 'Linhas e colunas de dados.'),
+    entry(display, 'tag', 'Tag', TagRegular, 'Rótulo que classifica.'),
+    entry(display, 'timeline', 'Timeline', TimelineRegular, 'Acontecimentos em ordem.'),
+    entry(display, 'tooltip', 'Tooltip', ChatHelpRegular, 'Dica ao passar o mouse.'),
+    entry(display, 'tour', 'Tour', CompassNorthwestRegular, 'Apresentação passo a passo.'),
+    entry(display, 'tree', 'Tree', BranchForkRegular, 'Hierarquia que abre e fecha.'),
   ],
 }
