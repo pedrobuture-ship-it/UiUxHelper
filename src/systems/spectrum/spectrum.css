@@ -29,6 +29,14 @@
 
 /* Larguras das demonstrações. */
 .sp-wide { width: min(520px, 100%); }
+.sp-col { display: grid; justify-items: center; gap: 8px; }
+.sp-col p { margin: 0; }
+.sp-attachments { padding: 12px; max-width: 100%; }
+.sp-file { color: white; font-size: 18px; }
+.sp-thumb { display: grid; place-items: center; width: 64px; height: 64px; }
+/* A conversa ocupa a altura que houver no quadro: numa janela pequena o campo de pedido continua à vista. */
+.playground .stage .stage-frame:has(> .sp-chat) { height: 100%; padding: 28px 12px 4px; }
+.sp-chat { flex: 1 1 0; min-height: 264px; max-height: 520px; width: min(520px, 100%); }
 .sp-narrow { width: min(320px, 100%); }
 /* Caixa que serve de "tela" para o que no site real ocupa a página: navegação, leiaute, conversa. */
 .sp-box { position: relative; contain: layout; overflow: auto; width: 100%; flex: none; border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; }

@@ -1,5 +1,5 @@
 import {
-  AlertRegular, AppsRegular, ArrowAutofitWidthRegular, ArrowBidirectionalLeftRightRegular, ArrowDownloadRegular, ArrowUploadRegular, ButtonRegular, CalendarAddRegular, CalendarEditRegular, CalendarLtrRegular, CalendarMonthRegular, CalendarWeekNumbersRegular, CheckboxCheckedRegular, ChevronCircleDownRegular, ChevronDownRegular, ChevronDownUpRegular, ChevronRightRegular, CircleRegular, CircleSmallRegular, ClockRegular, ColumnTripleRegular, CommentRegular, CursorClickRegular, DismissRegular, DocumentRegular, FlashRegular, FormRegular, FullScreenMaximizeRegular, GaugeRegular, GridDotsRegular, GridRegular, GroupRegular, IconsRegular, ImageRegular, InfoRegular, LineHorizontal1Regular, LineHorizontal3Regular, LinkRegular, LinkSquareRegular, ListRegular, MoreHorizontalRegular, NavigationRegular, NumberCircle1Regular, NumberSymbolRegular, NumberSymbolSquareRegular, OptionsRegular, PanelBottomRegular, PanelLeftContractRegular, PanelLeftRegular, PeopleRegular, PersonRegular, QuestionCircleRegular, RadioButtonRegular, RibbonRegular, SearchRegular, ShapesRegular, SpinnerIosRegular, SquareHintRegular, SquareRegular, SquareShadowRegular, TabDesktopRegular, TableRegular, TagMultipleRegular, TagRegular, TextBoldRegular, TextBulletListSquareSearchRegular, TextBulletListTreeRegular, TextboxMoreRegular, TextboxRegular, ToggleLeftRegular, ToggleRightRegular, TooltipQuoteRegular, WarningRegular, WindowNewRegular, WindowRegular,
+  AlertRegular, AppsRegular, ArrowAutofitWidthRegular, ArrowBidirectionalLeftRightRegular, ArrowDownloadRegular, ArrowSyncRegular, ArrowUploadRegular, AttachRegular, BookOpenRegular, ButtonRegular, CalendarAddRegular, CalendarEditRegular, CalendarLtrRegular, CalendarMonthRegular, CalendarWeekNumbersRegular, ChatRegular, CheckboxCheckedRegular, ChevronCircleDownRegular, ChevronDownRegular, ChevronDownUpRegular, ChevronRightRegular, CircleRegular, CircleSmallRegular, ClockRegular, ColumnTripleRegular, CommentRegular, CursorClickRegular, DismissRegular, DocumentRegular, FlashRegular, FormRegular, FullScreenMaximizeRegular, GaugeRegular, GridDotsRegular, GridRegular, GroupRegular, IconsRegular, ImageRegular, InfoRegular, LightbulbFilamentRegular, LineHorizontal1Regular, LineHorizontal3Regular, LinkRegular, LinkSquareRegular, ListRegular, MoreHorizontalRegular, NavigationRegular, NumberCircle1Regular, NumberSymbolRegular, NumberSymbolSquareRegular, OptionsRegular, PanelBottomRegular, PanelLeftContractRegular, PanelLeftRegular, PeopleRegular, PersonChatRegular, PersonRegular, QuestionCircleRegular, RadioButtonRegular, RibbonRegular, SearchRegular, SendRegular, ShapesRegular, SparkleRegular, SpinnerIosRegular, SquareHintRegular, SquareRegular, SquareShadowRegular, TabDesktopRegular, TableRegular, TagMultipleRegular, TagRegular, TextBoldRegular, TextBulletListSquareSearchRegular, TextBulletListTreeRegular, TextboxMoreRegular, TextboxRegular, ThumbLikeRegular, ToggleLeftRegular, ToggleRightRegular, TooltipQuoteRegular, WarningRegular, WindowNewRegular, WindowRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 // A ordem das camadas do CSS da biblioteca precisa vir antes de qualquer componente.
@@ -13,6 +13,7 @@ const navegacao = 'Navegação'
 const conteudo = 'Coleções e conteúdo'
 const status = 'Status e avisos'
 const sobreposicao = 'Sobreposição'
+const ia = 'Conversa com IA'
 
 type Load = ComponentEntry['load']
 const modules = import.meta.glob<Awaited<ReturnType<Load>>>(['./components/*.tsx', './pages/*.tsx'])
@@ -44,7 +45,7 @@ export const spectrum: DesignSystem = {
     { kind: 'start', name: 'Instalação', url: 'https://react-spectrum.adobe.com/getting-started' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/adobe/react-spectrum' },
   ],
-  categories: [acoes, formularios, datas, cor, navegacao, conteudo, status, sobreposicao],
+  categories: [acoes, formularios, datas, cor, navegacao, conteudo, status, sobreposicao, ia],
   loadFrame: () => import('./Frame'),
   components: [
     entry(acoes, 'button', 'Button', CursorClickRegular, 'Ações, com quatro níveis de ênfase e variantes especiais.'),
@@ -124,5 +125,15 @@ export const spectrum: DesignSystem = {
     entry(sobreposicao, 'popover', 'Popover', TooltipQuoteRegular, 'Balão ligado a um botão.'),
     entry(sobreposicao, 'tooltip', 'Tooltip', CommentRegular, 'Nome ou dica curta.'),
     entry(sobreposicao, 'contextualhelp', 'ContextualHelp', QuestionCircleRegular, 'Explicação ao lado de um elemento.'),
+    entry(ia, 'chat', 'Chat', ChatRegular, 'A conversa: rolagem e mensagens.'),
+    entry(ia, 'promptfield', 'PromptField', SendRegular, 'Campo para pedir algo à IA.'),
+    entry(ia, 'usermessage', 'UserMessage', PersonChatRegular, 'A fala da pessoa.'),
+    entry(ia, 'responsestatus', 'ResponseStatus', ArrowSyncRegular, 'O que a IA está fazendo.'),
+    entry(ia, 'messagefeedback', 'MessageFeedback', ThumbLikeRegular, 'Curtir ou não a resposta.'),
+    entry(ia, 'messagesource', 'MessageSource', BookOpenRegular, 'As fontes de uma resposta.'),
+    entry(ia, 'messagesuggestion', 'MessageSuggestion', LightbulbFilamentRegular, 'Próximos pedidos sugeridos.'),
+    entry(ia, 'attachments', 'Attachments', AttachRegular, 'Anexos e visualização ampliada.'),
+    entry(ia, 'aibutton', 'AIButton', SparkleRegular, 'Botão que inicia algo com IA.'),
+    entry(ia, 'pixelloader', 'PixelLoader', GridDotsRegular, 'Animação enquanto a IA trabalha.'),
   ],
 }

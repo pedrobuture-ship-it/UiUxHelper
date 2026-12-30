@@ -23,7 +23,7 @@ A licença MIT deste projeto (arquivo `LICENSE`) cobre o código e os textos daq
 | Cloudscape (components, chat, code view, board, collection hooks, design tokens e global styles), Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved. | Amazon (AWS) | Apache-2.0 |
 | Open Sans (fonte que vem no global styles do Cloudscape) | The Open Sans Authors | Apache-2.0 |
 | Ace (editor do Code editor e do Code view) | Ajax.org | BSD-3-Clause |
-| React Spectrum (Spectrum 2 e componentes de IA, ícones e ilustrações inclusos), React Aria e React Stately, Copyright Adobe | Adobe | Apache-2.0 |
+| React Spectrum (Spectrum 2 e componentes de IA, ícones e ilustrações inclusos), React Aria, React Stately e @internationalized, Copyright Adobe | Adobe | Apache-2.0 |
 | Spectrum Design Data (tokens de design) | Adobe | Apache-2.0 |
 | Source Sans 3 (fonte, no lugar da Adobe Clean; “Source” é marca da Adobe) | Adobe | OFL-1.1 |
 | Base Web e Styletron | Uber | MIT |
