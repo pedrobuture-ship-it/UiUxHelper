@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { systems } from '../systems/registry'
 import { groups, type DesignSystem } from '../systems/types'
+import { LicensesLink } from './About'
 import { FolderIcon } from './icons'
 import { normalize } from './search'
 
@@ -49,6 +50,9 @@ export function Folders({ onOpen }: { onOpen: (systemId: string) => void }) {
         ))}
       </ul>
       <p role="status">{found.length === 0 ? 'Nenhuma pasta encontrada.' : found.length < systems.length ? `${found.length} de ${systems.length} pastas` : ''}</p>
+      <p className="about">
+        Projeto independente, sem vínculo com as empresas citadas. <LicensesLink />
+      </p>
     </div>
   )
 }

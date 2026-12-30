@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { systems } from '../systems/registry'
 import type { Target } from '../wm/useWindows'
+import { LicensesLink } from './About'
 import { ComponentIcon, FolderIcon, LauncherIcon } from './icons'
 import { normalize } from './search'
 
@@ -65,7 +66,9 @@ export function Launcher({ onOpen }: { onOpen: (target: Target) => void }) {
         ))}
         {!first && <p className="empty">Nada encontrado.</p>}
       </div>
-      <footer>Buture Tech</footer>
+      <footer>
+        Buture Tech · projeto independente · <LicensesLink />
+      </footer>
     </nav>
   )
 }

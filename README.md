@@ -27,9 +27,13 @@ Crie `src/systems/<empresa>/pages/<id>.tsx` exportando um `PageDoc` (o component
 
 ## Adicionar uma empresa
 
+Antes de escrever código, confira que os termos da empresa e a licença da biblioteca permitem publicar um site gratuito com os componentes. Sem isso, a pasta fica só com links.
+
 1. Crie `src/systems/<empresa>/index.ts` (`DesignSystem`) com os links da documentação em `docs` e, para o ícone e o filtro, `color`, `mark` (duas letras, nunca o logotipo da empresa) e `group`.
 2. Inclua em `src/systems/registry.ts`.
 3. Ao adicionar o primeiro componente, crie também `Frame.tsx` (provider e tema) e aponte `loadFrame` para ele.
+4. Ao instalar a biblioteca, acrescente uma linha na tabela de `NOTICE.md`. O texto da licença entra sozinho; se o build avisar `licença a conferir`, resolva antes de publicar.
+5. Não use o logotipo oficial nem textos copiados da documentação: resuma com suas palavras e ponha o link.
 
 Cada `Frame` e componente é carregado sob demanda, então uma empresa nova não pesa no carregamento inicial. CSS global de uma biblioteca vaza para a página: nesse caso, isole o preview com Shadow DOM ou iframe dentro do `Frame`.
 
@@ -46,6 +50,10 @@ Cada `Frame` e componente é carregado sob demanda, então uma empresa nova não
 - Os estilos de link e lista das páginas (`styles.css` e `primer.css`) não se aplicam ao `LinkButton` nem ao `Breadcrumbs`.
 - Componentes obsoletos (`@primer/react/deprecated`) e utilitários internos ficaram de fora.
 - Os logotipos do GitHub presentes nos Octicons não são exibidos: são marcas registradas.
+
+## Licença e marcas
+
+O projeto é MIT (`LICENSE`). `NOTICE.md` traz o aviso de não afiliação e as bibliotecas exibidas; `licencas.ts` gera `dist/licencas.txt` com o texto de cada licença em todo build.
 
 ## Links diretos
 

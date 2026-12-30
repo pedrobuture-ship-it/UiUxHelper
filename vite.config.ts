@@ -1,5 +1,6 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import { licencas } from './licencas'
 
 /** No CSS com escopo (ver systems/carbon/carbon.scss), :root, html e body passam a ser o próprio contêiner. */
 const scopeRoot = {
@@ -12,7 +13,7 @@ const scopeRoot = {
 }
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), licencas()],
   css: {
     postcss: { plugins: [scopeRoot] },
     preprocessorOptions: { scss: { quietDeps: true } },

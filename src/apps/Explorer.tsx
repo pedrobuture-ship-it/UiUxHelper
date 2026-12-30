@@ -56,7 +56,7 @@ export function Explorer({ system, onOpen }: { system: DesignSystem; onOpen: (ta
       </div>
       <div className="statusbar">
         <span>
-          {count} {count === 1 ? 'item' : 'itens'}
+          {count} {count === 1 ? 'item' : 'itens'} · sem vínculo oficial
         </span>
         <a href={system.docsUrl} target="_blank" rel="noreferrer">
           Site oficial ↗
