@@ -73,6 +73,10 @@
 .gv-box > .br-header,
 .gv-box > .br-footer { min-width: 560px; }
 
+/* O carrossel mede o palco em porcentagem: sem altura definida, os slides ficam com zero. */
+.gv .br-carousel { --carousel-min-height: 240px; height: 240px; }
+.gv-dark .br-carousel .carousel-content { color: var(--color-light); }
+
 /* Fora do fluxo (camada da janela e calendário) a caixa só leva o CSS, sem pintar nada. */
 .overlay-host > .gv,
 .gv.gv-portal { display: contents; }

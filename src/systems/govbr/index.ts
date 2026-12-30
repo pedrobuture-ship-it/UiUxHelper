@@ -1,5 +1,5 @@
 import {
-  ArrowRightRegular, ArrowUploadRegular, CalendarLtrRegular, CheckboxCheckedRegular, ChevronDownRegular, ChevronRightRegular, CursorClickRegular, LineHorizontal1Regular, ListRegular, MoreHorizontalRegular, NavigationRegular, PanelBottomRegular, PersonCircleRegular, PersonRegular, RadioButtonRegular, SparkleRegular, SpinnerIosRegular, SquareRegular, StepsRegular, TabDesktopRegular, TagRegular, TextBulletListRegular, TextBulletListTreeRegular, TextDirectionHorizontalRightRegular, TextboxMoreRegular, TextboxRegular, ToggleRightRegular, TooltipQuoteRegular, WindowHeaderHorizontalRegular,
+  ArrowRightRegular, ArrowUploadRegular, CalendarLtrRegular, CheckboxCheckedRegular, ChevronDownRegular, ChevronDownUpRegular, ChevronRightRegular, ColumnTripleRegular, CursorClickRegular, LineHorizontal1Regular, ListRegular, MoreHorizontalRegular, NavigationRegular, PanelBottomRegular, PersonCircleRegular, PersonRegular, RadioButtonRegular, SparkleRegular, SpinnerIosRegular, SquareRegular, SquareShadowRegular, StepsRegular, TabDesktopRegular, TableRegular, TagRegular, TextBulletListRegular, TextBulletListSquareSearchRegular, TextBulletListTreeRegular, TextDirectionHorizontalRightRegular, TextboxMoreRegular, TextboxRegular, ToggleRightRegular, TooltipQuoteRegular, WindowHeaderHorizontalRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
@@ -39,7 +39,7 @@ export const govbr: DesignSystem = {
     { kind: 'start', name: 'Como começar', url: 'https://www.gov.br/ds/como-comecar/introducao' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://gitlab.com/govbr-ds/bibliotecas/react-components' },
   ],
-  categories: [basics, forms, navigation],
+  categories: [basics, forms, navigation, content],
   loadFrame: () => import('./Frame'),
   components: [
     entry(basics, 'button', 'Button', CursorClickRegular, 'Ações, com três níveis de ênfase.'),
@@ -71,5 +71,11 @@ export const govbr: DesignSystem = {
     entry(navigation, 'wizard', 'Wizard', ArrowRightRegular, 'Tarefa longa em etapas.'),
     entry(navigation, 'skip-link', 'Skip Link', TextDirectionHorizontalRightRegular, 'Atalhos para pular ao conteúdo.'),
     entry(navigation, 'footer', 'Footer', PanelBottomRegular, 'Rodapé com mapa de links.'),
+    entry(content, 'accordion', 'Accordion', ChevronDownUpRegular, 'Blocos que abrem e fecham.'),
+    entry(content, 'card', 'Card', SquareShadowRegular, 'Um assunto e suas ações num bloco.'),
+    entry(content, 'carousel', 'Carousel', ColumnTripleRegular, 'Destaques alternados no mesmo espaço.'),
+    entry(content, 'list', 'List', TextBulletListSquareSearchRegular, 'Itens parecidos em sequência.'),
+    entry(content, 'item', 'Item', MoreHorizontalRegular, 'A linha de uma lista ou menu.'),
+    entry(content, 'table', 'Table', TableRegular, 'Dados em linhas e colunas.'),
   ],
 }
