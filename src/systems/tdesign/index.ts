@@ -5,10 +5,12 @@ import {
   ColorRegular, CalendarLtrRegular, FormRegular, ClockRegular, ArrowUploadRegular,
   PersonCircleRegular, AlertBadgeRegular, CalendarMonthRegular, CardUiRegular, ChevronDownUpRegular, CommentRegular, TextBulletListRegular, MailInboxRegular, ImageRegular, ZoomInRegular, AppsListRegular, SpinnerIosRegular,
   DataBarHorizontalRegular, QrCodeRegular, StarRegular, DocumentOnePageRegular, DataTrendingRegular, SlideMultipleRegular, TableRegular, TagMultipleRegular, TimelineRegular, TooltipQuoteRegular, DropRegular,
+  AccessibilityRegular, BracesRegular, CodeRegular, DesignIdeasRegular,
   WarningRegular, WindowRegular, PanelRightExpandRegular, CompassNorthwestRegular, ChatEmptyRegular, AlertRegular, QuestionCircleRegular, WindowNewRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
+const base = 'Fundamentos · Base'
 const basics = 'Básicos'
 const layout = 'Leiaute'
 const navigation = 'Navegação'
@@ -28,6 +30,7 @@ const load = (folder: 'components' | 'pages') => (category: string, id: string, 
   load: modules[`./${folder}/${id}.tsx`],
 })
 const entry = load('components')
+const page = load('pages')
 
 export const tdesign: DesignSystem = {
   id: 'tdesign',
@@ -43,9 +46,14 @@ export const tdesign: DesignSystem = {
     { kind: 'start', name: 'Instalação', url: 'https://tdesign.tencent.com/react/getting-started' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/Tencent/tdesign-react' },
   ],
-  categories: [basics, layout, navigation, forms, data, feedback],
+  categories: [base, basics, layout, navigation, forms, data, feedback],
   loadFrame: () => import('./Frame'),
   components: [
+    page(base, 'principles', 'Princípios', CompassNorthwestRegular, 'Os quatro valores de design.'),
+    page(base, 'tokens', 'Tokens e temas', BracesRegular, 'Variáveis CSS, claro e escuro.'),
+    page(base, 'accessibility', 'Acessibilidade', AccessibilityRegular, 'O que a documentação pede.'),
+    page(base, 'start-design', 'Começar: design', DesignIdeasRegular, 'Bibliotecas do Figma.'),
+    page(base, 'start-develop', 'Começar: código', CodeRegular, 'Instalar e usar em React.'),
     entry(basics, 'button', 'Button', CursorClickRegular, 'Dispara uma ação.'),
     entry(basics, 'icon', 'Icon', IconsRegular, 'Os ícones do pacote próprio.'),
     entry(basics, 'link', 'Link', LinkRegular, 'Leva a outra página.'),
