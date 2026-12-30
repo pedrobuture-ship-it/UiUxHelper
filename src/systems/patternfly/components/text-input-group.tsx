@@ -27,7 +27,7 @@ function Demo({ values }: { values: Values }) {
         }}
       >
         {!!values.labels && (
-          <LabelGroup>
+          <LabelGroup aria-label="Filtros digitados">
             {labels.map((l) => (
               <Label key={l} variant="outline" closeBtnAriaLabel={`Remover ${l}`} onClose={() => setLabels(labels.filter((x) => x !== l))}>
                 {l}
@@ -89,7 +89,7 @@ const doc: ComponentDoc = {
         [
           line(`<TextInputGroupMain${v.icon ? ' icon={<SearchIcon />}' : ''} value={value} onChange={(_, v) => setValue(v)}`, 'icon'),
           line(`  aria-label="Filtrar" placeholder=${attr(v.placeholder)}${v.labels ? '>' : ' />'}`, 'placeholder'),
-          ...(v.labels ? [line('  <LabelGroup>', 'labels'), line('    <Label variant="outline">api</Label>', 'labels'), line('  </LabelGroup>', 'labels'), line('</TextInputGroupMain>', 'labels')] : []),
+          ...(v.labels ? [line('  <LabelGroup aria-label="Filtros digitados">', 'labels'), line('    <Label variant="outline">api</Label>', 'labels'), line('  </LabelGroup>', 'labels'), line('</TextInputGroupMain>', 'labels')] : []),
           ...(v.clear
             ? [line('<TextInputGroupUtilities>', 'clear'), line('  <Button variant="plain" aria-label="Limpar" icon={<TimesIcon />} onClick={() => setValue(\'\')} />', 'clear'), line('</TextInputGroupUtilities>', 'clear')]
             : []),

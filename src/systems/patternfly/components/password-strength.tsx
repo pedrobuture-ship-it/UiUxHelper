@@ -59,7 +59,7 @@ const doc: ComponentDoc = {
         {
           title: 'Quando avisar',
           good: { caption: 'Os requisitos aparecem antes de digitar.', node: <Demo values={{ min: 8, number: true }} /> },
-          bad: { caption: 'Só depois de enviar a pessoa descobre a regra.', node: <HelperText><HelperTextItem variant="error">Senha inválida.</HelperTextItem></HelperText> },
+          bad: { caption: 'Só depois de enviar a pessoa descobre a regra.', node: <HelperText><HelperTextItem variant="error" screenReaderText="erro">Senha inválida.</HelperTextItem></HelperText> },
         },
       ]}
       tips={['Use ícone e texto além da cor.', 'Permita colar e usar gerenciador de senhas.']}
@@ -75,11 +75,11 @@ const doc: ComponentDoc = {
         line('  <TextInput id="senha" type="password" value={password} onChange={(_, v) => setPassword(v)} />'),
         line('  <FormHelperText>'),
         line('    <HelperText component="ul">'),
-        line(`      <HelperTextItem component="li" variant={long ? 'success' : 'indeterminate'} icon={long ? <CheckCircleIcon /> : undefined}>`, 'min'),
+        line(`      <HelperTextItem component="li" variant={long ? 'success' : 'indeterminate'} icon={long ? <CheckCircleIcon /> : undefined} screenReaderText={long ? 'atendido' : 'pendente'}>`, 'min'),
         line(`        Pelo menos ${v.min} caracteres`, 'min'),
         line('      </HelperTextItem>'),
-        ...(v.number ? [line("      <HelperTextItem component=\"li\" variant={hasNumber ? 'success' : 'indeterminate'}>Um número</HelperTextItem>", 'number')] : []),
-        ...(v.upper ? [line("      <HelperTextItem component=\"li\" variant={hasUpper ? 'success' : 'indeterminate'}>Uma letra maiúscula</HelperTextItem>", 'upper')] : []),
+        ...(v.number ? [line("      <HelperTextItem component=\"li\" variant={hasNumber ? 'success' : 'indeterminate'} screenReaderText={hasNumber ? 'atendido' : 'pendente'}>Um número</HelperTextItem>", 'number')] : []),
+        ...(v.upper ? [line("      <HelperTextItem component=\"li\" variant={hasUpper ? 'success' : 'indeterminate'} screenReaderText={hasUpper ? 'atendido' : 'pendente'}>Uma letra maiúscula</HelperTextItem>", 'upper')] : []),
         line('    </HelperText>'),
         line('  </FormHelperText>'),
         line('</FormGroup>'),

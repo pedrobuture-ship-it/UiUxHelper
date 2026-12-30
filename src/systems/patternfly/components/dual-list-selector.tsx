@@ -37,7 +37,7 @@ function Demo({ values }: { values: Values }) {
       <DualListSelectorPane title="Disponíveis" status={values.status ? `${picked(available).length} de ${available.length} marcadas` : undefined} searchInput={values.search ? search : undefined} isDisabled={off}>
         {list(available.filter((o) => o.toLowerCase().includes(filter.toLowerCase())), 'Permissões disponíveis')}
       </DualListSelectorPane>
-      <DualListSelectorControlsWrapper>
+      <DualListSelectorControlsWrapper aria-label="Mover entre as listas">
         <DualListSelectorControl icon={<AngleRightIcon />} aria-label="Adicionar marcadas" isDisabled={off || !picked(available).length} onClick={() => move(picked(available), true)} />
         <DualListSelectorControl icon={<AngleDoubleRightIcon />} aria-label="Adicionar todas" isDisabled={off || !available.length} onClick={() => move(available, true)} />
         <DualListSelectorControl icon={<AngleDoubleLeftIcon />} aria-label="Remover todas" isDisabled={off || !chosen.length} onClick={() => move(chosen, false)} />
@@ -57,7 +57,7 @@ const doc: ComponentDoc = {
     bool('isDisabled', 'Desativado', false),
   ],
   Preview: ({ values }) => (
-    <div className="ptf-full">
+    <div className="ptf-full ptf-scroll">
       <Demo values={values} />
     </div>
   ),
@@ -93,7 +93,7 @@ const doc: ComponentDoc = {
         line("      <DualListSelectorListItem onOptionSelect={() => {}}>Leitura</DualListSelectorListItem>"),
         line('    </DualListSelectorList>'),
         line('  </DualListSelectorPane>'),
-        line('  <DualListSelectorControlsWrapper>'),
+        line('  <DualListSelectorControlsWrapper aria-label="Mover entre as listas">'),
         line("    <DualListSelectorControl icon={<AngleRightIcon />} aria-label=\"Adicionar\" onClick={() => setChosen(['Leitura'])} />"),
         line('  </DualListSelectorControlsWrapper>'),
         line('  <DualListSelectorPane title="Escolhidas" isChosen>'),

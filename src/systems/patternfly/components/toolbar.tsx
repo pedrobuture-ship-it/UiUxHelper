@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button, Checkbox, Label, LabelGroup, Pagination, SearchInput, Toolbar, ToolbarContent, ToolbarGroup, ToolbarItem, type ToolbarProps } from '@patternfly/react-core'
+import { Button, Checkbox, Label, LabelGroup, Pagination, SearchInput, Toolbar, ToolbarContent, ToolbarGroup, ToolbarItem, type PaginationTitles, type ToolbarProps } from '@patternfly/react-core'
 import { CogIcon, SyncAltIcon } from '@patternfly/react-icons'
 import { flag, jsx, line, propTable, str } from '../../code'
 import { bool, choice } from '../../controls'
@@ -7,18 +7,18 @@ import type { ComponentDoc, Values } from '../../types'
 import { Usage } from '../../usage'
 import { example, icons } from '../kit'
 
-export const paginationTitles = {
+export const paginationTitles: PaginationTitles = {
   items: 'itens',
   page: 'página',
   pages: 'páginas',
   itemsPerPage: 'Itens por página',
   perPageSuffix: 'por página',
-  toFirstPage: 'Ir para a primeira página',
-  toPreviousPage: 'Ir para a página anterior',
-  toNextPage: 'Ir para a próxima página',
-  toLastPage: 'Ir para a última página',
-  optionsToggle: 'Itens por página',
-  currPage: 'Página atual',
+  toFirstPageAriaLabel: 'Ir para a primeira página',
+  toPreviousPageAriaLabel: 'Ir para a página anterior',
+  toNextPageAriaLabel: 'Ir para a próxima página',
+  toLastPageAriaLabel: 'Ir para a última página',
+  optionsToggleAriaLabel: 'Itens por página',
+  currPageAriaLabel: 'Página atual',
   paginationAriaLabel: 'Paginação',
   ofWord: 'de',
 }

@@ -12,7 +12,7 @@ import { attr, example, icons, lines } from '../kit'
 function Demo({ values }: { values: Values }) {
   const [open, setOpen] = useState(true)
   return (
-    <NoNavigation className="ptf-full">
+    <NoNavigation className="ptf-full ptf-scroll">
       <Masthead display={{ default: values.display as 'inline' | 'stack' }} inset={{ default: values.inset as 'insetMd' }}>
         <MastheadMain>
           {!!values.toggle && (

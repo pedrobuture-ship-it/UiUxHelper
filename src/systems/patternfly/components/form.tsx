@@ -22,7 +22,7 @@ function Demo({ values }: { values: Values }) {
         <TextInput id="pf-form-name" value={name} isRequired={values.required as boolean} validated={error ? 'error' : 'default'} onChange={(_, v) => setName(v)} onBlur={() => setTouched(true)} />
         <FormHelperText>
           <HelperText>
-            <HelperTextItem variant={error ? 'error' : 'default'}>{error ? 'Use letras minúsculas, números e hífens. Ex.: loja-web' : 'Letras minúsculas, números e hífens.'}</HelperTextItem>
+            <HelperTextItem variant={error ? 'error' : 'default'} screenReaderText="erro">{error ? 'Use letras minúsculas, números e hífens. Ex.: loja-web' : 'Letras minúsculas, números e hífens.'}</HelperTextItem>
           </HelperText>
         </FormHelperText>
       </FormGroup>
@@ -92,8 +92,8 @@ const doc: ComponentDoc = {
         },
         {
           title: 'Mensagem de erro',
-          good: { caption: 'Diz o que houve e como corrigir.', node: <HelperText><HelperTextItem variant="error">Informe a data como DD/MM/AAAA.</HelperTextItem></HelperText> },
-          bad: { caption: 'Não ajuda a resolver.', node: <HelperText><HelperTextItem variant="error">Entrada inválida.</HelperTextItem></HelperText> },
+          good: { caption: 'Diz o que houve e como corrigir.', node: <HelperText><HelperTextItem variant="error" screenReaderText="erro">Informe a data como DD/MM/AAAA.</HelperTextItem></HelperText> },
+          bad: { caption: 'Não ajuda a resolver.', node: <HelperText><HelperTextItem variant="error" screenReaderText="erro">Entrada inválida.</HelperTextItem></HelperText> },
         },
       ]}
       tips={[
@@ -119,7 +119,7 @@ const doc: ComponentDoc = {
           line('  <TextInput id="name" value={name} onChange={(_, value) => setName(value)}'),
           line(v.validate ? "    validated={invalid ? 'error' : 'default'} />" : '  />', 'validate'),
           ...(v.validate
-            ? [line('  <FormHelperText>', 'validate'), line('    <HelperText>', 'validate'), line("      <HelperTextItem variant={invalid ? 'error' : 'default'}>Letras minúsculas, números e hífens.</HelperTextItem>", 'validate'), line('    </HelperText>', 'validate'), line('  </FormHelperText>', 'validate')]
+            ? [line('  <FormHelperText>', 'validate'), line('    <HelperText>', 'validate'), line("      <HelperTextItem variant={invalid ? 'error' : 'default'} screenReaderText=\"erro\">Letras minúsculas, números e hífens.</HelperTextItem>", 'validate'), line('    </HelperText>', 'validate'), line('  </FormHelperText>', 'validate')]
             : []),
           line('</FormGroup>'),
           ...(v.section ? [line('</FormSection>', 'section')] : []),

@@ -39,7 +39,7 @@ export const patternfly: DesignSystem = {
   notice: 'PatternFly e Red Hat são marcas da Red Hat, LLC. Esta pasta é independente, sem vínculo, patrocínio ou endosso da Red Hat.',
   docsUrl: 'https://www.patternfly.org/',
   docs: [
-    { kind: 'components', name: 'Componentes', url: 'https://www.patternfly.org/components/all-components' },
+    { kind: 'components', name: 'Componentes', url: 'https://www.patternfly.org/components/about-modal' },
     { kind: 'foundations', name: 'Fundamentos e estilos', url: 'https://www.patternfly.org/foundations-and-styles/overview' },
     { kind: 'foundations', name: 'Cores', url: 'https://www.patternfly.org/foundations-and-styles/colors' },
     { kind: 'start', name: 'Começar a desenvolver', url: 'https://www.patternfly.org/get-started/develop' },

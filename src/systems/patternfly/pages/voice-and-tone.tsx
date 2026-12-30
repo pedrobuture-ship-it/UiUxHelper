@@ -4,10 +4,10 @@ import { Cards, Points, Section, Segmented, Table } from '../../page'
 import type { PageDoc } from '../../types'
 
 const situations = {
-  'tarefa feita': { variant: 'success', title: 'Cluster criado', text: 'Ele já pode receber seus primeiros projetos.', tone: 'Apoio, sem festa.' },
-  'falha': { variant: 'danger', title: 'O cluster não foi criado', text: 'A cota da região acabou. Para continuar, escolha outra região.', tone: 'Profissional e direto.' },
-  'cobrança': { variant: 'warning', title: 'Pagamento em atraso', text: 'A fatura de março venceu. Pague até dia 30 para manter o acesso.', tone: 'Informativo e profissional.' },
-  'primeira visita': { variant: 'info', title: 'Vamos conhecer o painel?', text: 'Em 2 minutos você vê onde acompanhar seus projetos.', tone: 'Informativo e acolhedor.' },
+  'tarefa feita': { variant: 'success', label: 'Sucesso:', title: 'Cluster criado', text: 'Ele já pode receber seus primeiros projetos.', tone: 'Apoio, sem festa.' },
+  'falha': { variant: 'danger', label: 'Erro:', title: 'O cluster não foi criado', text: 'A cota da região acabou. Para continuar, escolha outra região.', tone: 'Profissional e direto.' },
+  'cobrança': { variant: 'warning', label: 'Atenção:', title: 'Pagamento em atraso', text: 'A fatura de março venceu. Pague até dia 30 para manter o acesso.', tone: 'Informativo e profissional.' },
+  'primeira visita': { variant: 'info', label: 'Informação:', title: 'Vamos conhecer o painel?', text: 'Em 2 minutos você vê onde acompanhar seus projetos.', tone: 'Informativo e acolhedor.' },
 } as const
 
 function Page() {
@@ -36,7 +36,7 @@ function Page() {
       <Section title="O tom muda">
         <p>Pergunte: do que a pessoa precisa agora, no que está pensando e como se sente?</p>
         <Segmented label="Situação" value={situation} options={Object.keys(situations) as (keyof typeof situations)[]} onChange={setSituation} />
-        <Alert variant={s.variant} isInline title={s.title} component="p">
+        <Alert variant={s.variant} variantLabel={s.label} isInline title={s.title} component="p">
           {s.text}
         </Alert>
         <p>

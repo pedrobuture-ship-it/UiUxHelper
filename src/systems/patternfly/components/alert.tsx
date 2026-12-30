@@ -70,7 +70,7 @@ const doc: ComponentDoc = {
     bool('timeout', 'Some sozinho (flutuante)', false, { prop: 'timeout' }),
   ],
   Preview: ({ values }) => <Demo key={`${values.presentation}-${values.variant}`} values={values} />,
-  Sample: ({ option }) => <Alert variant={option as AlertProps['variant']} isInline isPlain title={variants[option as keyof typeof variants]} />,
+  Sample: ({ option }) => <Alert variant={option as AlertProps['variant']} variantLabel="" isInline isPlain title={variants[option as keyof typeof variants]} />,
   Usage: () => (
     <Usage
       intro={
@@ -98,6 +98,7 @@ const doc: ComponentDoc = {
     const alert = lines(
       ['<Alert', 'variant'],
       [`  variant="${v.variant}"`, 'variant'],
+      [`  variantLabel="${variants[v.variant as keyof typeof variants]}:"`, 'variant'],
       [`  title=${attr(v.title)}`, 'title'],
       !toast && !!v.isInline && ['  isInline', 'isInline'],
       !!v.isPlain && ['  isPlain', 'isPlain'],

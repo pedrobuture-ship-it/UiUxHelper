@@ -16,22 +16,22 @@ function Page() {
             { title: 'Como resolver', text: 'Para entrar no servidor manualmente, clique em Entrar.' },
           ]}
         />
-        <Alert variant="danger" isInline title="Falha na entrada automática" component="p" actionLinks={<AlertActionLink>Entrar</AlertActionLink>}>
+        <Alert variant="danger" variantLabel="Erro:" isInline title="Falha na entrada automática" component="p" actionLinks={<AlertActionLink>Entrar</AlertActionLink>}>
           A chave SSH não está disponível ou pede senha. Para acessar o servidor, entre manualmente.
         </Alert>
       </Section>
 
       <Section title="Não culpe">
         <Compare
-          good={{ caption: 'Fala do problema.', node: <Alert variant="danger" isInline isPlain title="As credenciais não foram informadas." component="p" /> }}
-          bad={{ caption: 'Aponta o dedo.', node: <Alert variant="danger" isInline isPlain title="Você não informou suas credenciais." component="p" /> }}
+          good={{ caption: 'Fala do problema.', node: <Alert variant="danger" variantLabel="Erro:" isInline isPlain title="As credenciais não foram informadas." component="p" /> }}
+          bad={{ caption: 'Aponta o dedo.', node: <Alert variant="danger" variantLabel="Erro:" isInline isPlain title="Você não informou suas credenciais." component="p" /> }}
         />
       </Section>
 
       <Section title="Sem jargão, com saída">
         <Compare
-          good={{ caption: 'Diz o que fazer.', node: <Alert variant="danger" isInline isPlain title="A tarefa está desatualizada. Para mantê-la ativa, atualize a versão." component="p" /> }}
-          bad={{ caption: 'Código interno e nada a fazer.', node: <Alert variant="danger" isInline isPlain title="Erro 5959: versão obsoleta. Término pendente." component="p" /> }}
+          good={{ caption: 'Diz o que fazer.', node: <Alert variant="danger" variantLabel="Erro:" isInline isPlain title="A tarefa está desatualizada. Para mantê-la ativa, atualize a versão." component="p" /> }}
+          bad={{ caption: 'Código interno e nada a fazer.', node: <Alert variant="danger" variantLabel="Erro:" isInline isPlain title="Erro 5959: versão obsoleta. Término pendente." component="p" /> }}
         />
       </Section>
 

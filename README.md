@@ -119,6 +119,7 @@ Cada `Frame` e componente é carregado sob demanda, então uma empresa nova não
 - Menus, dicas e popovers iriam para o `body`: a transformação `patternflyPortals` de `vite.config.ts` os leva para a janela (o build falha se o `Popper` do pacote mudar). `Modal` e `AlertGroup` precisam de `appendTo={useAppendTo()}` (`patternfly/context.tsx`).
 - O Monaco é servido pelo próprio site (`patternfly/monaco.ts`), sem CDN. O `overrides` de `package.json` sobe o `dompurify` que ele fixa.
 - As páginas de fundamentos leem os tokens do CSS do pacote (`patternfly/tokens.tsx`), então mudam com o tema.
+- Alguns textos de leitor de tela da biblioteca continuam em inglês porque o componente não os deixa trocar: o estado do texto de apoio no `LoginForm`, o botão de etapas do `Wizard` em tela estreita, a alça do `DragDropSort` e as setas e o ano no calendário do `DatePicker`.
 - Ficaram de fora as extensões em pacotes separados (Chatbot, que depende de bibliotecas de analytics, Component groups, Log viewer, Topology, Quick starts, Console, Data view e Templates), os gráficos com ECharts e o que o pacote marca como descontinuado.
 - Sem logotipo da Red Hat nem do PatternFly e sem os ícones de marcas. As [diretrizes de marca da Red Hat](https://www.redhat.com/en/about/trademark-guidelines-and-policies) pedem que as marcas dela fiquem no texto, não em títulos: aqui “PatternFly” aparece como nome da pasta e das janelas só para identificar o sistema.
 

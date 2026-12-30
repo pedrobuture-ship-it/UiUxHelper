@@ -23,15 +23,15 @@ function Page() {
 
       <Section title="Comece pelo benefício">
         <Compare
-          good={{ caption: 'O objetivo vem primeiro.', node: <Alert variant="info" isInline isPlain title="Para receber avisos, ative as notificações." component="p" /> }}
-          bad={{ caption: 'A instrução vem sem motivo.', node: <Alert variant="info" isInline isPlain title="Ative as notificações se quiser receber avisos." component="p" /> }}
+          good={{ caption: 'O objetivo vem primeiro.', node: <Alert variant="info" variantLabel="Informação:" isInline isPlain title="Para receber avisos, ative as notificações." component="p" /> }}
+          bad={{ caption: 'A instrução vem sem motivo.', node: <Alert variant="info" variantLabel="Informação:" isInline isPlain title="Ative as notificações se quiser receber avisos." component="p" /> }}
         />
       </Section>
 
       <Section title="Diga o que dá para fazer">
         <Compare
-          good={{ caption: 'Positivo e com próximo passo.', node: <Alert variant="warning" isInline isPlain title="Para abrir este arquivo, ajuste suas permissões." component="p" /> }}
-          bad={{ caption: 'Só o que está proibido.', node: <Alert variant="warning" isInline isPlain title="Suas configurações não permitem o acesso a este arquivo." component="p" /> }}
+          good={{ caption: 'Positivo e com próximo passo.', node: <Alert variant="warning" variantLabel="Atenção:" isInline isPlain title="Para abrir este arquivo, ajuste suas permissões." component="p" /> }}
+          bad={{ caption: 'Só o que está proibido.', node: <Alert variant="warning" variantLabel="Atenção:" isInline isPlain title="Suas configurações não permitem o acesso a este arquivo." component="p" /> }}
         />
       </Section>
 

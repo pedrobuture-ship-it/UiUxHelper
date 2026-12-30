@@ -1,11 +1,12 @@
 import { useState } from 'react'
-import { EmptyState, EmptyStateBody, Label } from '@patternfly/react-core'
+import { EmptyState, EmptyStateBody, Label, MenuToggle } from '@patternfly/react-core'
+import { EllipsisVIcon } from '@patternfly/react-icons'
 import { ActionsColumn, ExpandableRowContent, Table, Tbody, Td, Th, Thead, Tr, type TableProps } from '@patternfly/react-table'
 import { propTable } from '../../code'
 import { bool, range } from '../../controls'
 import type { ComponentDoc, Values } from '../../types'
 import { Usage } from '../../usage'
-import { lines, state, useStateImport } from '../kit'
+import { importFrom, lines, state, useStateImport } from '../kit'
 import { example as base } from '../../code'
 
 const rows = [
@@ -34,7 +35,7 @@ function Demo({ values }: { values: Values }) {
     values.sortable ? { sort: { sortBy: sort, onSort: (_: unknown, index: number, direction: 'asc' | 'desc') => setSort({ index, direction }), columnIndex } } : {}
   const columns = (values.slim ? 2 : 4) + Number(!!values.expandable) + Number(!!values.selectable) + Number(!!values.rowActions)
   return (
-    <div className="ptf-full">
+    <div className="ptf-full ptf-scroll">
       <Table
         aria-label="Serviços"
         variant={values.compact ? 'compact' : undefined}
@@ -75,7 +76,12 @@ function Demo({ values }: { values: Values }) {
               )}
               {!!values.rowActions && (
                 <Td isActionCell>
-                  <ActionsColumn items={actions} />
+                  <ActionsColumn
+                    items={actions}
+                    actionsToggle={({ onToggle, isOpen, isDisabled, toggleRef }) => (
+                      <MenuToggle ref={toggleRef} variant="plain" aria-label={`Ações de ${r.name}`} isExpanded={isOpen} isDisabled={isDisabled} onClick={onToggle} icon={<EllipsisVIcon />} />
+                    )}
+                  />
                 </Td>
               )}
             </Tr>
@@ -142,7 +148,7 @@ const doc: ComponentDoc = {
     base({
       from: '@patternfly/react-table',
       imports: ['Table', 'Thead', 'Tbody', 'Tr', 'Th', 'Td', ...(v.rowActions ? ['ActionsColumn'] : []), ...(v.expandable ? ['ExpandableRowContent'] : [])],
-      extraImports: [(!!v.selectable || !!v.expandable) && useStateImport],
+      extraImports: [(!!v.selectable || !!v.expandable) && useStateImport, !!v.rowActions && importFrom('@patternfly/react-core', 'MenuToggle'), !!v.rowActions && importFrom('@patternfly/react-icons', 'EllipsisVIcon')],
       setup: [
         ...lines("const rows = [{ name: 'pagamentos', replicas: 3 }, { name: 'catalogo', replicas: 5 }]"),
         ...(v.selectable ? [state('selected', '[] as string[]')] : []),
@@ -174,7 +180,12 @@ const doc: ComponentDoc = {
         '        <Td dataLabel="Serviço">{row.name}</Td>',
         '        <Td dataLabel="Réplicas">{row.replicas}</Td>',
         !!v.rowActions && ['        <Td isActionCell>', 'rowActions'],
-        !!v.rowActions && "          <ActionsColumn items={[{ title: 'Reiniciar' }, { isSeparator: true }, { title: 'Excluir', isDanger: true }]} />",
+        !!v.rowActions && ['          <ActionsColumn', 'rowActions'],
+        !!v.rowActions && "            items={[{ title: 'Reiniciar' }, { isSeparator: true }, { title: 'Excluir', isDanger: true }]}",
+        !!v.rowActions && '            actionsToggle={({ onToggle, isOpen, toggleRef }) => (',
+        !!v.rowActions && '              <MenuToggle ref={toggleRef} variant="plain" aria-label={`Ações de ${row.name}`} isExpanded={isOpen} onClick={onToggle} icon={<EllipsisVIcon />} />',
+        !!v.rowActions && '            )}',
+        !!v.rowActions && '          />',
         !!v.rowActions && '        </Td>',
         '      </Tr>',
         !!v.expandable && ['      {open === row.name && (', 'expandable'],

@@ -15,6 +15,9 @@ function Demo({ values }: { values: Values }) {
       locale={String(values.locale)}
       weekStart={Number(values.weekStart) as Weekday}
       validators={values.weekdays ? [weekdays] : undefined}
+      prevMonthAriaLabel="Mês anterior"
+      nextMonthAriaLabel="Próximo mês"
+      yearInputAriaLabel="Ano"
       inlineProps={values.inline ? { component: 'article', title: 'Data da entrega', ariaLabelledby: 'pf-cal-title' } : undefined}
       onChange={(_, d) => setDate(d)}
       onMonthChange={(_, d) => d && setDate(d)}

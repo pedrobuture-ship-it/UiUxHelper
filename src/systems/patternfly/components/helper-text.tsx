@@ -6,10 +6,12 @@ import type { ComponentDoc, Values } from '../../types'
 import { Usage } from '../../usage'
 import { example, icons } from '../kit'
 
+const readAs: Record<string, string> = { indeterminate: 'pendente', success: 'atendido', warning: 'alerta', error: 'erro' }
+
 const toProps = (v: Values): HelperTextItemProps => ({
   variant: v.variant as HelperTextItemProps['variant'],
   icon: v.icon ? <InfoCircleIcon /> : undefined,
-  screenReaderText: v.variant === 'default' ? undefined : `estado: ${v.variant}`,
+  screenReaderText: readAs[String(v.variant)],
 })
 
 const doc: ComponentDoc = {
@@ -44,8 +46,8 @@ const doc: ComponentDoc = {
             caption: 'Requisitos que mudam de estado enquanto se digita.',
             node: (
               <HelperText component="ul">
-                <HelperTextItem component="li" variant="success" icon={<CheckIcon />}>Pelo menos 8 caracteres</HelperTextItem>
-                <HelperTextItem component="li" variant="indeterminate">Um número</HelperTextItem>
+                <HelperTextItem component="li" variant="success" screenReaderText="atendido" icon={<CheckIcon />}>Pelo menos 8 caracteres</HelperTextItem>
+                <HelperTextItem component="li" variant="indeterminate" screenReaderText="pendente">Um número</HelperTextItem>
               </HelperText>
             ),
           },
@@ -61,7 +63,7 @@ const doc: ComponentDoc = {
       extraImports: [icons(!!v.icon && 'InfoCircleIcon')],
       body: [
         { text: '<HelperText>' },
-        ...jsx('HelperTextItem', [str('variant', v.variant, 'default'), raw('icon', v.icon, 'icon={<InfoCircleIcon />}')], [text('text', v.text)]).map((l) => ({ ...l, text: `  ${l.text}` })),
+        ...jsx('HelperTextItem', [str('variant', v.variant, 'default'), raw('icon', v.icon, 'icon={<InfoCircleIcon />}'), str('screenReaderText', readAs[String(v.variant)] ?? '', '')], [text('text', v.text)]).map((l) => ({ ...l, text: `  ${l.text}` })),
         { text: '</HelperText>' },
       ],
     }),
