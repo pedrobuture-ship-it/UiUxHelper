@@ -112,6 +112,16 @@ Cada `Frame` e componente é carregado sob demanda, então uma empresa nova não
 - O logotipo do Ant Design e os ícones de marcas que vêm no `@ant-design/icons` não são exibidos, e as ilustrações da documentação não foram copiadas. As imagens dos exemplos são SVG próprios (`antd/art.ts`), e o texto usa a fonte do sistema.
 - A documentação do `antd` não tem um guia de acessibilidade à parte: a página reúne o que aparece nas especificações e diz o que ficou de fora.
 
+## Particularidades do PatternFly
+
+- A pasta usa o PatternFly 6: `react-core`, `react-table`, `react-charts` (entrada `victory`), `react-code-editor` (Monaco) e `react-drag-drop`.
+- O CSS é global. O plugin `scopePatternfly` de `vite.config.ts` limita tudo a `.ptf`; o tema escuro é a classe `pf-v6-theme-dark` no quadro, e as imagens de fundo do pacote (entrada, vidro e Felt) são removidas.
+- Menus, dicas e popovers iriam para o `body`: a transformação `patternflyPortals` de `vite.config.ts` os leva para a janela (o build falha se o `Popper` do pacote mudar). `Modal` e `AlertGroup` precisam de `appendTo={useAppendTo()}` (`patternfly/context.tsx`).
+- O Monaco é servido pelo próprio site (`patternfly/monaco.ts`), sem CDN. O `overrides` de `package.json` sobe o `dompurify` que ele fixa.
+- As páginas de fundamentos leem os tokens do CSS do pacote (`patternfly/tokens.tsx`), então mudam com o tema.
+- Ficaram de fora as extensões em pacotes separados (Chatbot, que depende de bibliotecas de analytics, Component groups, Log viewer, Topology, Quick starts, Console, Data view e Templates), os gráficos com ECharts e o que o pacote marca como descontinuado.
+- Sem logotipo da Red Hat nem do PatternFly e sem os ícones de marcas. As [diretrizes de marca da Red Hat](https://www.redhat.com/en/about/trademark-guidelines-and-policies) pedem que as marcas dela fiquem no texto, não em títulos: aqui “PatternFly” aparece como nome da pasta e das janelas só para identificar o sistema.
+
 Um erro em um componente fica só na janela dele (`src/apps/Boundary.tsx`).
 
 ## Janelas, menus e pastas

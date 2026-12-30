@@ -4,7 +4,7 @@
 
 Este é um projeto independente da Buture Tech, **sem vínculo, patrocínio ou endosso** de nenhuma das empresas ou órgãos citados, atuais ou futuros.
 
-Nomes e marcas pertencem aos seus donos e aparecem só para identificar cada sistema de design. Nenhum logotipo oficial é usado: os ícones das pastas têm uma cor aproximada e duas letras. Nas páginas do GOV.BR não há brasão, a marca gov.br nem o botão de login oficial; órgãos, sistemas e pessoas dos exemplos são inventados. “Cloudscape” e “AWS” são marcas da Amazon.com, Inc. ou de suas afiliadas. Adobe, Adobe Spectrum e React Spectrum são nomes e marcas da Adobe, registradas ou não, nos Estados Unidos e/ou em outros países; a pasta Spectrum não usa logotipo, ícone de produto nem a fonte Adobe Clean. Ant Design é um projeto do Ant Group; a pasta Ant Design não usa o logotipo dele nem os ícones de marcas que vêm no pacote de ícones.
+Nomes e marcas pertencem aos seus donos e aparecem só para identificar cada sistema de design. Nenhum logotipo oficial é usado: os ícones das pastas têm uma cor aproximada e duas letras. Nas páginas do GOV.BR não há brasão, a marca gov.br nem o botão de login oficial; órgãos, sistemas e pessoas dos exemplos são inventados. “Cloudscape” e “AWS” são marcas da Amazon.com, Inc. ou de suas afiliadas. Adobe, Adobe Spectrum e React Spectrum são nomes e marcas da Adobe, registradas ou não, nos Estados Unidos e/ou em outros países; a pasta Spectrum não usa logotipo, ícone de produto nem a fonte Adobe Clean. Ant Design é um projeto do Ant Group; a pasta Ant Design não usa o logotipo dele nem os ícones de marcas que vêm no pacote de ícones. PatternFly e Red Hat são nomes e marcas da Red Hat, LLC ou de suas afiliadas; a pasta PatternFly não usa o logotipo da Red Hat, o do PatternFly nem os ícones de marcas que vêm no pacote de ícones.
 
 A licença MIT deste projeto (arquivo `LICENSE`) cobre o código e os textos daqui. Ela não cobre as bibliotecas de terceiros nem as marcas.
 
@@ -29,9 +29,15 @@ A licença MIT deste projeto (arquivo `LICENSE`) cobre o código e os textos daq
 | Source Sans 3 (fonte, no lugar da Adobe Clean; “Source” é marca da Adobe) | Adobe | OFL-1.1 |
 | Base Web e Styletron | Uber | MIT |
 | Padrão Digital de Governo (core e componentes React) | SERPRO e Dataprev | MIT |
-| Font Awesome Free 5 (ícones do GOV.BR) | Fonticons | Ícones CC BY 4.0, fontes OFL-1.1, código MIT |
+| Font Awesome Free 5 (ícones do GOV.BR e parte dos desenhos de `@patternfly/react-icons`) | Fonticons | Ícones CC BY 4.0, fontes OFL-1.1, código MIT |
 | Raleway (fonte) | The Raleway Project Authors | OFL-1.1 |
 | IBM Plex (fontes) | IBM | OFL-1.1 |
+| PatternFly (react-core, react-table, react-icons, react-styles, react-tokens, react-charts, react-code-editor, react-drag-drop e patternfly), Copyright Red Hat, Inc. | Red Hat e comunidade | MIT |
+| Red Hat Display, Red Hat Text e Red Hat Mono (fontes do PatternFly), Copyright Red Hat, Inc. | Red Hat | OFL-1.1 |
+| Victory (gráficos do PatternFly) e o que vem em victory-vendor | Formidable e autores | MIT, ISC e BSD-3-Clause |
+| Monaco Editor (Code editor do PatternFly) | Microsoft | MIT |
+| Codicons (fonte de ícones do Monaco Editor) | Microsoft | CC BY 4.0 |
+| dnd-kit (Drag and drop do PatternFly) | Claudéric Demers | MIT |
 | React | Meta | MIT |
 
 O texto completo das licenças de tudo que vai para o site, dependências indiretas inclusive, é gerado a cada `npm run build` em `dist/licencas.txt`.
