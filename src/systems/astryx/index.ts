@@ -17,7 +17,7 @@ import {
   DataUsageRegular, SquareHintRegular, SpinnerIosRegular, CircleFilled, WarningRegular, PanelBottomRegular,
   SearchSquareRegular, WindowNewRegular, PanelRightRegular, ContactCardRegular, FullScreenMaximizeRegular,
   LayerRegular, TooltipQuoteRegular, AlertRegular, CommentRegular, ChatMultipleRegular, ChatRegular, ComposeRegular,
-  WrenchRegular, MicRegular,
+  WrenchRegular, MicRegular, PaintBrushRegular, LocalLanguageRegular, EyeOffRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
@@ -178,5 +178,12 @@ export const astryx: DesignSystem = {
     entry(chat, 'chatsystemmessage', 'ChatSystemMessage', InfoRegular, 'Aviso da conversa e divisor de data'),
     entry(chat, 'chatdictationbutton', 'ChatDictationButton', MicRegular, 'Ditado por voz'),
     entry(chat, 'commentpin', 'CommentPin', CommentRegular, 'Marcador de comentários'),
+    entry(utilities, 'theme', 'Theme', PaintBrushRegular, 'Os sete temas e o modo claro ou escuro'),
+    entry(utilities, 'mediatheme', 'MediaTheme', ImageRegular, 'Cores sobre fotos e fundos invertidos'),
+    entry(utilities, 'syntaxtheme', 'SyntaxTheme', CodeRegular, 'Cores dos blocos de código'),
+    entry(utilities, 'linkprovider', 'LinkProvider', LinkRegular, 'Ligar os links ao roteador'),
+    entry(utilities, 'internationalizationprovider', 'Internacionalização', LocalLanguageRegular, 'Idioma dos textos internos'),
+    entry(utilities, 'layerprovider', 'LayerProvider', LayerRegular, 'Provedor de avisos e camadas'),
+    entry(utilities, 'visuallyhidden', 'VisuallyHidden', EyeOffRegular, 'Texto só para leitor de tela'),
   ],
 }
