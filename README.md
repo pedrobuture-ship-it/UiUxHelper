@@ -33,6 +33,12 @@ Crie `src/systems/<empresa>/pages/<id>.tsx` exportando um `PageDoc` (o component
 
 Cada `Frame` e componente é carregado sob demanda, então uma empresa nova não pesa no carregamento inicial. CSS global de uma biblioteca vaza para a página: nesse caso, isole o preview com Shadow DOM ou iframe dentro do `Frame`.
 
+## Particularidades do Carbon
+
+- O CSS do Carbon é global. `carbon/carbon.scss` compila tudo dentro de `:where(.cb)`, e um plugin PostCSS em `vite.config.ts` ajusta os seletores `:root`, `html` e `body`. Só o menu do ComboButton, que é montado no `body`, tem estilo à parte em `portal.scss`.
+- Modais, toasts e calendário são montados sobre a janela com `Overlay` (`carbon/context.tsx`).
+- Os pacotes `@carbon/*` têm um script de instalação que envia telemetria à IBM. O `.npmrc` do projeto tem `ignore-scripts=true`, que o desliga; se precisar rodar scripts de outro pacote, use `IBM_TELEMETRY_DISABLED=true`.
+
 ## Links diretos
 
 `#/fluent` abre a pasta, `#/fluent/button` abre o componente.
