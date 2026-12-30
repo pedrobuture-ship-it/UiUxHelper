@@ -232,7 +232,7 @@ a.file { color: inherit; text-align: center; text-decoration: none; }
 .page section > * + * { margin-top: 10px; }
 .page h3 { margin: 0 0 8px; font-size: 16px; }
 .page h4 { margin: 14px 0 6px; font-size: 13px; }
-.page a { color: var(--colorBrandForegroundLink); }
+.page a:where(:not([class*='ButtonBase'])) { color: var(--colorBrandForegroundLink); }
 .page code { font: 12px ui-monospace, monospace; }
 .page ul { display: flex; flex-direction: column; gap: 4px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }

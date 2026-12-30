@@ -38,3 +38,5 @@
   max-height: calc(100% - 16px);
   overflow: auto;
 }
+/* page.tsx estiliza listas soltas; a trilha do Primer continua na horizontal. */
+.pm .page nav :is(ol, ul) { flex-direction: row; gap: 0; padding-left: 0; }

@@ -11,15 +11,33 @@ import {
   AccessibilityRegular, AlertUrgentRegular, ChatRegular, CheckmarkCircleRegular, DocumentRegular,
   EyeOffRegular, InfoRegular, MegaphoneRegular, PositionToFrontRegular, RectangleLandscapeRegular,
   SpinnerIosRegular, SquareShadowRegular, ArrowAutofitDownRegular, PersonSquareRegular, TextAlignLeftRegular, ShieldQuestionRegular,
+  AlertRegular, AnimalPawPrintRegular, ArrowSyncRegular, BracesRegular, CodeRegular, ColorBackgroundRegular, CompassNorthwestRegular,
+  DesignIdeasRegular, EmojiSparkleRegular, FormRegular, HourglassRegular, LayoutRowTwoRegular, PhoneLaptopRegular, PlayCircleRegular,
+  RowTripleRegular, SaveRegular, SquareHintRegular, TextEditStyleRegular, TextFontRegular, PlugDisconnectedRegular,
+  ChevronDoubleDownRegular, DirectionsRegular, RocketRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
+const base = 'Fundamentos · Base'
+const visual = 'Fundamentos · Visual'
+const experience = 'Fundamentos · Conteúdo e experiência'
 const basics = 'Básicos'
 const forms = 'Formulários'
 const structure = 'Estrutura e navegação'
 const feedback = 'Sobreposição e avisos'
 
 const modules = import.meta.glob<Awaited<ReturnType<ComponentEntry['load']>>>('./components/*.tsx')
+
+const pageModules = import.meta.glob<Awaited<ReturnType<ComponentEntry['load']>>>('./pages/*.tsx')
+
+const page = (category: string, id: string, name: string, icon: ComponentEntry['icon'], description: string): ComponentEntry => ({
+  category,
+  id,
+  name,
+  icon,
+  description,
+  load: pageModules[`./pages/${id}.tsx`],
+})
 
 const entry = (category: string, id: string, name: string, icon: ComponentEntry['icon'], description: string): ComponentEntry => ({
   category,
@@ -42,9 +60,31 @@ export const primer: DesignSystem = {
     { kind: 'start', name: 'Começar com React', url: 'https://primer.style/product/getting-started/react/' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/primer/react' },
   ],
-  categories: [basics, forms, structure, feedback],
+  categories: [base, visual, experience, basics, forms, structure, feedback],
   loadFrame: () => import('./Frame'),
   components: [
+    page(base, 'principles', 'Princípios', CompassNorthwestRegular, 'O que guia o Primer.'),
+    page(base, 'tokens', 'Tokens e temas', BracesRegular, 'Nomes, camadas e temas.'),
+    page(base, 'accessibility', 'Acessibilidade', AccessibilityRegular, 'Contraste, teclado e palavras.'),
+    page(base, 'start-design', 'Começar: design', DesignIdeasRegular, 'Bibliotecas do Figma.'),
+    page(base, 'start-develop', 'Começar: código', CodeRegular, 'Instalar e usar em React.'),
+    page(visual, 'color', 'Cor', ColorBackgroundRegular, 'Modos, tokens e papéis.'),
+    page(visual, 'typography', 'Tipografia', TextFontRegular, 'Estilos e pesos.'),
+    page(visual, 'layout', 'Layout', LayoutRowTwoRegular, 'Faixas de tela e tipos de página.'),
+    page(visual, 'responsive', 'Responsivo', PhoneLaptopRegular, 'Aparelhos e preferências.'),
+    page(visual, 'spacing', 'Tamanho e espaço', RowTripleRegular, 'Escala, controles e cantos.'),
+    page(visual, 'iconography', 'Ícones', EmojiSparkleRegular, 'Os Octicons.'),
+    page(visual, 'motion', 'Movimento', PlayCircleRegular, 'Durações e curvas.'),
+    page(experience, 'content', 'Escrita', TextEditStyleRegular, 'Como escrever a interface.'),
+    page(experience, 'loading-pattern', 'Carregamento', HourglassRegular, 'O que mostrar na espera.'),
+    page(experience, 'emptystates', 'Estados vazios', SquareHintRegular, 'Quando não há o que mostrar.'),
+    page(experience, 'forms-pattern', 'Formulários', FormRegular, 'Pedir dados sem atrito.'),
+    page(experience, 'notifications', 'Avisos', AlertRegular, 'Qual mensagem usar.'),
+    page(experience, 'saving', 'Salvamento', SaveRegular, 'Explícito ou automático.'),
+    page(experience, 'degraded', 'Falhas parciais', PlugDisconnectedRegular, 'Quando um serviço cai.'),
+    page(experience, 'disclosure', 'Revelação progressiva', ChevronDoubleDownRegular, 'Esconder sem perder.'),
+    page(experience, 'navigation', 'Navegação', DirectionsRegular, 'Onde estou e para onde vou.'),
+    page(experience, 'onboarding', 'Apresentar recursos', RocketRegular, 'Novidades sem atrapalhar.'),
     entry(basics, 'button', 'Button', ButtonRegular, 'Dispara uma ação.'),
     entry(basics, 'iconbutton', 'Icon button', CircleSmallRegular, 'Botão só com ícone.'),
     entry(basics, 'linkbutton', 'Link button', CursorClickRegular, 'Link com cara de botão.'),
