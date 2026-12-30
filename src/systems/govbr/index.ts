@@ -1,5 +1,5 @@
 import {
-  AccessibilityRegular, AlertRegular, ArrowRightRegular, ArrowUploadRegular, BracesRegular, CalendarLtrRegular, CheckboxCheckedRegular, ChevronDownRegular, ChevronDownUpRegular, ChevronRightRegular, ClipboardTextEditRegular, CodeRegular, ColorRegular, ColumnTripleRegular, CompassNorthwestRegular, ContentViewRegular, CursorClickRegular, CursorHoverRegular, DesignIdeasRegular, HourglassRegular, IconsRegular, ImageRegular, InfoRegular, LayerDiagonalRegular, LightbulbRegular, LineHorizontal1Regular, ListRegular, MegaphoneLoudRegular, MoreHorizontalRegular, NavigationRegular, PanelBottomRegular, PersonCircleRegular, PersonRegular, PhoneLaptopRegular, PlayCircleRegular, QuestionCircleRegular, RadioButtonRegular, RulerRegular, ShapeUnionRegular, ShapesRegular, SparkleRegular, SpinnerIosRegular, SquareRegular, SquareShadowRegular, StepsRegular, TabDesktopRegular, TableRegular, TagRegular, TextBulletListRegular, TextBulletListSquareSearchRegular, TextBulletListTreeRegular, TextDirectionHorizontalRightRegular, TextFontSizeRegular, TextLineSpacingRegular, TextboxMoreRegular, TextboxRegular, ToggleRightRegular, TooltipQuoteRegular, WindowHeaderHorizontalRegular, WindowRegular,
+  AccessibilityRegular, AlertRegular, ArrowRightRegular, ArrowUploadRegular, BracesRegular, CalendarLtrRegular, CheckboxCheckedRegular, ChevronDownRegular, ChevronDownUpRegular, ChevronRightRegular, ClipboardTextEditRegular, CodeRegular, ColorRegular, ColumnTripleRegular, CompassNorthwestRegular, ContentViewRegular, CursorClickRegular, CursorHoverRegular, DesignIdeasRegular, DocumentRegular, HourglassRegular, IconsRegular, ImageRegular, InfoRegular, LayerDiagonalRegular, LightbulbRegular, LineHorizontal1Regular, ListRegular, MapRegular, MegaphoneLoudRegular, MoreHorizontalRegular, NavigationRegular, PanelBottomRegular, PersonCircleRegular, PersonRegular, PhoneLaptopRegular, PlayCircleRegular, QuestionCircleRegular, RadioButtonRegular, RulerRegular, ShapeUnionRegular, ShapesRegular, SparkleRegular, SpinnerIosRegular, SquareRegular, SquareShadowRegular, StepsRegular, TabDesktopRegular, TableRegular, TagRegular, TextBulletListRegular, TextBulletListSquareSearchRegular, TextBulletListTreeRegular, TextDirectionHorizontalRightRegular, TextFieldRegular, TextFontSizeRegular, TextGrammarCheckmarkRegular, TextLineSpacingRegular, TextboxMoreRegular, TextboxRegular, ToggleRightRegular, TooltipQuoteRegular, WindowHeaderHorizontalRegular, WindowRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
@@ -61,6 +61,10 @@ export const govbr: DesignSystem = {
     page(visual, 'motion', 'Movimento', PlayCircleRegular, 'Durações e acelerações.'),
     page(visual, 'states', 'Estados', CursorHoverRegular, 'Respostas visuais.'),
     page(visual, 'illustration', 'Ilustração', ImageRegular, 'Partes e regras.'),
+    page(experience, 'content', 'Linguagem simples', TextGrammarCheckmarkRegular, 'Voz, tom e clareza.'),
+    page(experience, 'microcopy', 'Microcopy', TextFieldRegular, 'Os textos dos componentes.'),
+    page(experience, 'navigation-pattern', 'Navegação', MapRegular, 'Hierarquia e caminhos.'),
+    page(experience, 'emptystates', 'Telas vazias', DocumentRegular, 'Quando não há o que mostrar.'),
     page(experience, 'forms-pattern', 'Formulários', ClipboardTextEditRegular, 'Rótulo, ajuda e botões.'),
     page(experience, 'density', 'Densidade', TextLineSpacingRegular, 'Mais ou menos respiro.'),
     page(experience, 'notifications', 'Avisos', MegaphoneLoudRegular, 'Qual aviso usar.'),

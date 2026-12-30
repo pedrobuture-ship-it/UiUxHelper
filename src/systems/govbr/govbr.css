@@ -97,6 +97,8 @@
 .gv .usage h3 { font-size: 13px; line-height: 1.4; }
 .gv .usage.page h3 { font-size: 16px; }
 .gv .usage ul { margin-bottom: 0; }
+/* As páginas empilham toda lista; a trilha é uma lista em linha. */
+.gv .page .crumb-list { flex-direction: row; gap: 0; }
 
 /* Caixa que serve de "tela" para o que no site real ocupa a página: menu, cabeçalho, cookiebar. */
 .gv-box { position: relative; contain: layout; overflow: auto; width: 100%; border: 1px solid var(--colorNeutralStroke1); background: var(--background); text-align: left; }
