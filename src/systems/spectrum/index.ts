@@ -1,5 +1,5 @@
 import {
-  AccessibilityRegular, AlertRegular, AppsRegular, ArrowAutofitWidthRegular, ArrowBidirectionalLeftRightRegular, ArrowDownloadRegular, ArrowSyncRegular, ArrowUploadRegular, AttachRegular, BookOpenRegular, BracesRegular, ButtonRegular, CalendarAddRegular, CalendarEditRegular, CalendarLtrRegular, CalendarMonthRegular, CalendarWeekNumbersRegular, ChatRegular, CheckboxCheckedRegular, ChevronCircleDownRegular, ChevronDownRegular, ChevronDownUpRegular, ChevronRightRegular, CircleRegular, CircleSmallRegular, ClockRegular, CodeRegular, ColorRegular, ColumnTripleRegular, CommentRegular, CompassNorthwestRegular, CursorClickRegular, CursorHoverRegular, DesignIdeasRegular, DismissRegular, DocumentRegular, FlashRegular, FormRegular, FullScreenMaximizeRegular, GaugeRegular, GlobeRegular, GridDotsRegular, GridRegular, GroupRegular, IconsRegular, ImageRegular, InfoRegular, LayerDiagonalRegular, LightbulbFilamentRegular, LineHorizontal1Regular, LineHorizontal3Regular, LinkRegular, LinkSquareRegular, ListRegular, MoreHorizontalRegular, NavigationRegular, NumberCircle1Regular, NumberSymbolRegular, NumberSymbolSquareRegular, OptionsRegular, PaintBrushRegular, PanelBottomRegular, PanelLeftContractRegular, PanelLeftRegular, PeopleRegular, PersonChatRegular, PersonRegular, PhoneLaptopRegular, PlayCircleRegular, QuestionCircleRegular, RadioButtonRegular, RibbonRegular, RulerRegular, SearchRegular, SearchSparkleRegular, SendRegular, SettingsRegular, ShapeUnionRegular, ShapesRegular, SparkleRegular, SpinnerIosRegular, SquareHintRegular, SquareRegular, SquareShadowRegular, TabDesktopRegular, TableRegular, TagMultipleRegular, TagRegular, TextBoldRegular, TextBulletListSquareSearchRegular, TextBulletListTreeRegular, TextFontSizeRegular, TextParagraphRegular, TextboxMoreRegular, TextboxRegular, ThumbLikeRegular, ToggleLeftRegular, ToggleRightRegular, TooltipQuoteRegular, WarningRegular, WindowNewRegular, WindowRegular,
+  AccessibilityRegular, AlertRegular, AppsRegular, ArrowAutofitWidthRegular, ArrowBidirectionalLeftRightRegular, ArrowDownloadRegular, ArrowSyncRegular, ArrowUploadRegular, AttachRegular, BookOpenRegular, BracesRegular, ButtonRegular, CalendarAddRegular, CalendarEditRegular, CalendarLtrRegular, CalendarMonthRegular, CalendarWeekNumbersRegular, ChatRegular, CheckboxCheckedRegular, ChevronCircleDownRegular, ChevronDownRegular, ChevronDownUpRegular, ChevronRightRegular, CircleRegular, CircleSmallRegular, ClipboardTextEditRegular, ClockRegular, CodeRegular, ColorRegular, ColumnTripleRegular, CommentRegular, CompassNorthwestRegular, ContentViewRegular, CursorClickRegular, CursorHoverRegular, DesignIdeasRegular, DismissRegular, DocumentRegular, ErrorCircleRegular, FlashRegular, FormRegular, FullScreenMaximizeRegular, GaugeRegular, GlobeRegular, GridDotsRegular, GridRegular, GroupRegular, HourglassRegular, IconsRegular, ImageRegular, InfoRegular, LayerDiagonalRegular, LightbulbFilamentRegular, LightbulbRegular, LineHorizontal1Regular, LineHorizontal3Regular, LinkRegular, LinkSquareRegular, ListRegular, MapRegular, MegaphoneLoudRegular, MoreHorizontalRegular, NavigationRegular, NumberCircle1Regular, NumberSymbolRegular, NumberSymbolSquareRegular, OptionsRegular, PaintBrushRegular, PanelBottomRegular, PanelLeftContractRegular, PanelLeftRegular, PeopleRegular, PersonChatRegular, PersonRegular, PhoneLaptopRegular, PlayCircleRegular, QuestionCircleRegular, RadioButtonRegular, RibbonRegular, RulerRegular, SearchRegular, SearchSparkleRegular, SendRegular, SettingsRegular, ShapeUnionRegular, ShapesRegular, SparkleRegular, SpinnerIosRegular, SquareHintRegular, SquareRegular, SquareShadowRegular, TabDesktopRegular, TableRegular, TagMultipleRegular, TagRegular, TextBoldRegular, TextBulletListSquareSearchRegular, TextBulletListTreeRegular, TextFieldRegular, TextFontSizeRegular, TextGrammarCheckmarkRegular, TextParagraphRegular, TextboxMoreRegular, TextboxRegular, ThumbLikeRegular, ToggleLeftRegular, ToggleRightRegular, TooltipQuoteRegular, WarningRegular, WindowNewRegular, WindowRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 // A ordem das camadas do CSS da biblioteca precisa vir antes de qualquer componente.
@@ -7,6 +7,7 @@ import './layers.css'
 
 const principios = 'Fundamentos · Base'
 const visual = 'Fundamentos · Visual'
+const experiencia = 'Fundamentos · Conteúdo e experiência'
 const acoes = 'Ações'
 const formularios = 'Formulários'
 const datas = 'Datas e horas'
@@ -49,7 +50,7 @@ export const spectrum: DesignSystem = {
     { kind: 'start', name: 'Instalação', url: 'https://react-spectrum.adobe.com/getting-started' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/adobe/react-spectrum' },
   ],
-  categories: [principios, visual, acoes, formularios, datas, cor, navegacao, conteudo, status, sobreposicao, ia, utilitarios],
+  categories: [principios, visual, experiencia, acoes, formularios, datas, cor, navegacao, conteudo, status, sobreposicao, ia, utilitarios],
   loadFrame: () => import('./Frame'),
   components: [
     page(principios, 'principles', 'Princípios', CompassNorthwestRegular, 'Racional, humano e focado.'),
@@ -69,6 +70,17 @@ export const spectrum: DesignSystem = {
     page(visual, 'illustration', 'Ilustração', ImageRegular, 'Quando e como ilustrar.'),
     page(visual, 'motion', 'Movimento', PlayCircleRegular, 'Para que serve animar.'),
     page(visual, 'states', 'Estados', CursorHoverRegular, 'Passar, apertar, focar e desativar.'),
+    page(experiencia, 'content', 'Voz e tom', TextGrammarCheckmarkRegular, 'Como o texto soa.'),
+    page(experiencia, 'writing', 'Regras de escrita', TextFieldRegular, 'Maiúsculas, pontuação e termos.'),
+    page(experiencia, 'inclusive', 'Linguagem inclusiva', PeopleRegular, 'Escrever para todas as pessoas.'),
+    page(experiencia, 'errors', 'Mensagens de erro', ErrorCircleRegular, 'Dizer o que houve e o que fazer.'),
+    page(experiencia, 'onboarding', 'Onboarding', LightbulbRegular, 'Apresentar sem atrapalhar.'),
+    page(experiencia, 'hierarchy', 'Hierarquia da atenção', ContentViewRegular, 'O que se vê primeiro.'),
+    page(experiencia, 'forms-pattern', 'Formulários', ClipboardTextEditRegular, 'Rótulo, ajuda e validação.'),
+    page(experiencia, 'navigation-pattern', 'Navegação', MapRegular, 'Cabeçalho, lateral e caminhos.'),
+    page(experiencia, 'notifications', 'Avisos', MegaphoneLoudRegular, 'Qual aviso usar.'),
+    page(experiencia, 'loading-pattern', 'Espera', HourglassRegular, 'Qual indicador usar.'),
+    page(experiencia, 'emptystates', 'Telas vazias', DocumentRegular, 'Quando não há o que mostrar.'),
     entry(acoes, 'button', 'Button', CursorClickRegular, 'Ações, com quatro níveis de ênfase e variantes especiais.'),
     entry(acoes, 'linkbutton', 'LinkButton', LinkSquareRegular, 'Um link com aparência de botão.'),
     entry(acoes, 'actionbutton', 'ActionButton', FlashRegular, 'Botão das tarefas do dia a dia.'),
@@ -157,7 +169,7 @@ export const spectrum: DesignSystem = {
     entry(ia, 'aibutton', 'AIButton', SparkleRegular, 'Botão que inicia algo com IA.'),
     entry(ia, 'pixelloader', 'PixelLoader', GridDotsRegular, 'Animação enquanto a IA trabalha.'),
     entry(utilitarios, 'provider', 'Provider', SettingsRegular, 'Tema, idioma e roteador.'),
-    entry(utilitarios, 'content', 'Heading, Text e afins', TextParagraphRegular, 'Elementos de conteúdo com espaços nomeados.'),
+    entry(utilitarios, 'contentblocks', 'Heading, Text e afins', TextParagraphRegular, 'Elementos de conteúdo com espaços nomeados.'),
     entry(utilitarios, 'autocomplete', 'Autocomplete', SearchSparkleRegular, 'Filtra uma lista enquanto se digita.'),
   ],
 }
