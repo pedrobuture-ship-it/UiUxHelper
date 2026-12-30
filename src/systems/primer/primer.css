@@ -1,0 +1,29 @@
+.pm { display: flex; flex-direction: column; min-height: 100%; width: 100%; }
+/* Todos os invólucros do Primer até o preview esticam com a área. */
+.pm div:has(.primer-theme) { display: flex; flex: 1; flex-direction: column; }
+
+/* Nomes de variáveis que os blocos comuns (systems/page.tsx) usam, apontando para os tokens do Primer. */
+.pm .primer-theme {
+  flex: 1;
+  background: var(--bgColor-default);
+  color: var(--fgColor-default);
+  --colorNeutralBackground1: var(--bgColor-default);
+  --colorNeutralBackground1Hover: var(--control-transparent-bgColor-hover);
+  --colorNeutralBackground2: var(--bgColor-muted);
+  --colorNeutralBackground3: var(--bgColor-neutral-muted);
+  --colorNeutralStroke1: var(--borderColor-emphasis);
+  --colorNeutralStroke2: var(--borderColor-default);
+  --colorBrandBackground: var(--bgColor-accent-emphasis);
+  --colorNeutralForegroundOnBrand: var(--fgColor-onEmphasis);
+  --colorBrandForegroundLink: var(--fgColor-link);
+  --colorStrokeFocus2: var(--focus-outlineColor);
+  --durationSlow: 300ms;
+  --curveDecelerateMid: cubic-bezier(0, 0, 0.2, 1);
+}
+
+.knobs .pm { display: block; min-height: 0; }
+.knobs .pm .primer-theme { background: none; }
+
+/* Conteúdo montado fora do BaseStyles precisa da fonte e da cor de novo. */
+.primer-portal { font: var(--text-body-shorthand-medium); color: var(--fgColor-default); text-align: left; }
+.primer-portal > * { pointer-events: auto; }

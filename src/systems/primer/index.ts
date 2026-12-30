@@ -1,4 +1,24 @@
-import type { DesignSystem } from '../types'
+import {
+  BranchRegular, ButtonRegular, CalendarClockRegular, ChatBubblesQuestionRegular, CircleSmallRegular,
+  CursorClickRegular, KeyboardRegular, LinkRegular, MoreCircleRegular, NumberCircle1Regular, NumberSymbolRegular, PeopleRegular, PersonCircleRegular,
+  StatusRegular, TagMultipleRegular, TagRegular, TextCaseTitleRegular, MoreHorizontalRegular, TextHeader1Regular, TextTRegular,
+  TagDismissRegular, WindowRegular,
+} from '@fluentui/react-icons'
+import type { ComponentEntry, DesignSystem } from '../types'
+
+const basics = 'Básicos'
+const feedback = 'Sobreposição e avisos'
+
+const modules = import.meta.glob<Awaited<ReturnType<ComponentEntry['load']>>>('./components/*.tsx')
+
+const entry = (category: string, id: string, name: string, icon: ComponentEntry['icon'], description: string): ComponentEntry => ({
+  category,
+  id,
+  name,
+  icon,
+  description,
+  load: modules[`./components/${id}.tsx`],
+})
 
 export const primer: DesignSystem = {
   id: 'primer',
@@ -12,6 +32,31 @@ export const primer: DesignSystem = {
     { kind: 'start', name: 'Começar com React', url: 'https://primer.style/product/getting-started/react/' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/primer/react' },
   ],
-  categories: [],
-  components: [],
+  categories: [basics, feedback],
+  loadFrame: () => import('./Frame'),
+  components: [
+    entry(basics, 'button', 'Button', ButtonRegular, 'Dispara uma ação.'),
+    entry(basics, 'iconbutton', 'Icon button', CircleSmallRegular, 'Botão só com ícone.'),
+    entry(basics, 'linkbutton', 'Link button', CursorClickRegular, 'Link com cara de botão.'),
+    entry(basics, 'buttongroup', 'Button group', MoreCircleRegular, 'Botões juntos numa peça.'),
+    entry(basics, 'link', 'Link', LinkRegular, 'Leva a outro lugar.'),
+    entry(basics, 'heading', 'Heading', TextHeader1Regular, 'Títulos da página.'),
+    entry(basics, 'text', 'Text', TextTRegular, 'Texto com a escala do sistema.'),
+    entry(basics, 'truncate', 'Truncate', MoreHorizontalRegular, 'Corta texto longo.'),
+    entry(basics, 'label', 'Label', TagRegular, 'Rótulo de metadado.'),
+    entry(basics, 'labelgroup', 'Label group', TagMultipleRegular, 'Vários rótulos com excesso.'),
+    entry(basics, 'issuelabel', 'Issue label', TextCaseTitleRegular, 'Etiqueta colorida de issue.'),
+    entry(basics, 'token', 'Token', TagDismissRegular, 'Item escolhido e removível.'),
+    entry(basics, 'counterlabel', 'Counter label', NumberCircle1Regular, 'Contagem ao lado de um nome.'),
+    entry(basics, 'statelabel', 'State label', StatusRegular, 'Estado de issue ou pull request.'),
+    entry(basics, 'topictag', 'Topic tag', NumberSymbolRegular, 'Assunto de um repositório.'),
+    entry(basics, 'branchname', 'Branch name', BranchRegular, 'Referência do git.'),
+    entry(basics, 'avatar', 'Avatar', PersonCircleRegular, 'Imagem de pessoa ou organização.'),
+    entry(basics, 'avatarstack', 'Avatar stack', PeopleRegular, 'Várias pessoas num espaço curto.'),
+    entry(basics, 'relativetime', 'Relative time', CalendarClockRegular, 'Datas que se atualizam.'),
+    entry(basics, 'keybindinghint', 'Keybinding hint', KeyboardRegular, 'Mostra um atalho de teclado.'),
+    entry(feedback, 'actionmenu', 'Action menu', MoreCircleRegular, 'Lista de ações num botão.'),
+    entry(feedback, 'dialog', 'Dialog', WindowRegular, 'Decisão ou tarefa curta.'),
+    entry(feedback, 'tooltip', 'Tooltip', ChatBubblesQuestionRegular, 'Dica ao passar o mouse.'),
+  ],
 }
