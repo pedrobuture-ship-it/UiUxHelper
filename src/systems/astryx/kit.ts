@@ -1,5 +1,6 @@
 import { example as base, line } from '../code'
-import { choice, select } from '../controls'
+import { str } from '../code'
+import { bool, choice, select, txt } from '../controls'
 import type { CodeLine, Values } from '../types'
 
 /** Nomes exportados por um subcaminho com outro nome. Os demais vêm do subcaminho de mesmo nome. */
@@ -39,6 +40,10 @@ const paths: Record<string, string> = {
   ToggleButtonGroup: 'ToggleButton',
   TopNavHeading: 'TopNav', TopNavItem: 'TopNav',
   TransferListSelector: 'TransferList',
+  CheckboxIndicator: 'Indicator',
+  CheckIndicator: 'Indicator',
+  RadioIndicator: 'Indicator',
+  usePowerSearchConfig: 'PowerSearch',
   createStaticSource: 'Typeahead',
   useImperativeAlertDialog: 'AlertDialog',
   useToast: 'Toast',
@@ -112,3 +117,39 @@ export const statusDoc = {
   default: '—',
   description: 'Estado de validação, com a mensagem abaixo do campo.',
 }
+
+/** Controles comuns aos campos: rótulo, legenda, obrigatoriedade, desativado e validação. */
+export const fieldControls = (label: string, description = '') => [
+  txt('label', 'Rótulo', label),
+  txt('description', 'Legenda', description),
+  choice('requirement', 'Preenchimento', '', [['', 'Sem aviso'], ['required', 'Obrigatório'], ['optional', 'Opcional']], { prop: 'isRequired' }),
+  bool('isDisabled', 'Desativado'),
+  ...statusControls,
+]
+
+export const fieldProps = (v: Values) => ({
+  label: String(v.label),
+  description: String(v.description) || undefined,
+  isRequired: v.requirement === 'required' || undefined,
+  isOptional: v.requirement === 'optional' || undefined,
+  isDisabled: v.isDisabled as boolean,
+  status: statusProp(v),
+})
+
+export const fieldLines = (v: Values): (CodeLine | false)[] => [
+  str('label', v.label),
+  str('description', v.description, ''),
+  v.requirement === 'required' && { key: 'requirement', text: 'isRequired' },
+  v.requirement === 'optional' && { key: 'requirement', text: 'isOptional' },
+  !!v.isDisabled && { key: 'isDisabled', text: 'isDisabled' },
+  statusLine(v),
+]
+
+export const fieldDocs = [
+  { name: 'label' as const, type: 'string', default: '—', description: 'Rótulo do campo, sempre lido pelo leitor de tela.' },
+  { name: 'description' as const, type: 'string', default: '—', description: 'Explicação abaixo do rótulo.' },
+  { name: 'isRequired' as const, type: 'boolean', default: 'false', description: 'Mostra o aviso de obrigatório.' },
+  { name: 'isOptional' as const, type: 'boolean', default: 'false', description: 'Mostra o aviso de opcional.' },
+  { name: 'isDisabled' as const, type: 'boolean', default: 'false', description: 'Desativa o campo.' },
+  statusDoc,
+]
