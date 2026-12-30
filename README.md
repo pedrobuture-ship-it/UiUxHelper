@@ -39,6 +39,14 @@ Cada `Frame` e componente é carregado sob demanda, então uma empresa nova não
 - Modais, toasts e calendário são montados sobre a janela com `Overlay` (`carbon/context.tsx`).
 - Os pacotes `@carbon/*` têm um script de instalação que envia telemetria à IBM. O `.npmrc` do projeto tem `ignore-scripts=true`, que o desliga; se precisar rodar scripts de outro pacote, use `IBM_TELEMETRY_DISABLED=true`.
 
+## Particularidades do Primer
+
+- `primer/Frame.tsx` cria uma raiz de portal por janela, para menus, dicas e diálogos ficarem dentro dela com o tema certo.
+- O `SelectPanel` modal se posiciona pela tela inteira; `primer/primer.css` o prende à janela. Os botões "Cancel" e "Save" dele vêm em inglês da biblioteca.
+- Os estilos de link e lista das páginas (`styles.css` e `primer.css`) não se aplicam ao `LinkButton` nem ao `Breadcrumbs`.
+- Componentes obsoletos (`@primer/react/deprecated`) e utilitários internos ficaram de fora.
+- Os logotipos do GitHub presentes nos Octicons não são exibidos: são marcas registradas.
+
 ## Links diretos
 
 `#/fluent` abre a pasta, `#/fluent/button` abre o componente.
