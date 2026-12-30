@@ -273,6 +273,7 @@ export function Explorer({ win, active, dispatch, onOpen }: Props) {
                 </div>
               </section>
             ))}
+            {system?.notice && !found && <p className="notice">{system.notice}</p>}
             {found?.length === 0 && <p className="empty">Nada encontrado. Tente o nome em inglês ou em português{system && !everywhere ? ', ou marque “Em todas as pastas”' : ''}.</p>}
           </div>
           {hovered && (

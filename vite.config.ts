@@ -107,6 +107,34 @@ const scopeCloudscape: Plugin = {
 }
 
 /**
+ * O CSS do PatternFly é global (reset em html/body, tokens em :root). Aqui ele passa a valer só dentro do quadro
+ * .ptf, que também é quem leva a classe do tema escuro. Os fundos decorativos do tema “glass” (PF e Felt) ficam de fora.
+ */
+const scopePatternfly: Plugin = {
+  postcssPlugin: 'escopo-patternfly',
+  Once(root) {
+    const file = root.source?.input.file ?? ''
+    if (!/@patternfly[\\/](react-core[\\/]dist[\\/]styles|react-styles[\\/]css|patternfly)[\\/].*\.css$/.test(file)) return
+    root.walkDecls((decl) => {
+      if (/assets[\\/]images[\\/]/.test(decl.value)) decl.value = decl.value.replace(/url\((["'])[^"')]*assets[\\/]images[\\/][^"')]*\1\)/g, 'none')
+    })
+    root.walkRules((rule) => {
+      const parent = rule.parent as { type?: string; name?: string } | undefined
+      if (parent?.type === 'atrule' && parent.name?.endsWith('keyframes')) return
+      rule.selectors = rule.selectors.flatMap((selector) => {
+        const s = selector.replace(/:root(?![\w-])/g, '.ptf')
+        if (s.includes('.ptf') || s.includes('.pf-')) return [s]
+        // `:where(html, body, p, …)`: html e body viram o próprio quadro; o resto, o que está dentro dele.
+        const list = /^:where\(([^()]*)\)$/.exec(s)?.[1].split(',').map((item) => item.trim())
+        const inside = list?.filter((item) => item !== 'html' && item !== 'body')
+        if (!list || inside!.length === list.length) return [`:where(.ptf) ${s}`]
+        return [':where(.ptf)', ...(inside!.length ? [`:where(.ptf) :where(${inside!.join(', ')})`] : [])]
+      })
+    })
+  },
+}
+
+/**
  * O Provider do React Spectrum baixa a Adobe Clean, fonte proprietária da Adobe, dos servidores dela. Este site não
  * tem licença para usá-la: o módulo que faz isso é trocado por um vazio (ver systems/spectrum/noAdobeFonts.ts).
  */
@@ -121,20 +149,36 @@ const noAdobeFonts = {
   },
 }
 
+/**
+ * Dicas e menus do PatternFly vão para o body por padrão, e vários componentes (ClipboardCopy, Truncate, Label…)
+ * não deixam escolher outro lugar. No body faltam os tokens do quadro .ptf: aqui o que iria para lá é montado
+ * sobre a janela de onde partiu. Se o código do Popper mudar numa atualização, o build falha.
+ */
+const patternflyPortals = {
+  name: 'patternfly-na-janela',
+  transform(code: string, id: string) {
+    if (!/@patternfly[\\/]react-core[\\/]dist[\\/]esm[\\/]helpers[\\/]Popper[\\/]Popper\.js$/.test(id)) return
+    const from = 'ReactDOM.createPortal(getMenuWithPopper(), target)'
+    if (!code.includes(from)) throw new Error('patternfly-na-janela: o Popper mudou; confira vite.config.ts')
+    const to = 'ReactDOM.createPortal(getMenuWithPopper(), (target === document.body && refOrTrigger?.closest?.(".viewer")?.querySelector(".ptf-portal")) || target)'
+    return { code: code.replace(from, to), map: null }
+  },
+}
+
 export default defineConfig({
   // macros vem antes do react: gera em tempo de build o CSS de `style()` do React Spectrum.
-  plugins: [macros.vite(), noAdobeFonts, react(), licencas()],
+  plugins: [macros.vite(), noAdobeFonts, patternflyPortals, react(), licencas()],
   // No `npm run dev`, prepara de uma vez as bibliotecas de todos os componentes. Descobrindo uma só ao abrir
   // a janela, o Vite recarrega a página no meio (acontecia no “Comparar com”).
-  // O mesmo desvio das fontes vale para as dependências preparadas pelo servidor de desenvolvimento. A macro
+  // Os mesmos desvios (fontes da Adobe e portais do PatternFly) valem para as dependências preparadas pelo servidor de desenvolvimento. A macro
   // `style` só existe em tempo de build: não é dependência do navegador, e sem excluí-la a varredura falha.
   optimizeDeps: {
     entries: ['index.html', 'src/**/*.{ts,tsx}'],
     exclude: ['@react-spectrum/s2/style'],
-    rolldownOptions: { plugins: [noAdobeFonts] },
+    rolldownOptions: { plugins: [noAdobeFonts, patternflyPortals] },
   },
   css: {
-    postcss: { plugins: [scopeRoot, scopeGovbr, scopeAstryx, scopeCloudscape] },
+    postcss: { plugins: [scopeRoot, scopeGovbr, scopeAstryx, scopeCloudscape, scopePatternfly] },
     preprocessorOptions: { scss: { quietDeps: true } },
   },
 })
