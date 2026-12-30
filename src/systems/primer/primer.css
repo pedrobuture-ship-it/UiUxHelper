@@ -27,3 +27,14 @@
 /* Conteúdo montado fora do BaseStyles precisa da fonte e da cor de novo. */
 .primer-portal { font: var(--text-body-shorthand-medium); color: var(--fgColor-default); text-align: left; }
 .primer-portal > * { pointer-events: auto; }
+
+/* O SelectPanel modal se centraliza com 50vw/50vh e desenha o fundo fora do portal:
+   aqui os dois passam a valer dentro da janela do componente. */
+.viewer:has(.pm) { contain: layout; }
+.primer-portal [role='dialog'][class*='SelectPanel'][style*='translate(-50%'] {
+  position: fixed;
+  top: 50% !important;
+  left: 50% !important;
+  max-height: calc(100% - 16px);
+  overflow: auto;
+}

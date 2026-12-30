@@ -3,10 +3,13 @@ import {
   CursorClickRegular, KeyboardRegular, LinkRegular, MoreCircleRegular, NumberCircle1Regular, NumberSymbolRegular, PeopleRegular, PersonCircleRegular,
   StatusRegular, TagMultipleRegular, TagRegular, TextCaseTitleRegular, MoreHorizontalRegular, TextHeader1Regular, TextTRegular,
   TagDismissRegular, WindowRegular,
+  CheckboxCheckedRegular, CheckboxPersonRegular, FormNewRegular, MultiselectLtrRegular, RadioButtonRegular, SearchRegular,
+  SelectAllOnRegular, TextboxAlignTopRegular, TextboxRegular, TextboxSettingsRegular, ToggleLeftRegular, TabDesktopRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
 const basics = 'Básicos'
+const forms = 'Formulários'
 const feedback = 'Sobreposição e avisos'
 
 const modules = import.meta.glob<Awaited<ReturnType<ComponentEntry['load']>>>('./components/*.tsx')
@@ -32,7 +35,7 @@ export const primer: DesignSystem = {
     { kind: 'start', name: 'Começar com React', url: 'https://primer.style/product/getting-started/react/' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/primer/react' },
   ],
-  categories: [basics, feedback],
+  categories: [basics, forms, feedback],
   loadFrame: () => import('./Frame'),
   components: [
     entry(basics, 'button', 'Button', ButtonRegular, 'Dispara uma ação.'),
@@ -55,6 +58,18 @@ export const primer: DesignSystem = {
     entry(basics, 'avatarstack', 'Avatar stack', PeopleRegular, 'Várias pessoas num espaço curto.'),
     entry(basics, 'relativetime', 'Relative time', CalendarClockRegular, 'Datas que se atualizam.'),
     entry(basics, 'keybindinghint', 'Keybinding hint', KeyboardRegular, 'Mostra um atalho de teclado.'),
+    entry(forms, 'formcontrol', 'Form control', FormNewRegular, 'Rótulo, campo, legenda e erro.'),
+    entry(forms, 'textinput', 'Text input', TextboxRegular, 'Uma linha de texto.'),
+    entry(forms, 'textarea', 'Textarea', TextboxAlignTopRegular, 'Várias linhas de texto.'),
+    entry(forms, 'select', 'Select', TextboxSettingsRegular, 'Lista nativa de opções.'),
+    entry(forms, 'selectpanel', 'Select panel', MultiselectLtrRegular, 'Escolha com busca num painel.'),
+    entry(forms, 'autocomplete', 'Autocomplete', SearchRegular, 'Sugere enquanto se digita.'),
+    entry(forms, 'checkbox', 'Checkbox', CheckboxCheckedRegular, 'Liga uma opção.'),
+    entry(forms, 'checkboxgroup', 'Checkbox group', SelectAllOnRegular, 'Várias caixas juntas.'),
+    entry(forms, 'radio', 'Radio', RadioButtonRegular, 'Uma entre poucas.'),
+    entry(forms, 'radiogroup', 'Radio group', CheckboxPersonRegular, 'Rádios com rótulo e erro.'),
+    entry(forms, 'toggleswitch', 'Toggle switch', ToggleLeftRegular, 'Liga e desliga na hora.'),
+    entry(forms, 'segmentedcontrol', 'Segmented control', TabDesktopRegular, 'Troca de visão.'),
     entry(feedback, 'actionmenu', 'Action menu', MoreCircleRegular, 'Lista de ações num botão.'),
     entry(feedback, 'dialog', 'Dialog', WindowRegular, 'Decisão ou tarefa curta.'),
     entry(feedback, 'tooltip', 'Tooltip', ChatBubblesQuestionRegular, 'Dica ao passar o mouse.'),
