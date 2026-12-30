@@ -54,3 +54,6 @@
 .ptf .ptf-skip-shown { inset-inline-start: var(--pf-t--global--spacer--md); }
 /* A tela de entrada é feita para a janela inteira: na prévia ela cresce conforme o conteúdo. */
 .ptf .ptf-login .pf-v6-c-login { min-height: 0; }
+/* O Compass é feito para a janela inteira (100dvh e partes fixas): aqui fica preso à caixa. */
+.ptf .ptf-compass { transform: translateZ(0); overflow: hidden; border: 1px dashed var(--colorNeutralStroke1); border-radius: 8px; }
+.ptf .ptf-compass .pf-v6-c-compass { height: 100%; }
