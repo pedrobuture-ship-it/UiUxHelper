@@ -47,6 +47,9 @@ export const fragment = (children: CodeLine[]): CodeLine[] => [line('<>'), ...ch
 /** Uma linha marcada com o controle que a gerou, presente só quando `on`. */
 export const on = (key: string, when: unknown, text: string): CodeLine | false => !!when && { key, text }
 
+/** Texto de um controle, ou nada se vazio (os exemplos do "Quando usar" passam só parte dos valores). */
+export const opt = (value: unknown) => (value ? String(value) : undefined)
+
 /** Controles comuns aos campos, que no Cloudscape ficam dentro de um FormField. */
 export const fieldControls = (label: string, description = '') => [
   txt('fieldLabel', 'Rótulo', label, { prop: 'label' }),
@@ -57,9 +60,9 @@ export const fieldControls = (label: string, description = '') => [
 
 /** Atributos do FormField a partir dos controles comuns. */
 export const fieldProps = (v: Values) => ({
-  label: String(v.fieldLabel),
-  description: String(v.description) || undefined,
-  errorText: String(v.errorText) || undefined,
+  label: opt(v.fieldLabel),
+  description: opt(v.description),
+  errorText: opt(v.errorText),
 })
 
 /** O trecho do campo envolvido por um FormField. */

@@ -81,7 +81,16 @@ const scopeAstryx: Plugin = {
 const scopeCloudscape: Plugin = {
   postcssPlugin: 'escopo-cloudscape',
   Once(root) {
-    if (!/@cloudscape-design[\\/]global-styles[\\/]index\.css$/.test(root.source?.input.file ?? '')) return
+    const file = root.source?.input.file ?? ''
+    // Os tokens são declarados no body, e vários apontam para outros: sem declará-los de novo no elemento que
+    // recebe `.awsui-dark-mode` (o quadro e o que é levado para fora dele), ficariam com o valor claro.
+    if (/@cloudscape-design[\\/]components[\\/]internal[\\/]base-theme[\\/]/.test(file)) {
+      root.walkRules((rule) => {
+        if (rule.selector.trim() === 'body') rule.selector = 'body, :where(.cs, .awsui-dark-mode)'
+      })
+      return
+    }
+    if (!/@cloudscape-design[\\/]global-styles[\\/]index\.css$/.test(file)) return
     root.walkRules((rule) => {
       const parent = rule.parent as { type?: string; name?: string } | undefined
       if (parent?.type === 'atrule' && parent.name?.endsWith('keyframes')) return

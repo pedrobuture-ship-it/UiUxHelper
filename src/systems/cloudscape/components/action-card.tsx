@@ -4,7 +4,7 @@ import { flag, jsx, line, propTable, str } from '../../code'
 import { bool, choice, txt } from '../../controls'
 import type { ComponentDoc, Values } from '../../types'
 import { Usage } from '../../usage'
-import { example, on } from '../kit'
+import { example, on, opt } from '../kit'
 
 const toProps = (v: Values): Partial<ActionCardProps> => ({
   variant: v.variant as ActionCardProps['variant'],
@@ -38,10 +38,10 @@ const doc: ComponentDoc = {
         {...toProps(values)}
         header={String(values.header)}
         ariaLabel={values.header ? undefined : 'Cartão de ação'}
-        description={String(values.description) || undefined}
+        description={opt(values.description)}
         icon={values.icon ? <Icon name="angle-right" /> : undefined}
       >
-        {String(values.text) || undefined}
+        {opt(values.text)}
       </ActionCard>
     </div>
   ),
