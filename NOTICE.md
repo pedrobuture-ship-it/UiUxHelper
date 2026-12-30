@@ -4,7 +4,7 @@
 
 Este é um projeto independente da Buture Tech, **sem vínculo, patrocínio ou endosso** de nenhuma das empresas ou órgãos citados, atuais ou futuros.
 
-Nomes e marcas pertencem aos seus donos e aparecem só para identificar cada sistema de design. Nenhum logotipo oficial é usado: os ícones das pastas têm uma cor aproximada e duas letras. Nas páginas do GOV.BR não há brasão, a marca gov.br nem o botão de login oficial; órgãos, sistemas e pessoas dos exemplos são inventados. “Cloudscape” e “AWS” são marcas da Amazon.com, Inc. ou de suas afiliadas.
+Nomes e marcas pertencem aos seus donos e aparecem só para identificar cada sistema de design. Nenhum logotipo oficial é usado: os ícones das pastas têm uma cor aproximada e duas letras. Nas páginas do GOV.BR não há brasão, a marca gov.br nem o botão de login oficial; órgãos, sistemas e pessoas dos exemplos são inventados. “Cloudscape” e “AWS” são marcas da Amazon.com, Inc. ou de suas afiliadas. Adobe, Adobe Spectrum e React Spectrum são nomes e marcas da Adobe, registradas ou não, nos Estados Unidos e/ou em outros países; a pasta Spectrum não usa logotipo, ícone de produto nem a fonte Adobe Clean.
 
 A licença MIT deste projeto (arquivo `LICENSE`) cobre o código e os textos daqui. Ela não cobre as bibliotecas de terceiros nem as marcas.
 
@@ -23,6 +23,9 @@ A licença MIT deste projeto (arquivo `LICENSE`) cobre o código e os textos daq
 | Cloudscape (components, chat, code view, board, collection hooks, design tokens e global styles), Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved. | Amazon (AWS) | Apache-2.0 |
 | Open Sans (fonte que vem no global styles do Cloudscape) | The Open Sans Authors | Apache-2.0 |
 | Ace (editor do Code editor e do Code view) | Ajax.org | BSD-3-Clause |
+| React Spectrum (Spectrum 2 e componentes de IA, ícones e ilustrações inclusos), React Aria e React Stately, Copyright Adobe | Adobe | Apache-2.0 |
+| Spectrum Design Data (tokens de design) | Adobe | Apache-2.0 |
+| Source Sans 3 (fonte, no lugar da Adobe Clean; “Source” é marca da Adobe) | Adobe | OFL-1.1 |
 | Base Web e Styletron | Uber | MIT |
 | Padrão Digital de Governo (core e componentes React) | SERPRO e Dataprev | MIT |
 | Font Awesome Free 5 (ícones do GOV.BR) | Fonticons | Ícones CC BY 4.0, fontes OFL-1.1, código MIT |

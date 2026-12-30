@@ -1,0 +1,35 @@
+/* Ajustes do quadro. O CSS do React Spectrum usa classes próprias, em camadas (ver layers.css). */
+.sp {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100%;
+  text-align: left;
+  /* A Source Sans 3 entra no lugar da Adobe Clean, que não pode ser usada aqui (ver noAdobeFonts.ts). */
+  --s2-font-family-sans: 'Source Sans 3 VF';
+}
+.sp .stage-frame { flex: 1; }
+.knobs .sp { display: block; min-height: 0; background: none; }
+.knobs .sp .stage-frame { background: none; }
+.sp.sp-portal { display: contents; }
+
+/* O Modal se mede pela página inteira; aqui ele fica do tamanho da janela. */
+.sp-portal [style*='--page-height'] {
+  --page-height: 100% !important;
+  --visual-viewport-height: 100% !important;
+}
+
+/*
+ * Os estilos do site para listas, tabelas, links e títulos das abas e páginas não têm camada e venceriam os dos
+ * componentes. Dentro dos exemplos e das demonstrações, volta a valer o CSS da biblioteca.
+ */
+.sp :is(.example-box, .sp-live) :is(h1, h2, h3, h4, h5, h6, p, ul, ol, li, table, thead, tbody, tr, th, td, a, code, section, fieldset, legend) {
+  all: revert-layer;
+}
+
+/* Larguras das demonstrações. */
+.sp-wide { width: min(520px, 100%); }
+.sp-narrow { width: min(320px, 100%); }
+/* Caixa que serve de "tela" para o que no site real ocupa a página: navegação, leiaute, conversa. */
+.sp-box { position: relative; contain: layout; overflow: auto; width: 100%; flex: none; border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; }
+.sp-demo { display: grid; place-items: center; min-height: 64px; padding: 12px; border-radius: 8px; background: var(--colorNeutralBackground3); }

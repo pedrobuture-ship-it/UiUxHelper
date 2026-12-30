@@ -1,5 +1,7 @@
 import react from '@vitejs/plugin-react'
 import type { Plugin } from 'postcss'
+import { fileURLToPath } from 'node:url'
+import macros from 'unplugin-parcel-macros'
 import { defineConfig } from 'vite'
 import { licencas } from './licencas'
 
@@ -104,11 +106,33 @@ const scopeCloudscape: Plugin = {
   },
 }
 
+/**
+ * O Provider do React Spectrum baixa a Adobe Clean, fonte proprietária da Adobe, dos servidores dela. Este site não
+ * tem licença para usá-la: o módulo que faz isso é trocado por um vazio (ver systems/spectrum/noAdobeFonts.ts).
+ */
+const noAdobeFonts = {
+  name: 'sem-fontes-da-adobe',
+  // Antes do resolvedor do Vite, que senão responderia primeiro.
+  enforce: 'pre' as const,
+  resolveId(source: string, importer?: string) {
+    if (source === './Fonts.mjs' && /@react-spectrum[\\/]s2[\\/]dist[\\/]private[\\/]/.test(importer ?? '')) {
+      return fileURLToPath(new URL('./src/systems/spectrum/noAdobeFonts.ts', import.meta.url))
+    }
+  },
+}
+
 export default defineConfig({
-  plugins: [react(), licencas()],
+  // macros vem antes do react: gera em tempo de build o CSS de `style()` do React Spectrum.
+  plugins: [macros.vite(), noAdobeFonts, react(), licencas()],
   // No `npm run dev`, prepara de uma vez as bibliotecas de todos os componentes. Descobrindo uma só ao abrir
   // a janela, o Vite recarrega a página no meio (acontecia no “Comparar com”).
-  optimizeDeps: { entries: ['index.html', 'src/**/*.{ts,tsx}'] },
+  // O mesmo desvio das fontes vale para as dependências preparadas pelo servidor de desenvolvimento. A macro
+  // `style` só existe em tempo de build: não é dependência do navegador, e sem excluí-la a varredura falha.
+  optimizeDeps: {
+    entries: ['index.html', 'src/**/*.{ts,tsx}'],
+    exclude: ['@react-spectrum/s2/style'],
+    rolldownOptions: { plugins: [noAdobeFonts] },
+  },
   css: {
     postcss: { plugins: [scopeRoot, scopeGovbr, scopeAstryx, scopeCloudscape] },
     preprocessorOptions: { scss: { quietDeps: true } },
