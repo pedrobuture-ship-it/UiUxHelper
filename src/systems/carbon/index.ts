@@ -1,12 +1,26 @@
-import { AddSquareRegular, AlertRegular, ArrowSyncCircleRegular, ArrowUploadRegular, ButtonRegular, CalendarMonthRegular, CaretDownRegular, ChatBubblesQuestionRegular, CheckboxCheckedRegular, ChevronCircleDownRegular, ChevronDoubleRightRegular, ChevronDownRegular, ClockRegular, CodeRegular, CommentRegular, CopyRegular, DataBarHorizontalRegular, DocumentMultipleRegular, FormRegular, GridRegular, IconsRegular, LayerRegular, LightbulbRegular, LinkRegular, ListRegular, MoreCircleRegular, MoreHorizontalRegular, MoreVerticalRegular, MultiselectLtrRegular, NavigationRegular, NumberSymbolRegular, OptionsRegular, PaintBrushRegular, PanelLeftRegular, PasswordRegular, RadioButtonRegular, RatioOneToOneRegular, SearchRegular, SparkleRegular, SpinnerIosRegular, SquareHintRegular, SquareRegular, StackRegular, StepsRegular, TabDesktopRegular, TableRegular, TagRegular, TextBulletListRegular, TextBulletListSquareRegular, TextBulletListTreeRegular, TextFieldRegular, TextHeader1Regular, TextboxAlignTopRegular, TextboxRegular, ToggleLeftRegular, ToggleMultipleRegular, WindowHeaderHorizontalRegular, WindowRegular } from '@fluentui/react-icons'
+import { AccessibilityRegular, AddSquareRegular, AlertRegular, ArrowSyncCircleRegular, ArrowUploadRegular, BracesRegular, ButtonRegular, CalendarMonthRegular, CaretDownRegular, ChatBubblesQuestionRegular, CheckboxCheckedRegular, CheckmarkCircleRegular, ChevronCircleDownRegular, ChevronDoubleRightRegular, ChevronDownRegular, ClockRegular, CodeRegular, ColorBackgroundRegular, CommentRegular, CompassNorthwestRegular, CopyRegular, DataBarHorizontalRegular, DesignIdeasRegular, DocumentMultipleRegular, EmojiSparkleRegular, FormRegular, GridRegular, HourglassRegular, IconsRegular, LayerRegular, LayoutColumnTwoRegular, LightbulbRegular, LinkRegular, ListRegular, MoreCircleRegular, MoreHorizontalRegular, MoreVerticalRegular, MultiselectLtrRegular, NavigationRegular, NumberSymbolRegular, OptionsRegular, PaintBrushRegular, PanelLeftRegular, PasswordRegular, PlayCircleRegular, RadioButtonRegular, RatioOneToOneRegular, RowTripleRegular, SearchRegular, SparkleRegular, SpinnerIosRegular, SquareHintRegular, SquareRegular, SquareShadowRegular, StackRegular, StepsRegular, TabDesktopRegular, TableRegular, TagRegular, TextBulletListRegular, TextBulletListSquareRegular, TextBulletListTreeRegular, TextEditStyleRegular, TextFieldRegular, TextFontRegular, TextHeader1Regular, TextboxAlignTopRegular, TextboxRegular, ToggleLeftRegular, ToggleMultipleRegular, WindowHeaderHorizontalRegular, WindowRegular } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
+const base = 'Fundamentos · Base'
+const visual = 'Fundamentos · Visual'
+const experience = 'Fundamentos · Conteúdo e experiência'
 const basics = 'Básicos'
 const forms = 'Formulários'
 const structure = 'Estrutura e navegação'
 const feedback = 'Sobreposição e avisos'
 
 const modules = import.meta.glob<Awaited<ReturnType<ComponentEntry['load']>>>('./components/*.tsx')
+
+const pageModules = import.meta.glob<Awaited<ReturnType<ComponentEntry['load']>>>('./pages/*.tsx')
+
+const page = (category: string, id: string, name: string, icon: ComponentEntry['icon'], description: string): ComponentEntry => ({
+  category,
+  id,
+  name,
+  icon,
+  description,
+  load: pageModules[`./pages/${id}.tsx`],
+})
 
 const entry = (category: string, id: string, name: string, icon: ComponentEntry['icon'], description: string): ComponentEntry => ({
   category,
@@ -30,9 +44,27 @@ export const carbon: DesignSystem = {
     { kind: 'start', name: 'Começar a desenvolver', url: 'https://www.carbondesignsystem.com/getting-started/developing/overview' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/carbon-design-system/carbon' },
   ],
-  categories: [basics, forms, structure, feedback],
+  categories: [base, visual, experience, basics, forms, structure, feedback],
   loadFrame: () => import('./Frame'),
   components: [
+    page(base, 'principles', 'Princípios', CompassNorthwestRegular, 'O que guia o Carbon.'),
+    page(base, 'tokens', 'Tokens e temas', BracesRegular, 'Nomes, papéis e os quatro temas.'),
+    page(base, 'accessibility', 'Acessibilidade', AccessibilityRegular, 'Contraste, teclado e leitor de tela.'),
+    page(base, 'start-design', 'Começar: design', DesignIdeasRegular, 'Kits do Figma.'),
+    page(base, 'start-develop', 'Começar: código', CodeRegular, 'Instalar e usar em React.'),
+    page(visual, 'color', 'Cor', ColorBackgroundRegular, 'Paleta, tokens e estados.'),
+    page(visual, 'layers', 'Camadas', SquareShadowRegular, 'Profundidade pela cor.'),
+    page(visual, 'typography', 'Tipografia', TextFontRegular, 'IBM Plex e os tokens de tipo.'),
+    page(visual, '2x-grid', '2x Grid', LayoutColumnTwoRegular, 'Grade e pontos de quebra.'),
+    page(visual, 'spacing', 'Espaçamento', RowTripleRegular, 'A escala de espaço.'),
+    page(visual, 'iconography', 'Ícones', EmojiSparkleRegular, 'Ícones e pictogramas.'),
+    page(visual, 'motion', 'Movimento', PlayCircleRegular, 'Durações e curvas.'),
+    page(experience, 'content', 'Escrita', TextEditStyleRegular, 'Como escrever a interface.'),
+    page(experience, 'loading-pattern', 'Carregamento', HourglassRegular, 'O que mostrar na espera.'),
+    page(experience, 'emptystates', 'Estados vazios', SquareHintRegular, 'Quando não há o que mostrar.'),
+    page(experience, 'forms-pattern', 'Formulários', FormRegular, 'Pedir dados sem atrito.'),
+    page(experience, 'notifications', 'Avisos', AlertRegular, 'Qual aviso usar.'),
+    page(experience, 'status', 'Status', CheckmarkCircleRegular, 'Indicadores de gravidade.'),
     entry(basics, 'button', 'Button', ButtonRegular, 'Dispara uma ação.'),
     entry(basics, 'iconbutton', 'Icon button', AddSquareRegular, 'Botão só com ícone e dica.'),
     entry(basics, 'combobutton', 'Combo button', ChevronDownRegular, 'Ação principal e variações.'),

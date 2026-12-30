@@ -39,3 +39,12 @@
 
 // UI Shell usa position: fixed; a caixa vira o bloco de referência.
 .cb .shell-box { position: relative; contain: layout; overflow: hidden; width: 100%; height: 190px; border: 1px solid var(--cds-border-subtle-01); background: var(--cds-background); text-align: left; }
+
+// O reset do Carbon tira marcadores e peso de títulos; o texto das abas e páginas precisa deles.
+.cb .usage section > ul, .cb .usage ol { padding-left: 20px; }
+.cb .usage section > ul { list-style: disc; }
+.cb .usage ol { list-style: decimal; }
+.cb .usage h3 { font-weight: 600; }
+.cb .usage.page h3 { font-size: 16px; line-height: 1.4; }
+.cb .lane .copy.bar { flex-wrap: wrap; row-gap: 0; }
+.cb .lane .bar small { flex-basis: 100%; opacity: .7; }
