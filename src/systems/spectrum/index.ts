@@ -1,10 +1,11 @@
 import {
-  AlertRegular, AppsRegular, ArrowAutofitWidthRegular, ArrowBidirectionalLeftRightRegular, ArrowDownloadRegular, ArrowSyncRegular, ArrowUploadRegular, AttachRegular, BookOpenRegular, ButtonRegular, CalendarAddRegular, CalendarEditRegular, CalendarLtrRegular, CalendarMonthRegular, CalendarWeekNumbersRegular, ChatRegular, CheckboxCheckedRegular, ChevronCircleDownRegular, ChevronDownRegular, ChevronDownUpRegular, ChevronRightRegular, CircleRegular, CircleSmallRegular, ClockRegular, ColumnTripleRegular, CommentRegular, CursorClickRegular, DismissRegular, DocumentRegular, FlashRegular, FormRegular, FullScreenMaximizeRegular, GaugeRegular, GridDotsRegular, GridRegular, GroupRegular, IconsRegular, ImageRegular, InfoRegular, LightbulbFilamentRegular, LineHorizontal1Regular, LineHorizontal3Regular, LinkRegular, LinkSquareRegular, ListRegular, MoreHorizontalRegular, NavigationRegular, NumberCircle1Regular, NumberSymbolRegular, NumberSymbolSquareRegular, OptionsRegular, PanelBottomRegular, PanelLeftContractRegular, PanelLeftRegular, PeopleRegular, PersonChatRegular, PersonRegular, QuestionCircleRegular, RadioButtonRegular, RibbonRegular, SearchRegular, SearchSparkleRegular, SendRegular, SettingsRegular, ShapesRegular, SparkleRegular, SpinnerIosRegular, SquareHintRegular, SquareRegular, SquareShadowRegular, TabDesktopRegular, TableRegular, TagMultipleRegular, TagRegular, TextBoldRegular, TextBulletListSquareSearchRegular, TextBulletListTreeRegular, TextParagraphRegular, TextboxMoreRegular, TextboxRegular, ThumbLikeRegular, ToggleLeftRegular, ToggleRightRegular, TooltipQuoteRegular, WarningRegular, WindowNewRegular, WindowRegular,
+  AccessibilityRegular, AlertRegular, AppsRegular, ArrowAutofitWidthRegular, ArrowBidirectionalLeftRightRegular, ArrowDownloadRegular, ArrowSyncRegular, ArrowUploadRegular, AttachRegular, BookOpenRegular, BracesRegular, ButtonRegular, CalendarAddRegular, CalendarEditRegular, CalendarLtrRegular, CalendarMonthRegular, CalendarWeekNumbersRegular, ChatRegular, CheckboxCheckedRegular, ChevronCircleDownRegular, ChevronDownRegular, ChevronDownUpRegular, ChevronRightRegular, CircleRegular, CircleSmallRegular, ClockRegular, CodeRegular, ColumnTripleRegular, CommentRegular, CompassNorthwestRegular, CursorClickRegular, DesignIdeasRegular, DismissRegular, DocumentRegular, FlashRegular, FormRegular, FullScreenMaximizeRegular, GaugeRegular, GlobeRegular, GridDotsRegular, GridRegular, GroupRegular, IconsRegular, ImageRegular, InfoRegular, LightbulbFilamentRegular, LineHorizontal1Regular, LineHorizontal3Regular, LinkRegular, LinkSquareRegular, ListRegular, MoreHorizontalRegular, NavigationRegular, NumberCircle1Regular, NumberSymbolRegular, NumberSymbolSquareRegular, OptionsRegular, PaintBrushRegular, PanelBottomRegular, PanelLeftContractRegular, PanelLeftRegular, PeopleRegular, PersonChatRegular, PersonRegular, QuestionCircleRegular, RadioButtonRegular, RibbonRegular, SearchRegular, SearchSparkleRegular, SendRegular, SettingsRegular, ShapesRegular, SparkleRegular, SpinnerIosRegular, SquareHintRegular, SquareRegular, SquareShadowRegular, TabDesktopRegular, TableRegular, TagMultipleRegular, TagRegular, TextBoldRegular, TextBulletListSquareSearchRegular, TextBulletListTreeRegular, TextParagraphRegular, TextboxMoreRegular, TextboxRegular, ThumbLikeRegular, ToggleLeftRegular, ToggleRightRegular, TooltipQuoteRegular, WarningRegular, WindowNewRegular, WindowRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 // A ordem das camadas do CSS da biblioteca precisa vir antes de qualquer componente.
 import './layers.css'
 
+const principios = 'Fundamentos · Base'
 const acoes = 'Ações'
 const formularios = 'Formulários'
 const datas = 'Datas e horas'
@@ -28,6 +29,7 @@ const load = (folder: 'components' | 'pages') => (category: string, id: string, 
   load: modules[`./${folder}/${id}.tsx`],
 })
 const entry = load('components')
+const page = load('pages')
 
 export const spectrum: DesignSystem = {
   id: 'spectrum',
@@ -46,9 +48,16 @@ export const spectrum: DesignSystem = {
     { kind: 'start', name: 'Instalação', url: 'https://react-spectrum.adobe.com/getting-started' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/adobe/react-spectrum' },
   ],
-  categories: [acoes, formularios, datas, cor, navegacao, conteudo, status, sobreposicao, ia, utilitarios],
+  categories: [principios, acoes, formularios, datas, cor, navegacao, conteudo, status, sobreposicao, ia, utilitarios],
   loadFrame: () => import('./Frame'),
   components: [
+    page(principios, 'principles', 'Princípios', CompassNorthwestRegular, 'Racional, humano e focado.'),
+    page(principios, 'tokens', 'Tokens', BracesRegular, 'Nomes para cada decisão de design.'),
+    page(principios, 'theming', 'Temas e estilos', PaintBrushRegular, 'Claro, escuro e a macro style().'),
+    page(principios, 'accessibility', 'Acessibilidade', AccessibilityRegular, 'Design inclusivo e WCAG.'),
+    page(principios, 'internationalization', 'Internacionalização', GlobeRegular, 'Idiomas, formatos e direção.'),
+    page(principios, 'start-design', 'Começar: design', DesignIdeasRegular, 'Por onde começar a desenhar.'),
+    page(principios, 'start-develop', 'Começar: código', CodeRegular, 'Instalar e usar em React.'),
     entry(acoes, 'button', 'Button', CursorClickRegular, 'Ações, com quatro níveis de ênfase e variantes especiais.'),
     entry(acoes, 'linkbutton', 'LinkButton', LinkSquareRegular, 'Um link com aparência de botão.'),
     entry(acoes, 'actionbutton', 'ActionButton', FlashRegular, 'Botão das tarefas do dia a dia.'),
