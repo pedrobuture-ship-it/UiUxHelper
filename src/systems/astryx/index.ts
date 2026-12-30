@@ -7,7 +7,9 @@ import {
   TextBulletListAddRegular, TextFieldRegular, ErrorCircleRegular, GroupRegular, FormRegular, CircleRegular,
   ChevronDoubleRightRegular, PanelLeftExpandRegular, TextBulletListRegular, DocumentBulletListRegular,
   PanelLeftRegular, StepsRegular, PanelTopContractRegular, TextboxSettingsRegular, MultiselectLtrRegular,
-  SearchRegular, TagMultipleRegular,
+  SearchRegular, TagMultipleRegular, PersonRegular, PeopleRegular, TextQuoteRegular, BookInformationRegular,
+  CodeRegular, CodeBlockRegular, BranchCompareRegular, MailInboxRegular, IconsRegular, KeyboardRegular,
+  MarkdownRegular, TextTRegular, TextHeader1Regular, ImageRegular, TimerRegular, CalendarDateRegular, TagRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
@@ -104,5 +106,22 @@ export const astryx: DesignSystem = {
     entry(navigation, 'stepper', 'Stepper', StepsRegular, 'Etapas de um processo.'),
     entry(navigation, 'tablist', 'Tab list', TabDesktopRegular, 'Abas.'),
     entry(navigation, 'topnav', 'Top nav', PanelTopContractRegular, 'Barra do topo.'),
+    entry(content, 'avatar', 'Avatar', PersonRegular, 'Uma pessoa ou equipe.'),
+    entry(content, 'avatargroup', 'Avatar group', PeopleRegular, 'Várias pessoas.'),
+    entry(content, 'blockquote', 'Blockquote', TextQuoteRegular, 'Trecho citado.'),
+    entry(content, 'citation', 'Citation', BookInformationRegular, 'A fonte ao lado.'),
+    entry(content, 'code', 'Code', CodeRegular, 'Código na frase.'),
+    entry(content, 'codeblock', 'Code block', CodeBlockRegular, 'Código em bloco.'),
+    entry(content, 'codediff', 'Code diff', BranchCompareRegular, 'O que mudou.'),
+    entry(content, 'emptystate', 'Empty state', MailInboxRegular, 'Quando não há dados.'),
+    entry(content, 'icon', 'Icon', IconsRegular, 'Símbolos.'),
+    entry(content, 'kbd', 'Kbd', KeyboardRegular, 'Atalhos de teclado.'),
+    entry(content, 'markdown', 'Markdown', MarkdownRegular, 'Texto em Markdown.'),
+    entry(content, 'text', 'Text', TextTRegular, 'Texto por papel.'),
+    entry(content, 'heading', 'Heading', TextHeader1Regular, 'Títulos.'),
+    entry(content, 'thumbnail', 'Thumbnail', ImageRegular, 'Miniatura de anexo.'),
+    entry(content, 'timer', 'Timer', TimerRegular, 'Tempo decorrido.'),
+    entry(content, 'timestamp', 'Timestamp', CalendarDateRegular, 'Data legível.'),
+    entry(content, 'token', 'Token', TagRegular, 'Etiqueta.'),
   ],
 }
