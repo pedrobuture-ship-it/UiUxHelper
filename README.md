@@ -16,8 +16,10 @@ npm run dev
 
 ## Adicionar um componente
 
-1. Crie `src/systems/<empresa>/components/<nome>.tsx` exportando um `ComponentDoc` (veja `systems/types.ts`): controles com a explicação de cada opção, preview, código linha a linha, exemplos de "Quando usar" e props.
-2. Registre-o em `components` no `index.ts` do design system.
+1. Crie `src/systems/<empresa>/components/<id>.tsx` exportando um `ComponentDoc` (veja `systems/types.ts`): controles com a explicação de cada opção, preview, código linha a linha (`systems/code.ts`), aba "Quando usar" (`systems/usage.tsx`) e tabela de props.
+2. Registre-o no `index.ts` do design system, com categoria e ícone.
+
+`propTable<Props>()` confere os nomes das props contra o tipo do componente. Dialog, Drawer e Toaster usam `useWindowMount()` como `mountNode`, para ficarem presos à janela.
 
 ## Adicionar uma empresa
 

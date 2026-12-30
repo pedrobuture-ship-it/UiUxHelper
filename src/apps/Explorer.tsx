@@ -9,16 +9,25 @@ export function Explorer({ system, onOpen }: { system: DesignSystem; onOpen: (ta
         Componentes ▸ {system.vendor} ▸ {system.name}
       </div>
       <div className="files">
-        {system.components.map((c) => (
-          <button
-            key={c.id}
-            className="file"
-            title={c.description}
-            onClick={() => onOpen({ kind: 'component', systemId: system.id, componentId: c.id })}
-          >
-            <ComponentIcon />
-            <span>{c.name}</span>
-          </button>
+        {system.categories.map((category) => (
+          <section key={category}>
+            <h2>{category}</h2>
+            <div>
+              {system.components
+                .filter((c) => c.category === category)
+                .map((c) => (
+                  <button
+                    key={c.id}
+                    className="file"
+                    title={c.description}
+                    onClick={() => onOpen({ kind: 'component', systemId: system.id, componentId: c.id })}
+                  >
+                    <ComponentIcon glyph={c.icon} />
+                    <span>{c.name}</span>
+                  </button>
+                ))}
+            </div>
+          </section>
         ))}
       </div>
       <div className="statusbar">

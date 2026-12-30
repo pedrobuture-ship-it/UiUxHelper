@@ -67,7 +67,9 @@ input[type='checkbox'] { accent-color: #3daee9; }
 /* explorer */
 .explorer { height: 100%; display: flex; flex-direction: column; }
 .address { padding: 5px 10px; background: linear-gradient(#292c30, #292c30); border-bottom: 1px solid #3b4045; }
-.files { flex: 1; overflow: auto; padding: 12px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; }
+.files { flex: 1; overflow: auto; padding: 4px 12px 12px; }
+.files h2, .launcher h2 { margin: 10px 0 6px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #8b9298; }
+.files section > div { display: flex; flex-wrap: wrap; gap: 8px; }
 .files .file:hover { background: #3daee933; border-color: #3daee9; }
 .statusbar { display: flex; justify-content: space-between; gap: 12px; padding: 5px 10px; background: #292c30; border-top: 1px solid #3b4045; color: #a1a9b1; }
 .statusbar a { color: #3daee9; }
@@ -99,7 +101,9 @@ input[type='checkbox'] { accent-color: #3daee9; }
 .knob code { font-size: 11px; color: #8b9298; }
 .knob small { color: #a1a9b1; font-size: 11px; line-height: 1.4; }
 .knob .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.knob > input { width: 100%; padding: 3px 6px; border: 1px solid #4d5258; border-radius: 4px; background: #1b1e20; }
+.knob > input[type='range'] { width: 100%; accent-color: #3daee9; }
+.knob output { font: 11px ui-monospace, monospace; color: #a1a9b1; }
+.knob > input:not([type='range']), .knob > select { width: 100%; padding: 3px 6px; border: 1px solid #4d5258; border-radius: 4px; background: #1b1e20; }
 .knob.theme { margin-top: auto; padding-top: 10px; border-top: 1px solid #3b4045; }
 .segmented { display: flex; border: 1px solid #4d5258; border-radius: 5px; overflow: hidden; }
 .segmented label { flex: 1 0 auto; text-align: center; cursor: pointer; }
@@ -126,10 +130,24 @@ input[type='checkbox'] { accent-color: #3daee9; }
 .example { margin: 0; display: flex; flex-direction: column; gap: 6px; }
 .example strong { color: #2ecc71; }
 .example.bad strong { color: #f0626f; }
-.example-dialog { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 14px; border: 1px solid #80808055; border-top: 3px solid #27ae60; border-radius: 6px; }
-.example.bad .example-dialog { border-top-color: #da4453; }
-.example-dialog div { display: flex; flex-wrap: wrap; gap: 8px; }
+.example-box { flex: 1; display: flex; flex-direction: column; gap: 14px; min-width: 0; overflow: hidden; padding: 14px; border: 1px solid #80808055; border-top: 3px solid #27ae60; border-radius: 6px; }
+.example.bad .example-box { border-top-color: #da4453; }
+.row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.stack { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.usage ul { margin: 0; padding-left: 18px; }
 .example figcaption { font-size: 12px; opacity: .75; }
+.wide { width: min(420px, 100%); }
+.viewer { position: relative; }
+/* contain: faz o position: fixed dos diálogos valer dentro da janela */
+.overlay-host { position: absolute; inset: 0; contain: layout; pointer-events: none; }
+.overlay-host > * { pointer-events: auto; }
+.tile { display: inline-grid; place-items: center; flex: none; width: 1em; height: 1em; border-radius: .14em; border-top: .17em solid #4d5258; background: #eff0f1; color: #1d6fa5; }
+.tile.tile > svg { width: .64em; height: .64em; }
+.file .tile { font-size: 46px; }
+.titlebar > .tile { font-size: 19px; }
+.task .tile { font-size: 24px; }
+.titlebar > .tile.tile > svg, .task .tile.tile > svg { width: .84em; height: .84em; }
+.launcher-list .tile { font-size: 26px; }
 .usage-tab .stage-frame { justify-content: flex-start; }
 .props table { width: 100%; border-collapse: collapse; }
 .props th, .props td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid #31363b; }
@@ -180,7 +198,8 @@ input[type='checkbox'] { accent-color: #3daee9; }
 .launcher-list svg { width: 26px; height: 26px; flex: none; }
 .launcher-list small { color: #a1a9b1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .launcher-group small { margin-left: auto; }
-.launcher-list .launcher-item { padding-left: 26px; }
+.launcher-list .launcher-item { padding-left: 14px; }
+.launcher h2 { padding-left: 14px; }
 .launcher footer { padding: 9px 12px; background: #292c30; border-top: 1px solid #3b4045; color: #a1a9b1; }
 .empty { padding: 6px; color: #a1a9b1; }
 

@@ -25,13 +25,15 @@ export const windowId = (t: Target) =>
   t.kind === 'folder' ? t.systemId : `${t.systemId}/${t.componentId}`
 
 function initialRect(kind: Target['kind'], count: number): Rect {
-  const [w, h] = kind === 'folder' ? [520, 340] : [900, 640]
+  const [w, h] = kind === 'folder' ? [660, 500] : [900, 640]
   const width = Math.min(w, window.innerWidth - 24)
-  const height = Math.min(h, window.innerHeight - 64)
+  // Espaço ocupado pelo painel flutuante, com respiro.
+  const panel = 62
+  const height = Math.min(h, window.innerHeight - panel - 8)
   const offset = (count % 6) * 30
   return {
     x: Math.max(12, Math.min((window.innerWidth - width) / 2 + offset, window.innerWidth - width - 12)),
-    y: Math.max(8, Math.min(40 + offset, window.innerHeight - height - 48)),
+    y: Math.max(8, Math.min(40 + offset, window.innerHeight - height - panel)),
     w: width,
     h: height,
   }

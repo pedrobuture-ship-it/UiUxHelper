@@ -1,7 +1,8 @@
 import { Button, type ButtonProps } from '@fluentui/react-components'
 import { CalendarMonthRegular } from '@fluentui/react-icons'
-import type { ReactNode } from 'react'
-import type { CodeLine, ComponentDoc, Values } from '../../types'
+import { example, flag, iconImport, jsx, propTable, raw, str, text } from '../../code'
+import type { ComponentDoc, Values } from '../../types'
+import { Usage } from '../../usage'
 
 const appearances = [
   { value: 'secondary', hint: 'O botão comum, e o padrão. Use nas ações que não são a principal, como "Cancelar".' },
@@ -21,20 +22,17 @@ function toProps(v: Values) {
   }
 }
 
-function Example({ good, caption, children }: { good: boolean; caption: string; children: ReactNode }) {
-  return (
-    <figure className={`example ${good ? 'good' : 'bad'}`}>
-      <strong>{good ? '✓ Certo' : '✗ Evite'}</strong>
-      <div className="example-dialog">{children}</div>
-      <figcaption>{caption}</figcaption>
-    </figure>
-  )
-}
+const pair = (first: [string, ButtonProps['appearance']?], second: [string, ButtonProps['appearance']?]) => (
+  <div className="row">
+    <Button appearance={first[1]}>{first[0]}</Button>
+    <Button appearance={second[1]}>{second[0]}</Button>
+  </div>
+)
 
 const doc: ComponentDoc = {
   controls: [
     { type: 'variant', key: 'appearance', label: 'Aparência', default: 'primary', options: appearances },
-    { type: 'text', key: 'label', label: 'Texto', default: 'Agendar reunião' },
+    { type: 'text', key: 'label', prop: 'children', label: 'Texto', default: 'Agendar reunião' },
     {
       type: 'choice',
       key: 'size',
@@ -61,85 +59,86 @@ const doc: ComponentDoc = {
     { type: 'boolean', key: 'disabled', label: 'Desativado', default: false, hint: 'Mostre num tooltip o que está indisponível e por quê.' },
   ],
 
-  Preview: ({ values }) => <Button {...toProps(values)}>{values.label}</Button>,
+  Preview: ({ values }) => <Button {...toProps(values)}>{String(values.label)}</Button>,
 
   // A amostra ignora "disabled" e "icon" para continuar comparando só a aparência.
   Sample: ({ values, option }) => (
-    <Button {...toProps({ ...values, appearance: option, size: 'small', disabled: false, icon: false })}>
-      Botão
-    </Button>
+    <Button {...toProps({ ...values, appearance: option, size: 'small', disabled: false, icon: false })}>Botão</Button>
   ),
 
   Usage: () => (
-    <div className="usage">
-      <p>
-        Use um botão para <b>executar uma ação</b>: salvar, enviar, excluir. Para levar a pessoa a outra
-        página, use um <b>Link</b>.
-      </p>
-
-      <h3>Hierarquia</h3>
-      <div className="examples">
-        <Example good caption="Um só primary, à esquerda das outras ações.">
-          <span>Salvar as alterações?</span>
-          <div>
-            <Button appearance="primary">Salvar</Button>
-            <Button>Cancelar</Button>
-          </div>
-        </Example>
-        <Example good={false} caption="Dois primary disputam atenção.">
-          <span>Salvar as alterações?</span>
-          <div>
-            <Button appearance="primary">Salvar</Button>
-            <Button appearance="primary">Cancelar</Button>
-          </div>
-        </Example>
-      </div>
-
-      <h3>Texto do botão</h3>
-      <div className="examples">
-        <Example good caption="O verbo diz o que vai acontecer.">
-          <span>O arquivo será apagado.</span>
-          <div>
-            <Button appearance="primary">Excluir arquivo</Button>
-            <Button>Cancelar</Button>
-          </div>
-        </Example>
-        <Example good={false} caption='"OK" obriga a reler a pergunta.'>
-          <span>O arquivo será apagado.</span>
-          <div>
-            <Button appearance="primary">OK</Button>
-            <Button>Não</Button>
-          </div>
-        </Example>
-      </div>
-    </div>
+    <Usage
+      intro={
+        <>
+          Use um botão para <b>executar uma ação</b>: salvar, enviar, excluir. Para levar a pessoa a outra
+          página, use um <b>Link</b>.
+        </>
+      }
+      sections={[
+        {
+          title: 'Hierarquia',
+          good: {
+            caption: 'Um só primary, à esquerda das outras ações.',
+            node: (
+              <>
+                <span>Salvar as alterações?</span>
+                {pair(['Salvar', 'primary'], ['Cancelar'])}
+              </>
+            ),
+          },
+          bad: {
+            caption: 'Dois primary disputam atenção.',
+            node: (
+              <>
+                <span>Salvar as alterações?</span>
+                {pair(['Salvar', 'primary'], ['Cancelar', 'primary'])}
+              </>
+            ),
+          },
+        },
+        {
+          title: 'Texto do botão',
+          good: {
+            caption: 'O verbo diz o que vai acontecer.',
+            node: (
+              <>
+                <span>O arquivo será apagado.</span>
+                {pair(['Excluir arquivo', 'primary'], ['Cancelar'])}
+              </>
+            ),
+          },
+          bad: {
+            caption: '"OK" obriga a reler a pergunta.',
+            node: (
+              <>
+                <span>O arquivo será apagado.</span>
+                {pair(['OK', 'primary'], ['Não'])}
+              </>
+            ),
+          },
+        },
+      ]}
+    />
   ),
 
-  code: (v) => {
-    const attrs: CodeLine[] = []
-    if (v.appearance !== 'secondary') attrs.push({ key: 'appearance', text: `      appearance="${v.appearance}"` })
-    if (v.size !== 'medium') attrs.push({ key: 'size', text: `      size="${v.size}"` })
-    if (v.shape !== 'rounded') attrs.push({ key: 'shape', text: `      shape="${v.shape}"` })
-    if (v.icon) attrs.push({ key: 'icon', text: '      icon={<CalendarMonthRegular />}' })
-    if (v.disabled) attrs.push({ key: 'disabled', text: '      disabled' })
-    // Texto com caracteres especiais do JSX vai como expressão.
-    const label = /[<>{}&]/.test(String(v.label)) ? `{${JSON.stringify(v.label)}}` : String(v.label)
+  code: (v) =>
+    example({
+      imports: ['Button'],
+      extraImports: [iconImport('icon', v.icon, 'CalendarMonthRegular')],
+      body: jsx(
+        'Button',
+        [
+          str('appearance', v.appearance, 'secondary'),
+          str('size', v.size, 'medium'),
+          str('shape', v.shape, 'rounded'),
+          raw('icon', v.icon, 'icon={<CalendarMonthRegular />}'),
+          flag('disabled', v.disabled),
+        ],
+        [text('label', v.label)],
+      ),
+    }),
 
-    return [
-      { text: "import { Button } from '@fluentui/react-components'" },
-      ...(v.icon ? [{ key: 'icon', text: "import { CalendarMonthRegular } from '@fluentui/react-icons'" }] : []),
-      { text: '' },
-      { text: 'export function Example() {' },
-      { text: '  return (' },
-      ...(attrs.length ? [{ text: '    <Button' }, ...attrs, { text: '    >' }] : [{ text: '    <Button>' }]),
-      { key: 'label', text: `      ${label}` },
-      { text: '    </Button>' },
-      { text: '  )' },
-      { text: '}' },
-    ]
-  },
-
-  props: [
+  props: propTable<ButtonProps>()([
     { name: 'appearance', type: appearances.map((a) => `'${a.value}'`).join(' | '), default: "'secondary'", description: 'Estilo visual e ênfase do botão.' },
     { name: 'size', type: "'small' | 'medium' | 'large'", default: "'medium'", description: 'Tamanho do botão.' },
     { name: 'shape', type: "'rounded' | 'circular' | 'square'", default: "'rounded'", description: 'Formato dos cantos.' },
@@ -147,7 +146,7 @@ const doc: ComponentDoc = {
     { name: 'iconPosition', type: "'before' | 'after'", default: "'before'", description: 'Posição do ícone.' },
     { name: 'disabled', type: 'boolean', default: 'false', description: 'Desativa o botão.' },
     { name: 'disabledFocusable', type: 'boolean', default: 'false', description: 'Desativado, mas ainda focável pelo teclado.' },
-  ],
+  ]),
 }
 
 export default doc

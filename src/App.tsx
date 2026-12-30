@@ -25,7 +25,7 @@ function describe(win: Win) {
     return { title: system.name, icon: <FolderIcon /> }
   }
   const { system, component } = findComponent(target.systemId, target.componentId)!
-  return { title: `${component.name} — ${system.name}`, icon: <ComponentIcon /> }
+  return { title: `${component.name} — ${system.name}`, icon: <ComponentIcon glyph={component.icon} /> }
 }
 
 export function App() {

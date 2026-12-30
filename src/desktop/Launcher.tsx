@@ -12,7 +12,7 @@ export function Launcher({ onOpen }: { onOpen: (target: Target) => void }) {
     .map((system) => ({
       system,
       components: system.components.filter((c) =>
-        normalize(`${c.name} ${system.name} ${system.vendor}`).includes(q),
+        normalize(`${c.name} ${c.category} ${system.name} ${system.vendor}`).includes(q),
       ),
     }))
     .filter((g) => g.components.length > 0)
@@ -41,15 +41,25 @@ export function Launcher({ onOpen }: { onOpen: (target: Target) => void }) {
             <button className="launcher-group" onClick={() => onOpen({ kind: 'folder', systemId: system.id })}>
               <FolderIcon /> {system.name} <small>{system.vendor}</small>
             </button>
-            {components.map((c) => (
-              <button
-                key={c.id}
-                className="launcher-item"
-                onClick={() => onOpen({ kind: 'component', systemId: system.id, componentId: c.id })}
-              >
-                <ComponentIcon /> <span>{c.name}</span> <small>{c.description}</small>
-              </button>
-            ))}
+            {system.categories.map((category) => {
+              const items = components.filter((c) => c.category === category)
+              return (
+                items.length > 0 && (
+                  <section key={category}>
+                    <h2>{category}</h2>
+                    {items.map((c) => (
+                      <button
+                        key={c.id}
+                        className="launcher-item"
+                        onClick={() => onOpen({ kind: 'component', systemId: system.id, componentId: c.id })}
+                      >
+                        <ComponentIcon glyph={c.icon} /> <span>{c.name}</span> <small>{c.description}</small>
+                      </button>
+                    ))}
+                  </section>
+                )
+              )
+            })}
           </div>
         ))}
         {!first && <p className="empty">Nenhum componente encontrado.</p>}
