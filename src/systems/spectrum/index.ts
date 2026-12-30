@@ -1,5 +1,5 @@
 import {
-  AlertRegular, AppsRegular, ArrowAutofitWidthRegular, ArrowBidirectionalLeftRightRegular, ArrowDownloadRegular, ArrowUploadRegular, ButtonRegular, CalendarAddRegular, CalendarEditRegular, CalendarLtrRegular, CalendarMonthRegular, CalendarWeekNumbersRegular, CheckboxCheckedRegular, ChevronCircleDownRegular, ChevronDownRegular, ChevronDownUpRegular, ChevronRightRegular, CircleRegular, CircleSmallRegular, ClockRegular, ColumnTripleRegular, CursorClickRegular, DismissRegular, DocumentRegular, FlashRegular, FormRegular, GaugeRegular, GridDotsRegular, GridRegular, GroupRegular, IconsRegular, ImageRegular, InfoRegular, LineHorizontal1Regular, LineHorizontal3Regular, LinkRegular, LinkSquareRegular, ListRegular, MoreHorizontalRegular, NavigationRegular, NumberCircle1Regular, NumberSymbolRegular, NumberSymbolSquareRegular, OptionsRegular, PanelBottomRegular, PanelLeftContractRegular, PanelLeftRegular, PeopleRegular, PersonRegular, RadioButtonRegular, RibbonRegular, SearchRegular, ShapesRegular, SpinnerIosRegular, SquareHintRegular, SquareRegular, SquareShadowRegular, TabDesktopRegular, TableRegular, TagMultipleRegular, TagRegular, TextBoldRegular, TextBulletListSquareSearchRegular, TextBulletListTreeRegular, TextboxMoreRegular, TextboxRegular, ToggleLeftRegular, ToggleRightRegular,
+  AlertRegular, AppsRegular, ArrowAutofitWidthRegular, ArrowBidirectionalLeftRightRegular, ArrowDownloadRegular, ArrowUploadRegular, ButtonRegular, CalendarAddRegular, CalendarEditRegular, CalendarLtrRegular, CalendarMonthRegular, CalendarWeekNumbersRegular, CheckboxCheckedRegular, ChevronCircleDownRegular, ChevronDownRegular, ChevronDownUpRegular, ChevronRightRegular, CircleRegular, CircleSmallRegular, ClockRegular, ColumnTripleRegular, CommentRegular, CursorClickRegular, DismissRegular, DocumentRegular, FlashRegular, FormRegular, FullScreenMaximizeRegular, GaugeRegular, GridDotsRegular, GridRegular, GroupRegular, IconsRegular, ImageRegular, InfoRegular, LineHorizontal1Regular, LineHorizontal3Regular, LinkRegular, LinkSquareRegular, ListRegular, MoreHorizontalRegular, NavigationRegular, NumberCircle1Regular, NumberSymbolRegular, NumberSymbolSquareRegular, OptionsRegular, PanelBottomRegular, PanelLeftContractRegular, PanelLeftRegular, PeopleRegular, PersonRegular, QuestionCircleRegular, RadioButtonRegular, RibbonRegular, SearchRegular, ShapesRegular, SpinnerIosRegular, SquareHintRegular, SquareRegular, SquareShadowRegular, TabDesktopRegular, TableRegular, TagMultipleRegular, TagRegular, TextBoldRegular, TextBulletListSquareSearchRegular, TextBulletListTreeRegular, TextboxMoreRegular, TextboxRegular, ToggleLeftRegular, ToggleRightRegular, TooltipQuoteRegular, WarningRegular, WindowNewRegular, WindowRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 // A ordem das camadas do CSS da biblioteca precisa vir antes de qualquer componente.
@@ -12,6 +12,7 @@ const cor = 'Cor'
 const navegacao = 'Navegação'
 const conteudo = 'Coleções e conteúdo'
 const status = 'Status e avisos'
+const sobreposicao = 'Sobreposição'
 
 type Load = ComponentEntry['load']
 const modules = import.meta.glob<Awaited<ReturnType<Load>>>(['./components/*.tsx', './pages/*.tsx'])
@@ -43,7 +44,7 @@ export const spectrum: DesignSystem = {
     { kind: 'start', name: 'Instalação', url: 'https://react-spectrum.adobe.com/getting-started' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/adobe/react-spectrum' },
   ],
-  categories: [acoes, formularios, datas, cor, navegacao, conteudo, status],
+  categories: [acoes, formularios, datas, cor, navegacao, conteudo, status, sobreposicao],
   loadFrame: () => import('./Frame'),
   components: [
     entry(acoes, 'button', 'Button', CursorClickRegular, 'Ações, com quatro níveis de ênfase e variantes especiais.'),
@@ -116,5 +117,12 @@ export const spectrum: DesignSystem = {
     entry(status, 'progresscircle', 'ProgressCircle', SpinnerIosRegular, 'Andamento em pouco espaço.'),
     entry(status, 'meter', 'Meter', GaugeRegular, 'Uma quantidade dentro de um limite.'),
     entry(status, 'skeleton', 'Skeleton', SquareHintRegular, 'Desenho do que está carregando.'),
+    entry(sobreposicao, 'dialog', 'Dialog', WindowRegular, 'Tarefa ou informação sobre a página.'),
+    entry(sobreposicao, 'alertdialog', 'AlertDialog', WarningRegular, 'Confirmação de algo importante.'),
+    entry(sobreposicao, 'customdialog', 'CustomDialog', WindowNewRegular, 'Diálogo com conteúdo livre.'),
+    entry(sobreposicao, 'fullscreendialog', 'FullscreenDialog', FullScreenMaximizeRegular, 'Fluxos que pedem a tela toda.'),
+    entry(sobreposicao, 'popover', 'Popover', TooltipQuoteRegular, 'Balão ligado a um botão.'),
+    entry(sobreposicao, 'tooltip', 'Tooltip', CommentRegular, 'Nome ou dica curta.'),
+    entry(sobreposicao, 'contextualhelp', 'ContextualHelp', QuestionCircleRegular, 'Explicação ao lado de um elemento.'),
   ],
 }

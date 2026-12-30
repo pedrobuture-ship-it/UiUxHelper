@@ -51,7 +51,7 @@ const doc: ComponentDoc = {
       sections={[
         {
           title: 'Um por item',
-          good: { caption: 'O estado que mais importa.', node: <Badge variant="notice">Vence hoje</Badge> },
+          good: { caption: 'O estado que mais importa.', node: <div><Badge variant="notice">Vence hoje</Badge></div> },
           bad: {
             caption: 'Vários juntos competem; o resto vira texto comum.',
             node: (
