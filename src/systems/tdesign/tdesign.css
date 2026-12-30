@@ -1,0 +1,50 @@
+/* Ajustes do quadro. O CSS do TDesign é levado para dentro de .tdf pelo plugin escopo-tdesign (vite.config.ts). */
+.tdf {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100%;
+  text-align: left;
+  background: var(--td-bg-color-container);
+  color: var(--td-text-color-primary);
+  font: var(--td-font-body-medium);
+
+  /* Os nomes que os blocos comuns (systems/page.tsx) usam, apontando para os tokens do TDesign. */
+  --colorNeutralBackground1: var(--td-bg-color-container);
+  --colorNeutralBackground1Hover: var(--td-bg-color-container-hover);
+  --colorNeutralBackground2: var(--td-bg-color-secondarycontainer);
+  --colorNeutralBackground3: var(--td-bg-color-component);
+  --colorNeutralStroke1: var(--td-component-border);
+  --colorNeutralStroke2: var(--td-component-stroke);
+  --colorBrandBackground: var(--td-brand-color);
+  --colorNeutralForegroundOnBrand: var(--td-text-color-anti);
+  --colorBrandForegroundLink: var(--td-text-color-link);
+  --colorStrokeFocus2: var(--td-brand-color);
+  --durationSlow: .28s;
+  --curveDecelerateMid: cubic-bezier(0, 0, .15, 1);
+}
+/* A pilha do pacote não termina numa família genérica: sem PingFang nem YaHei, o texto sairia com serifa. */
+.tdf[theme-mode] {
+  --td-font-family: PingFang SC, Microsoft YaHei, Arial, sans-serif;
+  --td-font-family-medium: PingFang SC, Microsoft YaHei, Arial, sans-serif;
+}
+.tdf[theme-mode='light'] { color-scheme: light; }
+.tdf[theme-mode='dark'] { color-scheme: dark; }
+.tdf > .stage-frame { flex: 1; }
+.knobs .tdf { display: block; min-height: 0; background: none; }
+
+/* Na camada da janela a caixa só recebe os portais, sem ocupar nada. */
+.overlay-host > .tdf-portal { display: contents; }
+/* Diálogos, gavetas e avisos não podem passar da janela. */
+.overlay-host .t-dialog { max-width: calc(100% - 16px); }
+.overlay-host .t-drawer__content-wrapper { max-width: 100%; max-height: 100%; }
+.overlay-host :is(.t-message, .t-notification) { max-width: calc(100vw - 16px); }
+
+/* Larguras e caixas das demonstrações. */
+.tdf .td-field { width: min(300px, 100%); }
+.tdf .td-full { width: 100%; }
+.tdf .td-wide { width: min(440px, 100%); }
+/* Caixa que prende o que é `position: fixed` dentro do exemplo. */
+.tdf .td-box { position: relative; width: min(440px, 100%); height: 220px; overflow: hidden; contain: layout; border: 1px dashed var(--td-component-border); border-radius: var(--td-radius-medium); }
+.tdf .td-scroll { position: relative; width: min(440px, 100%); height: 220px; overflow: auto; border: 1px dashed var(--td-component-border); border-radius: var(--td-radius-medium); }
+.tdf .td-block { display: grid; place-items: center; min-height: 40px; padding: 4px 8px; border-radius: var(--td-radius-default); background: var(--td-bg-color-component); }

@@ -135,6 +135,25 @@ const scopePatternfly: Plugin = {
 }
 
 /**
+ * O CSS do TDesign usa classes próprias (.t-), mas declara os tokens em :root e algumas classes soltas. Aqui os
+ * tokens passam a valer no quadro .tdf (que também leva o atributo theme-mode), e o resto só dentro dele.
+ */
+const scopeTdesign: Plugin = {
+  postcssPlugin: 'escopo-tdesign',
+  Once(root) {
+    if (!/tdesign-react[\\/]es[\\/].*\.css$/.test(root.source?.input.file ?? '')) return
+    root.walkRules((rule) => {
+      const parent = rule.parent as { type?: string; name?: string } | undefined
+      if (parent?.type === 'atrule' && parent.name?.endsWith('keyframes')) return
+      rule.selectors = rule.selectors.map((s) => {
+        if (s.startsWith(':root')) return s.replace(':root', '.tdf')
+        return s.includes('.t-') ? s : `:where(.tdf) ${s}`
+      })
+    })
+  },
+}
+
+/**
  * O Provider do React Spectrum baixa a Adobe Clean, fonte proprietária da Adobe, dos servidores dela. Este site não
  * tem licença para usá-la: o módulo que faz isso é trocado por um vazio (ver systems/spectrum/noAdobeFonts.ts).
  */
@@ -178,7 +197,7 @@ export default defineConfig({
     rolldownOptions: { plugins: [noAdobeFonts, patternflyPortals] },
   },
   css: {
-    postcss: { plugins: [scopeRoot, scopeGovbr, scopeAstryx, scopeCloudscape, scopePatternfly] },
+    postcss: { plugins: [scopeRoot, scopeGovbr, scopeAstryx, scopeCloudscape, scopePatternfly, scopeTdesign] },
     preprocessorOptions: { scss: { quietDeps: true } },
   },
 })

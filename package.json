@@ -72,6 +72,8 @@
     "source-sans": "^3.52.0",
     "styletron-engine-atomic": "^1.6.2",
     "styletron-react": "^6.1.1",
+    "tdesign-icons-react": "^0.6.12",
+    "tdesign-react": "^1.19.1",
     "victory-area": "^37.4.1",
     "victory-axis": "^37.4.1",
     "victory-bar": "^37.4.1",
@@ -100,6 +102,9 @@
     "vite": "^8.4.6"
   },
   "overrides": {
-    "dompurify": "^3.4.19"
+    "dompurify": "^3.4.19",
+    "tdesign-react": {
+      "dayjs": "$dayjs"
+    }
   }
 }

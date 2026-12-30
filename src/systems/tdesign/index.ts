@@ -1,4 +1,23 @@
-import type { DesignSystem } from '../types'
+import {
+  CursorClickRegular, GridRegular, IconsRegular, LineHorizontal1Regular, LinkRegular, PanelLeftRegular, ResizeRegular, SettingsRegular, TextFontSizeRegular,
+} from '@fluentui/react-icons'
+import type { ComponentEntry, DesignSystem } from '../types'
+
+const basics = 'Básicos'
+const layout = 'Leiaute'
+
+type Load = ComponentEntry['load']
+const modules = import.meta.glob<Awaited<ReturnType<Load>>>(['./components/*.tsx', './pages/*.tsx'])
+
+const load = (folder: 'components' | 'pages') => (category: string, id: string, name: string, icon: ComponentEntry['icon'], description: string): ComponentEntry => ({
+  category,
+  id,
+  name,
+  icon,
+  description,
+  load: modules[`./${folder}/${id}.tsx`],
+})
+const entry = load('components')
 
 export const tdesign: DesignSystem = {
   id: 'tdesign',
@@ -14,6 +33,17 @@ export const tdesign: DesignSystem = {
     { kind: 'start', name: 'Instalação', url: 'https://tdesign.tencent.com/react/getting-started' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/Tencent/tdesign-react' },
   ],
-  categories: [],
-  components: [],
+  categories: [basics, layout],
+  loadFrame: () => import('./Frame'),
+  components: [
+    entry(basics, 'button', 'Button', CursorClickRegular, 'Dispara uma ação.'),
+    entry(basics, 'icon', 'Icon', IconsRegular, 'Os ícones do pacote próprio.'),
+    entry(basics, 'link', 'Link', LinkRegular, 'Leva a outra página.'),
+    entry(basics, 'typography', 'Typography', TextFontSizeRegular, 'Títulos, parágrafos e texto.'),
+    entry(basics, 'config-provider', 'ConfigProvider', SettingsRegular, 'Configuração de todos os componentes.'),
+    entry(layout, 'divider', 'Divider', LineHorizontal1Regular, 'Linha que separa conteúdos.'),
+    entry(layout, 'grid', 'Grid', GridRegular, 'Grade de 12 colunas.'),
+    entry(layout, 'layout', 'Layout', PanelLeftRegular, 'Topo, lateral, conteúdo e rodapé.'),
+    entry(layout, 'space', 'Space', ResizeRegular, 'Intervalo igual entre elementos.'),
+  ],
 }
