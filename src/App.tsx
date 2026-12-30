@@ -40,7 +40,9 @@ function describe(win: Win) {
 }
 
 export function App() {
-  const { windows, split, active, dispatch } = useWindows()
+  const { windows, split, active, dispatch, restored } = useWindows()
+  // Lido antes de qualquer efeito trocar o endereço.
+  const [linked] = useState(targetFromHash)
   const [launcherOpen, setLauncherOpen] = useState(false)
   const [help, setHelp] = useState(false)
   const { preview, bar, flyout, assist, snapping, closeAssist, flyoutEvents } = useSnapping(windows, dispatch)
@@ -59,11 +61,12 @@ export function App() {
       const target = targetFromHash()
       if (target) open(target)
     }
-    // Sem link direto, começa com a primeira pasta aberta.
-    open(targetFromHash() ?? { kind: 'folder', systemId: systems[0].id })
+    // Só na primeira visita, sem link direto, abre uma pasta. Depois voltam as janelas de antes.
+    const first = linked ?? (restored ? undefined : ({ kind: 'folder', systemId: systems[0].id } as const))
+    if (first) open(first)
     window.addEventListener('hashchange', fromHash)
     return () => window.removeEventListener('hashchange', fromHash)
-  }, [open])
+  }, [open, linked, restored])
 
   useEffect(() => {
     // Na primeira renderização ainda não há janelas: não apaga o link direto.
@@ -88,7 +91,7 @@ export function App() {
 
   const menu = useContextMenu()
   const { wallpaper } = usePrefs()
-  const menus = createMenus({ windows, active, dispatch, snapping, open, help: () => setHelp(true), launcher: () => setLauncherOpen(true) })
+  const menus = createMenus({ windows, active, dispatch, snapping, open, help: () => setHelp(true), launcher: () => setLauncherOpen(true), closeLauncher: () => setLauncherOpen(false) })
 
   useShortcuts({
     active,

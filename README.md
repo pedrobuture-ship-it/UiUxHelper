@@ -69,7 +69,7 @@ Um erro em um componente fica só na janela dele (`src/apps/Boundary.tsx`).
 - **Botão direito:** menu em toda a interface. Em campos, código, texto selecionado, links externos e com `Shift`, continua o do navegador.
 - **Comparar com:** a lista de itens equivalentes está em `src/systems/similar.ts`. Uma empresa nova com componentes precisa entrar nela.
 - **Pastas:** voltar, avançar, lateral de locais, `Ctrl F` e opções de exibição.
-- Posições, favoritas, papel de parede e opções de exibição ficam no `localStorage` de cada visitante (`src/desktop/prefs.ts`).
+- Posições, favoritas, papel de parede, opções de exibição (`src/desktop/prefs.ts`) e janelas abertas (`src/wm/session.ts`) ficam no `localStorage` de cada visitante. Só a primeira visita abre uma pasta sozinha.
 
 ## Licença e marcas
 

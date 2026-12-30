@@ -1,4 +1,5 @@
-import { useReducer } from 'react'
+import { useEffect, useReducer, useState } from 'react'
+import { loadSession, saveSession } from './session'
 import { half, type Snap, type Split, type Zone } from './snap'
 
 export type { Snap } from './snap'
@@ -136,8 +137,11 @@ function reducer(state: State, action: Action): State {
 }
 
 export function useWindows() {
-  const [{ wins: windows, split }, dispatch] = useReducer(reducer, { wins: [], split: half })
-  return { windows, split, active: activeOf(windows), dispatch }
+  const [saved] = useState(loadSession)
+  const [state, dispatch] = useReducer(reducer, saved ?? { wins: [], split: half })
+  useEffect(() => saveSession(state), [state])
+  const { wins: windows, split } = state
+  return { windows, split, active: activeOf(windows), dispatch, restored: saved !== null }
 }
 
 export type Dispatch = ReturnType<typeof useWindows>['dispatch']

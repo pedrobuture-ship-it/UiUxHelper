@@ -88,9 +88,15 @@ interface MenuProps {
   /** Só em submenu: fecha este nível e volta ao item que o abriu. */
   back?: () => void
   focusFirst?: boolean
+  /** Só em submenu: o ponteiro chegou nele. */
+  onEnter?: () => void
 }
 
-function Menu({ items, at, close, back, focusFirst }: MenuProps) {
+function Menu({ items, at, close, back, focusFirst, onEnter }: MenuProps) {
+  // Quem vai em diagonal até o submenu passa por cima de outros itens: ele só troca se o ponteiro parar num deles.
+  const later = useRef(0)
+  const keep = () => clearTimeout(later.current)
+  useEffect(() => keep, [])
   const ref = useRef<HTMLDivElement>(null)
   const [position, setPosition] = useState({ left: at.x, top: at.y, visibility: 'hidden' as 'hidden' | 'visible' })
   const [sub, setSub] = useState<{ index: number; x: number; y: number; left: number; focus: boolean } | null>(null)
@@ -109,7 +115,7 @@ function Menu({ items, at, close, back, focusFirst }: MenuProps) {
     if (position.visibility === 'hidden') return
     if (focusFirst) buttons()[0]?.focus()
     else if (!back) ref.current!.focus()
-  }, [position.visibility, focusFirst, back])
+  }, [position.visibility])
 
   const openSub = (index: number, button: HTMLElement, focus: boolean) => {
     const r = button.getBoundingClientRect()
@@ -146,7 +152,7 @@ function Menu({ items, at, close, back, focusFirst }: MenuProps) {
   const current = sub && items[sub.index]
 
   return (
-    <div ref={ref} className="menu" role="menu" tabIndex={-1} style={position} onKeyDown={onKeyDown} onContextMenu={(e) => e.preventDefault()}>
+    <div ref={ref} className="menu" role="menu" tabIndex={-1} style={position} onKeyDown={onKeyDown} onPointerEnter={onEnter} onContextMenu={(e) => e.preventDefault()}>
       {items.map((item, i) =>
         item === 'separator' ? (
           <hr key={i} />
@@ -161,9 +167,13 @@ function Menu({ items, at, close, back, focusFirst }: MenuProps) {
             disabled={item.disabled}
             tabIndex={-1}
             onPointerMove={(e) => {
-              e.currentTarget.focus()
-              if (!item.items) setSub(null)
-              else if (sub?.index !== i) openSub(i, e.currentTarget, false)
+              const button = e.currentTarget
+              button.focus()
+              keep()
+              if (sub?.index === i) return
+              const swap = () => (item.items ? openSub(i, button, false) : setSub(null))
+              if (sub) later.current = window.setTimeout(swap, 300)
+              else swap()
             }}
             onClick={(e) => {
               if (item.items) return openSub(i, e.currentTarget, e.detail === 0)
@@ -179,7 +189,7 @@ function Menu({ items, at, close, back, focusFirst }: MenuProps) {
         ),
       )}
       {current && current !== 'separator' && current.items && (
-        <Menu key={sub.index} items={current.items} at={sub} close={close} back={closeSub} focusFirst={sub.focus} />
+        <Menu key={sub.index} items={current.items} at={sub} close={close} back={closeSub} focusFirst={sub.focus} onEnter={keep} />
       )}
     </div>
   )

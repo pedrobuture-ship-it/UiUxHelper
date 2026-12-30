@@ -14,6 +14,9 @@ const scopeRoot = {
 
 export default defineConfig({
   plugins: [react(), licencas()],
+  // No `npm run dev`, prepara de uma vez as bibliotecas de todos os componentes. Descobrindo uma só ao abrir
+  // a janela, o Vite recarrega a página no meio (acontecia no “Comparar com”).
+  optimizeDeps: { entries: ['index.html', 'src/**/*.{ts,tsx}'] },
   css: {
     postcss: { plugins: [scopeRoot] },
     preprocessorOptions: { scss: { quietDeps: true } },

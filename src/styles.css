@@ -124,6 +124,7 @@ a.file { color: inherit; text-align: center; text-decoration: none; }
 /* menu de contexto */
 .menu { position: fixed; z-index: 200000; min-width: 200px; max-width: min(320px, calc(100vw - 8px)); max-height: calc(100vh - 8px); overflow: auto; padding: 4px; border: 1px solid #4a4f55; border-radius: 6px; background: #292c30fa; box-shadow: 0 8px 28px #000b; }
 .menu button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 5px 10px 5px 6px; border: 1px solid transparent; border-radius: 4px; background: none; text-align: left; white-space: nowrap; cursor: pointer; }
+.menu button[aria-expanded='true'] { background: #3daee91f; }
 .menu button:focus { outline: none; border-color: #3daee9; background: #3daee933; }
 .menu button:disabled { opacity: .45; cursor: default; }
 .menu hr { margin: 4px 6px; border: 0; border-top: 1px solid #454a50; }

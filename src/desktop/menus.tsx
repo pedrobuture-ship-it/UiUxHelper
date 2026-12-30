@@ -33,13 +33,20 @@ export interface MenuContextValue {
   open: (target: Target) => void
   help: () => void
   launcher: () => void
+  closeLauncher: () => void
 }
 
-export function createMenus({ active, dispatch, snapping, open, help, launcher }: MenuContextValue) {
+export function createMenus({ active, dispatch, snapping, open, help, launcher, closeLauncher }: MenuContextValue) {
+  /** Encaixa várias de uma vez. O menu pode ter saído do lançador, que taparia as janelas. */
+  const arrange = (items: { target: Target; snap: Zone }[]) => {
+    dispatch({ type: 'arrange', items })
+    closeLauncher()
+  }
+
   /** Abre lado a lado com o que já está na frente (ou com `from`). */
   const beside = (target: Target, from = active?.target) => {
-    if (!from || windowId(from) === windowId(target)) return dispatch({ type: 'arrange', items: [{ target, snap: 'left' }] })
-    dispatch({ type: 'arrange', items: [{ target: from, snap: 'left' }, { target, snap: 'right' }] })
+    if (!from || windowId(from) === windowId(target)) return arrange([{ target, snap: 'left' }])
+    arrange([{ target: from, snap: 'left' }, { target, snap: 'right' }])
   }
 
   const compare = (system: DesignSystem, component: ComponentEntry): MenuItem => {
@@ -48,7 +55,7 @@ export function createMenus({ active, dispatch, snapping, open, help, launcher }
     const side = (targets: Target[]) => {
       const all = [self, ...targets]
       const places: Zone[] = all.length === 2 ? ['left', 'right'] : all.length === 3 ? ['left', 'tr', 'br'] : ['tl', 'tr', 'bl', 'br']
-      dispatch({ type: 'arrange', items: all.map((target, i) => ({ target, snap: places[i] })) })
+      arrange(all.map((target, i) => ({ target, snap: places[i] })))
     }
     const toTarget = (m: (typeof matches)[number]): Target => ({ kind: 'component', systemId: m.system.id, componentId: m.component.id })
     // Para "todos", um de cada empresa.
