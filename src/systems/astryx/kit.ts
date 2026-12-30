@@ -10,7 +10,7 @@ const paths: Record<string, string> = {
   BreadcrumbItem: 'Breadcrumbs',
   ChatComposer: 'Chat', ChatComposerDrawer: 'Chat', ChatComposerInput: 'Chat', ChatDictationButton: 'Chat', ChatLayout: 'Chat',
   ChatMessage: 'Chat', ChatMessageBubble: 'Chat', ChatMessageList: 'Chat', ChatMessageMetadata: 'Chat', ChatSendButton: 'Chat',
-  ChatSystemMessage: 'Chat', ChatTokenizedText: 'Chat', ChatToolCalls: 'Chat',
+  ChatSystemMessage: 'Chat', ChatTokenizedText: 'Chat', ChatToolCalls: 'Chat', useChatDictation: 'Chat',
   CheckboxListItem: 'CheckboxList',
   CollapsibleGroup: 'Collapsible',
   DialogHeader: 'Dialog',

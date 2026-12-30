@@ -16,7 +16,8 @@ import {
   InfoRegular, TableRegular, TextBulletListTreeRegular, BadgeRegular, MegaphoneRegular, QuestionCircleRegular,
   DataUsageRegular, SquareHintRegular, SpinnerIosRegular, CircleFilled, WarningRegular, PanelBottomRegular,
   SearchSquareRegular, WindowNewRegular, PanelRightRegular, ContactCardRegular, FullScreenMaximizeRegular,
-  LayerRegular, TooltipQuoteRegular, AlertRegular, CommentRegular,
+  LayerRegular, TooltipQuoteRegular, AlertRegular, CommentRegular, ChatMultipleRegular, ChatRegular, ComposeRegular,
+  WrenchRegular, MicRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
@@ -170,5 +171,12 @@ export const astryx: DesignSystem = {
     entry(overlays, 'popover', 'Popover', TooltipQuoteRegular, 'Camada presa a um botão.'),
     entry(overlays, 'toast', 'Toast', AlertRegular, 'Aviso breve.'),
     entry(overlays, 'tooltip', 'Tooltip', CommentRegular, 'Dica curta.'),
+    entry(chat, 'chatlayout', 'ChatLayout', ChatMultipleRegular, 'Casca da conversa, com a caixa presa embaixo'),
+    entry(chat, 'chatmessage', 'ChatMessage', ChatRegular, 'Mensagem, balão e metadados'),
+    entry(chat, 'chatcomposer', 'ChatComposer', ComposeRegular, 'Caixa de escrever a mensagem'),
+    entry(chat, 'chattoolcalls', 'ChatToolCalls', WrenchRegular, 'O que o assistente executou'),
+    entry(chat, 'chatsystemmessage', 'ChatSystemMessage', InfoRegular, 'Aviso da conversa e divisor de data'),
+    entry(chat, 'chatdictationbutton', 'ChatDictationButton', MicRegular, 'Ditado por voz'),
+    entry(chat, 'commentpin', 'CommentPin', CommentRegular, 'Marcador de comentários'),
   ],
 }
