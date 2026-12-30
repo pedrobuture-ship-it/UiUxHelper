@@ -12,7 +12,9 @@ import {
   MarkdownRegular, TextTRegular, TextHeader1Regular, ImageRegular, TimerRegular, CalendarDateRegular, TagRegular,
   WindowRegular, RatioOneToOneRegular, CardUiRegular, SlideMultipleRegular, AlignCenterHorizontalRegular,
   ChevronDownUpRegular, LineHorizontal1Regular, GridRegular, LayoutColumnTwoRegular, ResizeRegular,
-  ArrowSortRegular, LayoutRowTwoRegular, AppsRegular, StackRegular,
+  ArrowSortRegular, LayoutRowTwoRegular, AppsRegular, StackRegular, TextBulletListSquareRegular, ListRegular,
+  InfoRegular, TableRegular, TextBulletListTreeRegular, BadgeRegular, MegaphoneRegular, QuestionCircleRegular,
+  DataUsageRegular, SquareHintRegular, SpinnerIosRegular, CircleFilled,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
@@ -142,5 +144,18 @@ export const astryx: DesignSystem = {
     entry(layout, 'selectablecard', 'Selectable card', CheckboxCheckedRegular, 'Cartão que se marca.'),
     entry(layout, 'selectablecardgroup', 'Selectable card group', AppsRegular, 'Escolha em cartões.'),
     entry(layout, 'stack', 'Stack', StackRegular, 'Em linha ou coluna.'),
+    entry(data, 'item', 'Item', TextBulletListSquareRegular, 'A linha genérica.'),
+    entry(data, 'list', 'List', ListRegular, 'Coleção vertical.'),
+    entry(data, 'metadatalist', 'Metadata list', InfoRegular, 'Nome e valor.'),
+    entry(data, 'overflowlist', 'Overflow list', MoreCircleRegular, 'O que não cabe.'),
+    entry(data, 'table', 'Table', TableRegular, 'Registros em colunas.'),
+    entry(data, 'treelist', 'Tree list', TextBulletListTreeRegular, 'Hierarquia.'),
+    entry(status, 'badge', 'Badge', BadgeRegular, 'Estado ou categoria.'),
+    entry(status, 'banner', 'Banner', MegaphoneRegular, 'Aviso que fica.'),
+    entry(status, 'infotip', 'Info tip', QuestionCircleRegular, 'Ajuda curta.'),
+    entry(status, 'progressbar', 'Progress bar', DataUsageRegular, 'Quanto já foi.'),
+    entry(status, 'skeleton', 'Skeleton', SquareHintRegular, 'Esboço do conteúdo.'),
+    entry(status, 'spinner', 'Spinner', SpinnerIosRegular, 'Espera sem prazo.'),
+    entry(status, 'statusdot', 'Status dot', CircleFilled, 'Ponto de estado.'),
   ],
 }
