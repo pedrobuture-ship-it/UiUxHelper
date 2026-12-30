@@ -3,6 +3,7 @@ import {
   CheckboxCheckedRegular, TextboxRegular, TextboxSettingsRegular, NumberSymbolRegular, RadioButtonRegular, ArrowAutofitWidthRegular, OptionsRegular, ToggleLeftRegular, TagRegular, TextFieldRegular,
   TextBulletListSquareSearchRegular, TextBulletListTreeRegular, CaretDownRegular, TextboxAlignTopRegular, ArrowSwapRegular, OrganizationRegular,
   ColorRegular, CalendarLtrRegular, FormRegular, ClockRegular, ArrowUploadRegular,
+  PersonCircleRegular, AlertBadgeRegular, CalendarMonthRegular, CardUiRegular, ChevronDownUpRegular, CommentRegular, TextBulletListRegular, MailInboxRegular, ImageRegular, ZoomInRegular, AppsListRegular, SpinnerIosRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
@@ -10,6 +11,7 @@ const basics = 'Básicos'
 const layout = 'Leiaute'
 const navigation = 'Navegação'
 const forms = 'Formulários'
+const data = 'Exibição de dados'
 
 type Load = ComponentEntry['load']
 const modules = import.meta.glob<Awaited<ReturnType<Load>>>(['./components/*.tsx', './pages/*.tsx'])
@@ -38,7 +40,7 @@ export const tdesign: DesignSystem = {
     { kind: 'start', name: 'Instalação', url: 'https://tdesign.tencent.com/react/getting-started' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/Tencent/tdesign-react' },
   ],
-  categories: [basics, layout, navigation, forms],
+  categories: [basics, layout, navigation, forms, data],
   loadFrame: () => import('./Frame'),
   components: [
     entry(basics, 'button', 'Button', CursorClickRegular, 'Dispara uma ação.'),
@@ -81,5 +83,17 @@ export const tdesign: DesignSystem = {
     entry(forms, 'transfer', 'Transfer', ArrowSwapRegular, 'Move itens entre duas listas.'),
     entry(forms, 'tree-select', 'TreeSelect', OrganizationRegular, 'Escolha numa árvore.'),
     entry(forms, 'upload', 'Upload', ArrowUploadRegular, 'Envio de arquivos.'),
+    entry(data, 'avatar', 'Avatar', PersonCircleRegular, 'Identifica pessoas e projetos.'),
+    entry(data, 'badge', 'Badge', AlertBadgeRegular, 'Ponto ou número de aviso.'),
+    entry(data, 'calendar', 'Calendar', CalendarMonthRegular, 'Datas e compromissos.'),
+    entry(data, 'card', 'Card', CardUiRegular, 'Bloco de um assunto.'),
+    entry(data, 'collapse', 'Collapse', ChevronDownUpRegular, 'Painéis que abrem e fecham.'),
+    entry(data, 'comment', 'Comment', CommentRegular, 'Comentários e respostas.'),
+    entry(data, 'descriptions', 'Descriptions', TextBulletListRegular, 'Rótulos e valores de um registro.'),
+    entry(data, 'empty', 'Empty', MailInboxRegular, 'Quando não há nada a mostrar.'),
+    entry(data, 'image', 'Image', ImageRegular, 'Imagem com estados.'),
+    entry(data, 'image-viewer', 'ImageViewer', ZoomInRegular, 'Amplia imagens.'),
+    entry(data, 'list', 'List', AppsListRegular, 'Itens de mesma estrutura.'),
+    entry(data, 'loading', 'Loading', SpinnerIosRegular, 'Espera em andamento.'),
   ],
 }

@@ -28,3 +28,9 @@ export const PLACES_CODE = [
   '  },',
   ']',
 ]
+
+/** Desenho próprio usado onde o exemplo pede uma imagem: nada é baixado. */
+export const picture = (sky = '#d9e1ff', hill = '#0052d9', width = 320, height = 200) =>
+  `data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="${sky}"/><circle cx="236" cy="56" r="24" fill="#e37318"/><path d="M0 200 100 82l66 74 46-52 108 96z" fill="${hill}"/></svg>`,
+  )}`
