@@ -1,5 +1,5 @@
 import {
-  AppsRegular, ArrowAutofitWidthRegular, ArrowDownloadRegular, ArrowUploadRegular, ButtonRegular, CalendarAddRegular, CalendarEditRegular, CalendarLtrRegular, CalendarMonthRegular, CalendarWeekNumbersRegular, CheckboxCheckedRegular, ChevronCircleDownRegular, ChevronDownRegular, ChevronDownUpRegular, ChevronRightRegular, CircleRegular, ClockRegular, ColumnTripleRegular, CursorClickRegular, DismissRegular, DocumentRegular, FlashRegular, FormRegular, GridDotsRegular, GridRegular, GroupRegular, IconsRegular, ImageRegular, LineHorizontal1Regular, LineHorizontal3Regular, LinkRegular, LinkSquareRegular, ListRegular, MoreHorizontalRegular, NavigationRegular, NumberSymbolRegular, NumberSymbolSquareRegular, OptionsRegular, PanelBottomRegular, PanelLeftContractRegular, PanelLeftRegular, PeopleRegular, PersonRegular, RadioButtonRegular, SearchRegular, ShapesRegular, SquareHintRegular, SquareRegular, SquareShadowRegular, TabDesktopRegular, TableRegular, TagMultipleRegular, TagRegular, TextBoldRegular, TextBulletListSquareSearchRegular, TextBulletListTreeRegular, TextboxMoreRegular, TextboxRegular, ToggleLeftRegular, ToggleRightRegular,
+  AlertRegular, AppsRegular, ArrowAutofitWidthRegular, ArrowBidirectionalLeftRightRegular, ArrowDownloadRegular, ArrowUploadRegular, ButtonRegular, CalendarAddRegular, CalendarEditRegular, CalendarLtrRegular, CalendarMonthRegular, CalendarWeekNumbersRegular, CheckboxCheckedRegular, ChevronCircleDownRegular, ChevronDownRegular, ChevronDownUpRegular, ChevronRightRegular, CircleRegular, CircleSmallRegular, ClockRegular, ColumnTripleRegular, CursorClickRegular, DismissRegular, DocumentRegular, FlashRegular, FormRegular, GaugeRegular, GridDotsRegular, GridRegular, GroupRegular, IconsRegular, ImageRegular, InfoRegular, LineHorizontal1Regular, LineHorizontal3Regular, LinkRegular, LinkSquareRegular, ListRegular, MoreHorizontalRegular, NavigationRegular, NumberCircle1Regular, NumberSymbolRegular, NumberSymbolSquareRegular, OptionsRegular, PanelBottomRegular, PanelLeftContractRegular, PanelLeftRegular, PeopleRegular, PersonRegular, RadioButtonRegular, RibbonRegular, SearchRegular, ShapesRegular, SpinnerIosRegular, SquareHintRegular, SquareRegular, SquareShadowRegular, TabDesktopRegular, TableRegular, TagMultipleRegular, TagRegular, TextBoldRegular, TextBulletListSquareSearchRegular, TextBulletListTreeRegular, TextboxMoreRegular, TextboxRegular, ToggleLeftRegular, ToggleRightRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 // A ordem das camadas do CSS da biblioteca precisa vir antes de qualquer componente.
@@ -11,6 +11,7 @@ const datas = 'Datas e horas'
 const cor = 'Cor'
 const navegacao = 'Navegação'
 const conteudo = 'Coleções e conteúdo'
+const status = 'Status e avisos'
 
 type Load = ComponentEntry['load']
 const modules = import.meta.glob<Awaited<ReturnType<Load>>>(['./components/*.tsx', './pages/*.tsx'])
@@ -42,7 +43,7 @@ export const spectrum: DesignSystem = {
     { kind: 'start', name: 'Instalação', url: 'https://react-spectrum.adobe.com/getting-started' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/adobe/react-spectrum' },
   ],
-  categories: [acoes, formularios, datas, cor, navegacao, conteudo],
+  categories: [acoes, formularios, datas, cor, navegacao, conteudo, status],
   loadFrame: () => import('./Frame'),
   components: [
     entry(acoes, 'button', 'Button', CursorClickRegular, 'Ações, com quatro níveis de ênfase e variantes especiais.'),
@@ -106,5 +107,14 @@ export const spectrum: DesignSystem = {
     entry(conteudo, 'illustratedmessage', 'IllustratedMessage', DocumentRegular, 'Ilustração com mensagem.'),
     entry(conteudo, 'icons', 'Ícones', IconsRegular, 'Os ícones do pacote.'),
     entry(conteudo, 'illustrations', 'Ilustrações', ShapesRegular, 'As ilustrações do pacote.'),
+    entry(status, 'badge', 'Badge', RibbonRegular, 'Metadado curto com cor.'),
+    entry(status, 'notificationbadge', 'NotificationBadge', NumberCircle1Regular, 'Contagem sobre um botão.'),
+    entry(status, 'statuslight', 'StatusLight', CircleSmallRegular, 'Ponto de cor com rótulo.'),
+    entry(status, 'inlinealert', 'InlineAlert', InfoRegular, 'Aviso junto do conteúdo.'),
+    entry(status, 'toast', 'Toast', AlertRegular, 'Aviso temporário.'),
+    entry(status, 'progressbar', 'ProgressBar', ArrowBidirectionalLeftRightRegular, 'Andamento de uma operação.'),
+    entry(status, 'progresscircle', 'ProgressCircle', SpinnerIosRegular, 'Andamento em pouco espaço.'),
+    entry(status, 'meter', 'Meter', GaugeRegular, 'Uma quantidade dentro de um limite.'),
+    entry(status, 'skeleton', 'Skeleton', SquareHintRegular, 'Desenho do que está carregando.'),
   ],
 }
