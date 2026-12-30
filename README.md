@@ -80,6 +80,16 @@ Cada `Frame` e componente é carregado sob demanda, então uma empresa nova não
 - O `BottomSheetSwitcher`, descontinuado, ficou de fora.
 - Sem logotipo do Astryx nem da Meta (política de marcas da Meta).
 
+## Particularidades do Cloudscape
+
+- O CSS global é limitado a `.cs` por um plugin PostCSS em `vite.config.ts`, que também declara de novo os tokens (a biblioteca os põe no `body`) no quadro e no que leva `.awsui-dark-mode`, para o tema escuro valer. As regras globais de campo e foco de `styles.css` não se aplicam aos componentes dele.
+- O tema (as variáveis dos tokens) só é carregado junto de um componente: o `cloudscape/Frame.tsx` põe um `Box` vazio para as páginas que não usam nenhum.
+- O `Modal` se pendura no `body`: `useModalRoot` e `useModalRootLoader` (`cloudscape/context.tsx`) o levam para dentro da janela.
+- A biblioteca só admite um `App layout` por tela: os exemplos vivem numa caixa com rolagem própria e a aba "Quando usar" usa esquemas (`cloudscape/shell.tsx`).
+- O `@cloudscape-design/chart-components` exige o Highcharts, que tem licença comercial: ficaram de fora o `Cartesian chart` e o `Pie chart` novo. Os gráficos mostrados são os do pacote `components`.
+- `Code editor` e `Code view` usam o Ace (BSD-3-Clause).
+- "Cloudscape" é marca da AWS: use o nome só em texto, sem logotipo, sem sugerir vínculo e nunca em nome de domínio.
+
 Um erro em um componente fica só na janela dele (`src/apps/Boundary.tsx`).
 
 ## Janelas, menus e pastas
