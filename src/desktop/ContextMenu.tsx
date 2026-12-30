@@ -14,7 +14,8 @@ export interface MenuItem {
 }
 export type MenuEntry = MenuItem | 'separator'
 
-type Open = (event: MouseEvent, items: MenuEntry[]) => void
+/** `at` fixa onde o menu abre; sem ele, abre no ponteiro. */
+type Open = (event: MouseEvent, items: MenuEntry[], at?: { x: number; y: number }) => void
 const MenuContext = createContext<Open>(() => {})
 export const useContextMenu = () => useContext(MenuContext)
 
@@ -37,14 +38,14 @@ interface State {
 export function ContextMenuProvider({ children }: { children: ReactNode }) {
   const [menu, setMenu] = useState<State | null>(null)
 
-  const open = useCallback<Open>((e, items) => {
+  const open = useCallback<Open>((e, items, at) => {
     // Alguns exemplos têm o próprio menu de contexto: ele vence.
     if (e.defaultPrevented) return
     // Só o menu mais de dentro responde.
     e.stopPropagation()
     if (wantsNative(e) || !items.length) return
     e.preventDefault()
-    setMenu((before) => ({ x: e.clientX, y: e.clientY, items, from: before?.from ?? (document.activeElement as HTMLElement | null) }))
+    setMenu((before) => ({ x: at?.x ?? e.clientX, y: at?.y ?? e.clientY, items, from: before?.from ?? (document.activeElement as HTMLElement | null) }))
   }, [])
 
   const close = useCallback(

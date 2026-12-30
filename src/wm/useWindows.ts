@@ -4,6 +4,8 @@ import { half, type Snap, type Split, type Zone } from './snap'
 export type { Snap } from './snap'
 export type Rect = { x: number; y: number; w: number; h: number }
 export type Target =
+  /** A pasta que mostra todas as empresas. */
+  | { kind: 'home' }
   | { kind: 'folder'; systemId: string }
   | { kind: 'component'; systemId: string; componentId: string }
 
@@ -14,6 +16,9 @@ export interface Win {
   snap: Snap
   minimized: boolean
   z: number
+  /** Pastas visitadas antes e depois da atual nesta janela. */
+  back: Target[]
+  forward: Target[]
 }
 
 type Action =
@@ -25,13 +30,19 @@ type Action =
   /** Abre (se preciso) e encaixa várias janelas de uma vez. */
   | { type: 'arrange'; items: { target: Target; snap: Zone }[] }
   | { type: 'split'; split: Partial<Split> }
+  /** Troca o que uma janela de pasta mostra. */
+  | { type: 'navigate'; id: string; target: Target }
+  | { type: 'back' | 'forward'; id: string }
   | { type: 'cycle' | 'showDesktop' }
 
+/** Nome do que se mostra, usado no link direto. A janela pode navegar e passar a mostrar outro. */
 export const windowId = (t: Target) =>
-  t.kind === 'folder' ? t.systemId : `${t.systemId}/${t.componentId}`
+  t.kind === 'home' ? 'componentes' : t.kind === 'folder' ? t.systemId : `${t.systemId}/${t.componentId}`
+
+const showing = (wins: Win[], target: Target) => wins.find((w) => windowId(w.target) === windowId(target))
 
 function initialRect(kind: Target['kind'], count: number): Rect {
-  const [w, h] = kind === 'folder' ? [660, 500] : [900, 640]
+  const [w, h] = kind === 'component' ? [900, 640] : [800, 540]
   const width = Math.min(w, window.innerWidth - 24)
   // Espaço ocupado pelo painel flutuante, com respiro.
   const panel = 62
@@ -57,10 +68,13 @@ const activeOf = (wins: Win[]) =>
 const topZ = (wins: Win[]) => wins.reduce((max, w) => Math.max(max, w.z), 0)
 
 function open(wins: Win[], target: Target): Win[] {
-  const id = windowId(target)
   const front = { z: topZ(wins) + 1, minimized: false }
-  if (wins.some((w) => w.id === id)) return wins.map((w) => (w.id === id ? { ...w, ...front } : w))
-  return [...wins, { id, target, rect: initialRect(target.kind, wins.length), snap: null, ...front }]
+  const already = showing(wins, target)
+  if (already) return wins.map((w) => (w === already ? { ...w, ...front } : w))
+  // A janela que abriu esta pasta pode estar em outra agora, e o nome dela continua em uso.
+  let id = windowId(target)
+  for (let n = 2; wins.some((w) => w.id === id); n++) id = `${windowId(target)}~${n}`
+  return [...wins, { id, target, rect: initialRect(target.kind, wins.length), snap: null, back: [], forward: [], ...front }]
 }
 
 function reducer(state: State, action: Action): State {
@@ -94,11 +108,20 @@ function reducer(state: State, action: Action): State {
     case 'arrange': {
       let next = wins
       for (const item of action.items) {
-        const id = windowId(item.target)
-        next = open(next, item.target).map((w) => (w.id === id ? { ...w, snap: item.snap } : w))
+        next = open(next, item.target)
+        const window = showing(next, item.target)
+        next = next.map((w) => (w === window ? { ...w, snap: item.snap } : w))
       }
       return { wins: next, split: half }
     }
+    case 'navigate':
+      return patch(action.id, (w) =>
+        windowId(w.target) === windowId(action.target) ? {} : { target: action.target, back: [...w.back, w.target], forward: [] },
+      )
+    case 'back':
+      return patch(action.id, (w) => (w.back.length ? { target: w.back.at(-1)!, back: w.back.slice(0, -1), forward: [w.target, ...w.forward] } : {}))
+    case 'forward':
+      return patch(action.id, (w) => (w.forward.length ? { target: w.forward[0], back: [...w.back, w.target], forward: w.forward.slice(1) } : {}))
     case 'split':
       return { ...state, split: { ...state.split, ...action.split } }
     case 'cycle': {

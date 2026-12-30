@@ -38,7 +38,7 @@ export interface MenuContextValue {
 export function createMenus({ active, dispatch, snapping, open, help, launcher }: MenuContextValue) {
   /** Abre lado a lado com o que já está na frente (ou com `from`). */
   const beside = (target: Target, from = active?.target) => {
-    if (!from || windowId(from) === windowId(target)) return snapping.snap(windowId(target), 'left')
+    if (!from || windowId(from) === windowId(target)) return dispatch({ type: 'arrange', items: [{ target, snap: 'left' }] })
     dispatch({ type: 'arrange', items: [{ target: from, snap: 'left' }, { target, snap: 'right' }] })
   }
 

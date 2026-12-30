@@ -62,6 +62,15 @@ Cada `Frame` e componente é carregado sob demanda, então uma empresa nova não
 
 Um erro em um componente fica só na janela dele (`src/apps/Boundary.tsx`).
 
+## Janelas, menus e pastas
+
+- **Divisões:** pare o mouse na bolinha verde ou arraste a janela até o topo. Encaixando, o site sugere as outras janelas abertas, e a linha entre duas delas redimensiona os dois lados.
+- **Atalhos:** `Alt Shift` com as setas encaixa; `1` a `4` dividem; `Enter`, `M`, `W` e `Q` maximizam, minimizam, fecham e trocam de janela; `H` mostra a lista.
+- **Botão direito:** menu em toda a interface. Em campos, código, texto selecionado, links externos e com `Shift`, continua o do navegador.
+- **Comparar com:** a lista de itens equivalentes está em `src/systems/similar.ts`. Uma empresa nova com componentes precisa entrar nela.
+- **Pastas:** voltar, avançar, lateral de locais, `Ctrl F` e opções de exibição.
+- Posições, favoritas, papel de parede e opções de exibição ficam no `localStorage` de cada visitante (`src/desktop/prefs.ts`).
+
 ## Licença e marcas
 
 O projeto é MIT (`LICENSE`). `NOTICE.md` traz o aviso de não afiliação e as bibliotecas exibidas; `licencas.ts` gera `dist/licencas.txt` com o texto de cada licença em todo build.

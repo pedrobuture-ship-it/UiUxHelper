@@ -7,28 +7,30 @@ import { useContextMenu } from './desktop/ContextMenu'
 import { DesktopIcons } from './desktop/DesktopIcons'
 import { usePrefs } from './desktop/prefs'
 import { createMenus, MenusContext } from './desktop/menus'
-import { ComponentIcon, FolderIcon } from './desktop/icons'
+import { ComponentIcon, FolderIcon, ROOT } from './desktop/icons'
 import { Launcher } from './desktop/Launcher'
 import { Panel } from './desktop/Panel'
 import { findComponent, systems } from './systems/registry'
 import { Assist, Dividers, LayoutPicker } from './wm/Layouts'
 import { ShortcutsDialog, useShortcuts } from './wm/Shortcuts'
 import { layouts, snapStyle } from './wm/snap'
-import { useWindows, type Target, type Win } from './wm/useWindows'
+import { useWindows, windowId, type Target, type Win } from './wm/useWindows'
 import { useSnapping } from './wm/useSnapping'
 import { Window } from './wm/Window'
 
-/** Link direto: #/<design-system>/<componente> ou #/<design-system> */
+/** Link direto: #/<design-system>/<componente>, #/<design-system> ou #/componentes */
 function targetFromHash(): Target | undefined {
   const [systemId, componentId] = location.hash.replace(/^#\/?/, '').split('/')
   if (componentId) {
     return findComponent(systemId, componentId) && { kind: 'component', systemId, componentId }
   }
+  if (systemId === 'componentes') return { kind: 'home' }
   return systems.some((s) => s.id === systemId) ? { kind: 'folder', systemId } : undefined
 }
 
 function describe(win: Win) {
   const { target } = win
+  if (target.kind === 'home') return { title: 'Componentes', icon: <FolderIcon system={ROOT} /> }
   if (target.kind === 'folder') {
     const system = systems.find((s) => s.id === target.systemId)!
     return { title: system.name, icon: <FolderIcon system={system} /> }
@@ -69,8 +71,8 @@ export function App() {
       booted.current = windows.length > 0
       if (!booted.current) return
     }
-    history.replaceState(null, '', active ? `#/${active.id}` : location.pathname + location.search)
-  }, [active?.id, windows.length])
+    history.replaceState(null, '', active ? `#/${windowId(active.target)}` : location.pathname + location.search)
+  }, [active && windowId(active.target), windows.length])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -130,8 +132,8 @@ export function App() {
               snapping={snapping}
               onMenu={(e) => menu(e, menus.window(win, target.kind === 'component' ? findComponent(target.systemId, target.componentId) : undefined))}
             >
-              {target.kind === 'folder' ? (
-                <Explorer system={systems.find((s) => s.id === target.systemId)!} onOpen={open} />
+              {target.kind !== 'component' ? (
+                <Explorer win={win} active={win.id === active?.id} dispatch={dispatch} onOpen={open} />
               ) : (
                 <Boundary>
                   <ComponentViewer {...findComponent(target.systemId, target.componentId)!} />

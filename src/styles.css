@@ -134,13 +134,52 @@ a.file { color: inherit; text-align: center; text-decoration: none; }
 .menu small { color: #8b9298; font-size: 11px; }
 .menu-arrow { color: #8b9298; }
 
-/* explorer */
+/* explorer, no jeito do Dolphin */
 .explorer { height: 100%; display: flex; flex-direction: column; }
-.address { padding: 5px 10px; background: linear-gradient(#292c30, #292c30); border-bottom: 1px solid #3b4045; }
-.files { flex: 1; overflow: auto; padding: 4px 12px 12px; }
-.files h2, .launcher h2 { margin: 10px 0 6px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #8b9298; }
-.files section > div { display: flex; flex-wrap: wrap; gap: 8px; }
-.files .file:hover { background: #3daee933; border-color: #3daee9; }
+.toolbar { display: flex; align-items: center; gap: 4px; padding: 5px 6px; background: #292c30; border-bottom: 1px solid #3b4045; }
+.toolbar > button, .searchbar button { display: grid; place-items: center; flex: none; width: 28px; height: 28px; padding: 0; border: 1px solid transparent; border-radius: 4px; background: none; cursor: pointer; }
+.toolbar > button:hover:not(:disabled), .searchbar button:hover, .toolbar > button[aria-pressed='true'] { background: #3daee933; border-color: #3daee9; }
+.toolbar > button:disabled { opacity: .35; cursor: default; }
+.toolbar svg, .searchbar svg { width: 18px; height: 18px; }
+.path { flex: 1; min-width: 0; display: flex; align-items: center; gap: 4px; height: 28px; margin: 0 4px; padding: 0 6px; border: 1px solid #4d5258; border-radius: 4px; background: #1b1e20; white-space: nowrap; overflow: hidden; }
+.path button { padding: 2px 5px; border: 0; border-radius: 3px; background: none; cursor: pointer; }
+.path button:hover { background: #3daee933; }
+.path i { font-style: normal; color: #8b9298; }
+.path span, .path b { padding: 0 4px; }
+.path b { overflow: hidden; text-overflow: ellipsis; }
+.searchbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px; background: #292c30; border-bottom: 1px solid #3b4045; }
+.searchbar > input { flex: 1; min-width: 160px; padding: 4px 8px; border: 1px solid #4d5258; border-radius: 4px; background: #1b1e20; }
+.searchbar label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+.dolphin { flex: 1; min-height: 0; display: flex; }
+.places { width: 162px; flex: none; overflow: auto; padding: 2px 6px 8px; background: #25282c; border-right: 1px solid #3b4045; }
+.places ul { list-style: none; margin: 0; padding: 0; }
+.places button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 3px 6px; border: 1px solid transparent; border-radius: 4px; background: none; text-align: left; cursor: pointer; }
+.places button:hover { background: #3daee926; }
+.places button[aria-current] { background: #3daee940; border-color: #3daee9; }
+.places svg { width: 20px; height: 20px; flex: none; }
+.places .folder text { display: none; }
+.places span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.view { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.files { --icon: 52px; --item: 96px; flex: 1; overflow: auto; padding: 4px 12px 36px; }
+.files.small { --icon: 34px; --item: 78px; }
+.files.large { --icon: 76px; --item: 122px; }
+.files h2, .launcher h2, .places h2 { margin: 10px 0 6px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #8b9298; }
+.files section > div { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; }
+.files .file { width: var(--item); text-align: center; }
+.files .file small { color: #a1a9b1; font-size: 11px; }
+.files .file svg { width: var(--icon); height: var(--icon); }
+.files .file .tile { font-size: calc(var(--icon) - 2px); }
+.files .file .tile svg { width: .64em; height: .64em; }
+.files .file:hover, .files .file:focus-visible { background: #3daee933; border-color: #3daee9; }
+.files.list section > div { flex-direction: column; flex-wrap: nowrap; gap: 1px; }
+.files.list .file { width: 100%; flex-direction: row; gap: 10px; padding: 3px 8px; text-align: left; --icon: 24px; }
+.files.list.medium .file { --icon: 30px; }
+.files.list.large .file { --icon: 40px; }
+.files.list .file span:not(.tile) { flex: 0 0 min(190px, 45%); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.files.list .file small { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #a1a9b1; }
+.hint { position: absolute; left: 0; bottom: 0; max-width: 100%; margin: 0; padding: 5px 12px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; border: 1px solid #4a4f55; border-width: 1px 1px 0 0; border-radius: 0 6px 0 0; background: #292c30; pointer-events: none; }
+.hint span { color: #a1a9b1; }
+@container (max-width: 520px) { .places { display: none; } }
 .statusbar { display: flex; justify-content: space-between; gap: 12px; padding: 5px 10px; background: #292c30; border-top: 1px solid #3b4045; color: #a1a9b1; }
 .statusbar a { color: #3daee9; }
 
