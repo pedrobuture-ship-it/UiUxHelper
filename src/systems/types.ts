@@ -93,6 +93,8 @@ export interface DesignSystem {
   mark: string
   group: (typeof groups)[number]
   docsUrl: string
+  /** Aviso de marca pedido pela dona, mostrado na pasta. */
+  notice?: string
   /** Links mostrados na pasta. */
   docs?: DocLink[]
   /** Ordem das categorias na pasta e no lançador. */

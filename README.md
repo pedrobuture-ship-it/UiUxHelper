@@ -112,6 +112,32 @@ Cada `Frame` e componente é carregado sob demanda, então uma empresa nova não
 - O logotipo do Ant Design e os ícones de marcas que vêm no `@ant-design/icons` não são exibidos, e as ilustrações da documentação não foram copiadas. As imagens dos exemplos são SVG próprios (`antd/art.ts`), e o texto usa a fonte do sistema.
 - A documentação do `antd` não tem um guia de acessibilidade à parte: a página reúne o que aparece nas especificações e diz o que ficou de fora.
 
+## Particularidades do PatternFly
+
+- A pasta usa o PatternFly 6: `react-core`, `react-table`, `react-charts` (entrada `victory`), `react-code-editor` (Monaco) e `react-drag-drop`.
+- O CSS é global. O plugin `scopePatternfly` de `vite.config.ts` limita tudo a `.ptf`; o tema escuro é a classe `pf-v6-theme-dark` no quadro, e as imagens de fundo do pacote (entrada, vidro e Felt) são removidas.
+- Menus, dicas e popovers iriam para o `body`: a transformação `patternflyPortals` de `vite.config.ts` os leva para a janela (o build falha se o `Popper` do pacote mudar). `Modal` e `AlertGroup` precisam de `appendTo={useAppendTo()}` (`patternfly/context.tsx`).
+- O Monaco é servido pelo próprio site (`patternfly/monaco.ts`), sem CDN. O `overrides` de `package.json` sobe o `dompurify` que ele fixa.
+- As páginas de fundamentos leem os tokens do CSS do pacote (`patternfly/tokens.tsx`), então mudam com o tema.
+- Alguns textos de leitor de tela da biblioteca continuam em inglês porque o componente não os deixa trocar: o estado do texto de apoio no `LoginForm`, o botão de etapas do `Wizard` em tela estreita, a alça do `DragDropSort` e as setas e o ano no calendário do `DatePicker`.
+- Ficaram de fora as extensões em pacotes separados (Chatbot, que depende de bibliotecas de analytics, Component groups, Log viewer, Topology, Quick starts, Console, Data view e Templates), os gráficos com ECharts e o que o pacote marca como descontinuado.
+- Sem logotipo da Red Hat nem do PatternFly e sem os ícones de marcas. As [diretrizes de marca da Red Hat](https://www.redhat.com/en/about/trademark-guidelines-and-policies) pedem que as marcas dela fiquem no texto, não em títulos: aqui “PatternFly” aparece como nome da pasta e das janelas só para identificar o sistema.
+
+## Particularidades do TDesign
+
+- A pasta usa o `tdesign-react` (componentes de computador), o `tdesign-icons-react` e o `dayjs`. O `@tdesign-react/chat` e as bibliotecas para celular, Vue, mini programas e Flutter são outros pacotes e não entraram. O `overrides` de `package.json` faz o `tdesign-react` usar o `dayjs` do projeto.
+- O CSS é global nos tokens. O plugin `scopeTdesign` de `vite.config.ts` leva o `:root` para `.tdf` e prende as classes soltas ao quadro; o tema é o atributo `theme-mode`. As regras globais de campo e foco de `styles.css` deixam as classes `t-` de fora.
+- Menus, dicas, diálogos, gavetas e o visor de imagem vão para a janela pelo `attach` do `ConfigProvider` (`tdesign/Frame.tsx`). `MessagePlugin`, `DialogPlugin` e `NotificationPlugin` precisam receber `attach` (`usePortal`, em `tdesign/context.tsx`); o `NotificationPlugin` só aceita elemento ou seletor, não função.
+- O `Guide` desenha sempre no `body`: `useThemedGuide` (`tdesign/demo.tsx`) dá o tema aos pedaços dele, e o véu escurece a tela inteira.
+- O quadro usa `isolation: isolate`, senão o texto dos botões passaria por cima dos diálogos.
+- O pacote não traz português: os textos internos estão em `tdesign/locale.ts`. O `DatePicker` não pega o formato da localidade (passe `format`).
+- React 19 pede o `tdesign-react/es/_util/react-19-adapter` para os plugins.
+- O componente genérico `Icon`/`IconFont` baixa desenhos de um CDN: importe cada ícone pelo nome. Os ícones de logotipos não são exibidos.
+- A pilha de fontes do pacote não termina numa família genérica; `tdesign.css` acrescenta `sans-serif`.
+- As páginas de fundamentos leem os tokens do CSS do pacote (`tdesign/tokens.ts`). O TDesign não tem guia de escrita nem de acessibilidade: as páginas dizem isso e reúnem só o que as diretrizes afirmam.
+- No `npm run dev`, o `Tree` do pacote emite o aviso do React “state update on a component that hasn't mounted yet”: vem de dentro da biblioteca e não aparece na versão publicada.
+- Sem logotipo da Tencent nem do TDesign.
+
 Um erro em um componente fica só na janela dele (`src/apps/Boundary.tsx`).
 
 ## Janelas, menus e pastas

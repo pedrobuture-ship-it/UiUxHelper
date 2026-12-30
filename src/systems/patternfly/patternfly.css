@@ -1,0 +1,67 @@
+/* Ajustes do quadro. O CSS do PatternFly em si é limitado a .ptf (ver vite.config.ts). */
+.ptf {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100%;
+  text-align: left;
+  color-scheme: light;
+  background: var(--pf-t--global--background--color--primary--default);
+  color: var(--pf-t--global--text--color--regular);
+  font-family: var(--pf-t--global--font--family--body);
+  font-size: var(--pf-t--global--font--size--body--default);
+  line-height: var(--pf-t--global--font--line-height--body);
+  /* Nomes que os blocos comuns (systems/page.tsx) usam, apontando para os tokens do PatternFly. */
+  --colorNeutralBackground1: var(--pf-t--global--background--color--primary--default);
+  --colorNeutralBackground1Hover: var(--pf-t--global--background--color--action--plain--hover);
+  --colorNeutralBackground2: var(--pf-t--global--background--color--secondary--default);
+  --colorNeutralBackground3: var(--pf-t--global--background--color--secondary--hover);
+  --colorNeutralStroke1: var(--pf-t--global--border--color--default);
+  --colorNeutralStroke2: var(--pf-t--global--border--color--default);
+  --colorBrandBackground: var(--pf-t--global--color--brand--default);
+  --colorNeutralForegroundOnBrand: var(--pf-t--global--text--color--on-brand--default);
+  --colorBrandForegroundLink: var(--pf-t--global--text--color--link--default);
+  --colorStrokeFocus2: var(--pf-t--global--color--brand--default);
+  --durationSlow: var(--pf-t--global--motion--duration--lg);
+  --curveDecelerateMid: var(--pf-t--global--motion--timing-function--decelerate);
+}
+.ptf.pf-v6-theme-dark { color-scheme: dark; }
+.ptf > .stage-frame { flex: 1; }
+.knobs .ptf { display: block; min-height: 0; background: none !important; }
+
+/* Na camada da janela a caixa só recebe os portais, sem ocupar nada nem pintar fundo. */
+.overlay-host > .ptf-portal { display: contents; }
+/* Diálogos, gavetas e avisos não podem passar da janela. */
+.overlay-host .pf-v6-c-modal-box { max-width: calc(100% - 16px); max-height: calc(100% - 16px); }
+.overlay-host .pf-v6-c-alert-group.pf-m-toast { max-width: calc(100% - 16px); }
+/* O PatternFly marca o body quando um diálogo abre; aqui quem não rola é só a janela. */
+
+/* Larguras das demonstrações. */
+.ptf .ptf-field { width: min(320px, 100%); }
+.ptf .ptf-wide { width: min(480px, 100%); }
+.ptf .ptf-full { width: 100%; min-width: 0; }
+/* Peças mais largas que uma janela estreita rolam sozinhas, sem arrastar o resto da janela. */
+.ptf .ptf-scroll { overflow-x: auto; }
+.ptf .ptf-box { position: relative; width: min(520px, 100%); height: 260px; overflow: auto; border: 1px dashed var(--colorNeutralStroke1); border-radius: 8px; }
+.ptf .ptf-block { display: grid; place-items: center; min-height: 40px; min-width: 48px; padding: 4px 10px; border-radius: 4px; background: var(--colorNeutralBackground3); border: 1px solid var(--colorNeutralStroke1); }
+
+/* O reset do PatternFly tira marcadores e peso dos títulos: os textos do site os recuperam. */
+.ptf .usage :is(h3, h4):not([class*='pf-v6-']) { font-weight: 600; }
+.ptf .usage > section > ul, .ptf .usage.page ul:not([class*='pf-v6-'], [class*='pf-v6-c-'] *) { list-style: disc; padding-left: 18px; }
+.ptf .usage.page ol:not([class*='pf-v6-'], [class*='pf-v6-c-'] *) { list-style: decimal; }
+
+/* Na coluna dos exemplos, as peças pequenas não se esticam. */
+.ptf .example-box > :is(.pf-v6-c-button, .pf-v6-c-menu-toggle, .pf-v6-c-label, .pf-v6-c-badge, .pf-v6-c-switch, .pf-v6-c-toggle-group) { align-self: flex-start; }
+.ptf .example-box .pf-v6-c-action-list, .ptf .example-box .pf-v6-c-action-list__group { flex-wrap: wrap; }
+.ptf .ptf-skip-shown { inset-inline-start: var(--pf-t--global--spacer--md); }
+/* A tela de entrada é feita para a janela inteira: na prévia ela cresce conforme o conteúdo. */
+.ptf .ptf-login .pf-v6-c-login { min-height: 0; }
+/* As duas colunas seguem a largura do navegador, não a da janela: aqui dividem o espaço que houver. */
+.ptf .ptf-login .pf-v6-c-login__container { --pf-v6-c-login__container--xl--GridTemplateColumns: minmax(0, 3fr) minmax(0, 2fr); --pf-v6-c-login__container--xl--GridColumnGap: var(--pf-t--global--spacer--xl); --pf-v6-c-login__container--PaddingInlineStart: var(--pf-t--global--spacer--lg); --pf-v6-c-login__container--PaddingInlineEnd: var(--pf-t--global--spacer--lg); }
+/* O Compass é feito para a janela inteira (100dvh e partes fixas): aqui fica preso à caixa. */
+.ptf .ptf-compass { transform: translateZ(0); overflow: hidden; border: 1px dashed var(--colorNeutralStroke1); border-radius: 8px; }
+.ptf .ptf-compass .pf-v6-c-compass { height: 100%; }
+/* Caixa da página de temas: um quadro dentro do quadro, para as classes de tema valerem só nela. */
+.ptf.ptf-theme-demo { min-height: 0; padding: var(--pf-t--global--spacer--md); border: 1px dashed var(--colorNeutralStroke1); border-radius: 8px; }
+/* O trilho das demonstrações de movimento precisa aparecer também no tema escuro. */
+.ptf .usage .lane > div { background: var(--pf-t--global--border--color--default); }

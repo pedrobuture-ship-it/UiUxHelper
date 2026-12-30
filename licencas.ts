@@ -13,10 +13,16 @@ const reviewed: Record<string, string> = {
   'mapbox-gl@1': 'BSD-3-Clause',
   // Ícones sob CC BY 4.0 (exige crédito, que vai no texto da licença), fontes OFL, código MIT.
   '@fortawesome/fontawesome-free@5': 'CC-BY-4.0 AND OFL-1.1 AND MIT',
+  // Licença à escolha (vale a Apache-2.0) e soma de licenças permissivas.
+  'dompurify@3': '(MPL-2.0 OR Apache-2.0)',
+  'victory-vendor@37': 'MIT AND ISC AND BSD-3-Clause',
 }
 
 /** Subpastas que alguns pacotes usam para as licenças do que embutem (fontes e paletas do Astryx). */
 const nested = ['fonts', 'src/theme/syntax']
+
+/** Licenças que o pacote não traz no próprio diretório: a das fontes Red Hat, que vêm no CSS do PatternFly. */
+const extra: Record<string, string> = { '@patternfly/react-core': 'src/systems/patternfly/OFL-RedHatFont.txt' }
 
 const read = (path: string) => readFileSync(path, 'utf8').trim()
 
@@ -45,7 +51,7 @@ function notices(warn: (message: string) => void) {
     const checked = reviewed[`${pkg.name}@${String(pkg.version).split('.')[0]}`]
     const license = checked ?? String(pkg.license ?? 'não declarada')
     if (!checked && !allowed.test(license)) warn(`licença a conferir antes de publicar: ${pkg.name} (${license})`)
-    const files = readdirSync(dir).filter((f) => /^(licen[cs]e|notice|copying|third[-_]party[-_]licen[cs]es)/i.test(f) && statSync(join(dir, f)).isFile())
+    const files = readdirSync(dir).filter((f) => /^(licen[cs]e|notice|copying|third[-_]?party[-_]?(licen[cs]es|notices))/i.test(f) && statSync(join(dir, f)).isFile())
     // Fontes e trechos de terceiros que vêm dentro do pacote, com licença própria.
     for (const folder of nested.filter((f) => existsSync(join(dir, f)))) {
       files.push(...readdirSync(join(dir, folder)).filter((f) => /licen[cs]e/i.test(f)).map((f) => join(folder, f)))
@@ -55,7 +61,8 @@ function notices(warn: (message: string) => void) {
     const body = files.length
       ? files.map((f) => read(join(dir, f))).join('\n\n')
       : ['O pacote não traz arquivo de licença.', author && `Autor: ${author}`, source && `Código: ${source}`].filter(Boolean).join('\n')
-    packages.set(`${pkg.name} ${pkg.version} (${license})`, body)
+    const more = extra[pkg.name]
+    packages.set(`${pkg.name} ${pkg.version} (${license})`, more ? `${body}\n\n${read(more)}` : body)
   }
   const rule = '='.repeat(72)
   const parts = [
