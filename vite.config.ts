@@ -41,13 +41,46 @@ const scopeGovbr: Plugin = {
   },
 }
 
+/**
+ * O CSS do Astryx vale para a página toda (reset e tokens em :root), e o Theme dele repete o nome do tema no
+ * <html>. Aqui tudo passa a valer só dentro do quadro .ax. As camadas (@layer) da biblioteca são mantidas.
+ */
+const scopeAstryx: Plugin = {
+  postcssPlugin: 'escopo-astryx',
+  Once(root) {
+    const file = root.source?.input.file ?? ''
+    if (!/@astryxdesign[\\/][\w-]+[\\/].*\.css$/.test(file)) return
+    const reset = /reset\.css$/.test(file)
+    // O @scope de cada tema nunca pode começar no <html>.
+    root.walkAtRules('scope', (at) => {
+      at.params = at.params.replace(/^\((\[data-astryx-theme="[\w-]+"\])\)/, '($1:where(:not(html)))')
+    })
+    root.walkRules((rule) => {
+      for (let parent = rule.parent as { type?: string; name?: string; parent?: unknown } | undefined; parent; parent = parent.parent as typeof parent) {
+        if (parent.type === 'atrule' && (parent.name === 'scope' || parent.name?.endsWith('keyframes'))) return
+      }
+      // Esquema de cores do documento: quem decide é o Theme do quadro.
+      if (rule.selectors.every((s) => /^(:root|html|:where\(html)/.test(s)) && rule.nodes.every((n) => n.type !== 'decl' || n.prop === 'color-scheme')) {
+        rule.remove()
+        return
+      }
+      rule.selectors = rule.selectors.map((s) => {
+        if (s === ':root') return '.ax'
+        if (!reset) return s
+        const page = s.replace(/^:where\((?:html|body)\)/, ':where(.ax)')
+        return page === s ? `:where(.ax) ${s}` : page
+      })
+    })
+  },
+}
+
 export default defineConfig({
   plugins: [react(), licencas()],
   // No `npm run dev`, prepara de uma vez as bibliotecas de todos os componentes. Descobrindo uma só ao abrir
   // a janela, o Vite recarrega a página no meio (acontecia no “Comparar com”).
   optimizeDeps: { entries: ['index.html', 'src/**/*.{ts,tsx}'] },
   css: {
-    postcss: { plugins: [scopeRoot, scopeGovbr] },
+    postcss: { plugins: [scopeRoot, scopeGovbr, scopeAstryx] },
     preprocessorOptions: { scss: { quietDeps: true } },
   },
 })

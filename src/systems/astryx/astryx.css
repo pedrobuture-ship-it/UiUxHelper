@@ -1,0 +1,50 @@
+/* Ajustes do quadro. O CSS do Astryx entra limitado a .ax (ver vite.config.ts). */
+.ax { display: flex; flex-direction: column; width: 100%; min-height: 100%; text-align: left; }
+.ax .stage-frame {
+  flex: 1;
+  background: var(--color-background-body);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  /* Nomes que os blocos comuns (systems/page.tsx) usam, apontando para os tokens do Astryx. */
+  --colorNeutralBackground1: var(--color-background-surface);
+  --colorNeutralBackground1Hover: var(--color-background-muted);
+  --colorNeutralBackground2: var(--color-background-surface);
+  --colorNeutralBackground3: var(--color-background-muted);
+  --colorNeutralStroke1: var(--color-border-emphasized);
+  --colorNeutralStroke2: var(--color-border-emphasized);
+  --colorBrandBackground: var(--color-accent);
+  --colorNeutralForegroundOnBrand: var(--color-on-accent);
+  --colorBrandForegroundLink: var(--color-text-info);
+  --colorStrokeFocus2: var(--color-accent);
+  --durationSlow: var(--duration-medium);
+  --curveDecelerateMid: var(--ease-entrance);
+}
+.knobs .ax { display: block; min-height: 0; }
+.knobs .ax .stage-frame { background: none; }
+
+/*
+ * Os estilos do site para listas, tabelas e títulos das abas e páginas não têm camada e venceriam os dos
+ * componentes. Nas peças do Astryx (classes do StyleX, "x…"), volta a valer o CSS da biblioteca.
+ */
+.ax :is(.usage, .page) :is(h1, h2, h3, h4, h5, h6, p, ul, ol, li, table, th, td, a, code, section, fieldset, legend):is([class^='x'], [class*=' x'], [class*='astryx-']) {
+  display: revert-layer;
+  flex-direction: revert-layer;
+  gap: revert-layer;
+  margin: revert-layer;
+  padding: revert-layer;
+  border: revert-layer;
+  border-collapse: revert-layer;
+  width: revert-layer;
+  color: revert-layer;
+  font: revert-layer;
+  line-height: revert-layer;
+  text-align: revert-layer;
+  vertical-align: revert-layer;
+}
+.ax .usage.page code:not([class]) { font-family: var(--font-family-code); }
+
+/* Caixa que serve de "tela" para o que no site real ocupa a página: navegação, leiaute, conversa. */
+.ax-box { position: relative; contain: layout; overflow: auto; width: 100%; flex: none; border: 1px solid var(--color-border-emphasized); border-radius: var(--radius-container); background: var(--color-background-surface); }
+.ax-wide { width: min(460px, 100%); }
+.ax-narrow { width: min(320px, 100%); }
+.ax-demo { display: grid; place-items: center; min-height: 72px; padding: var(--spacing-3); border-radius: var(--radius-element); background: var(--color-background-blue); color: var(--color-text-blue); font-weight: var(--font-weight-medium); }

@@ -1,9 +1,10 @@
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; margin: 0; overflow: hidden; }
 body { font: 13px 'Noto Sans', system-ui, sans-serif; color: #fcfcfc; color-scheme: dark; user-select: none; }
-button, input, select { font: inherit; color: inherit; }
-input[type='checkbox'] { accent-color: #3daee9; }
-:focus-visible { outline: 2px solid #3daee9; outline-offset: 1px; }
+/* O CSS do Astryx fica em camadas (@layer), que perdem para qualquer regra solta: dentro do quadro dele (.ax) estas não entram. */
+button:not(:where(.ax *)), input:not(:where(.ax *)), select:not(:where(.ax *)) { font: inherit; color: inherit; }
+input[type='checkbox']:not(:where(.ax *)) { accent-color: #3daee9; }
+:focus-visible:not(:where(.ax *)) { outline: 2px solid #3daee9; outline-offset: 1px; }
 
 /* papéis de parede próprios; a mesma regra pinta as miniaturas do menu */
 .shell { --panel: 46px; height: 100%; display: flex; flex-direction: column; }
