@@ -1,6 +1,6 @@
 import { ChatMessage, ChatMessageBubble, ChatMessageList, ChatSystemMessage, type ChatSystemMessageProps } from '@astryxdesign/core/Chat'
 import { UserPlus } from 'lucide-react'
-import { jsx, line, propTable, raw, str } from '../../code'
+import { jsx, propTable, raw, str, text } from '../../code'
 import { bool, choice, txt } from '../../controls'
 import type { ComponentDoc } from '../../types'
 import { Usage } from '../../usage'
@@ -47,7 +47,7 @@ const doc: ComponentDoc = {
     example({
       imports: ['ChatSystemMessage'],
       extraImports: [!!v.icon && lucide('UserPlus')],
-      body: jsx('ChatSystemMessage', [str('variant', v.variant, 'default'), raw('icon', v.icon, 'icon={<UserPlus size={14} />}')], [line(String(v.children))]),
+      body: jsx('ChatSystemMessage', [str('variant', v.variant, 'default'), raw('icon', v.icon, 'icon={<UserPlus size={14} />}')], [text('children', v.children)]),
     }),
   props: propTable<ChatSystemMessageProps>()([
     { name: 'children', type: 'ReactNode', default: '—', description: 'O texto.' },

@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useId, useMemo, useState, type ComponentType
 import { useContextMenu } from '../desktop/ContextMenu'
 import { external, useMenus } from '../desktop/menus'
 import { OverlayHost } from '../systems/overlay'
-import type { ComponentDoc, ComponentEntry, Control, DesignSystem, PageDoc, Values } from '../systems/types'
+import type { CodeLine, ComponentDoc, ComponentEntry, Control, DesignSystem, PageDoc, Values } from '../systems/types'
 
 const tabs = ['Preview', 'Quando usar', 'Props'] as const
 
@@ -82,8 +82,13 @@ function Loaded({ system, component, doc }: { system: DesignSystem; component: C
   const menu = useContextMenu()
   const menus = useMenus()
   const copyCode = () => navigator.clipboard.writeText(lines.map((l) => l.text).join('\n')).then(() => setCopied(true))
+  // Destaca as linhas do controle mexido; se nenhuma leva a chave dele, as que não existiriam com o valor padrão.
+  const control = doc.controls.find((c) => c.key === changed && c.prop !== false)
+  const keyed = lines.some((l) => l.key === changed)
+  const before = !keyed && control ? new Set(doc.code({ ...values, [control.key]: control.default }).map((l) => l.text)) : undefined
+  const isChanged = (l: CodeLine) => (before ? !!l.text && !before.has(l.text) : !!l.key && l.key === changed)
   // A mudança pode não gerar linha: o valor padrão não precisa ser escrito.
-  const omitted = lines.some((l) => l.key === changed) ? undefined : doc.controls.find((c) => c.key === changed && c.prop !== false)
+  const omitted = lines.some(isChanged) ? undefined : control
 
   const set = (key: string, value: string | boolean | number) => {
     setValues((v) => ({ ...v, [key]: value }))
@@ -141,8 +146,8 @@ function Loaded({ system, component, doc }: { system: DesignSystem; component: C
                   {lines.map((l, i) => (
                     <span
                       // O valor na chave reinicia a animação a cada mudança.
-                      key={l.key && l.key === changed ? `${i}-${values[l.key]}` : i}
-                      className={l.key && l.key === changed ? 'line changed' : 'line'}
+                      key={isChanged(l) ? `${i}-${values[changed!]}` : i}
+                      className={isChanged(l) ? 'line changed' : 'line'}
                     >
                       {l.text + '\n'}
                     </span>

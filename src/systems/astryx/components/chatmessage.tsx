@@ -1,6 +1,6 @@
 import { Avatar } from '@astryxdesign/core/Avatar'
 import { ChatMessage, ChatMessageBubble, ChatMessageList, ChatMessageMetadata, type ChatMessageBubbleProps, type ChatMessageMetadataProps } from '@astryxdesign/core/Chat'
-import { jsx, line, propTable, raw, str } from '../../code'
+import { jsx, line, propTable, raw, str, text } from '../../code'
 import { bool, choice, select, txt } from '../../controls'
 import type { ComponentDoc, Values } from '../../types'
 import { Usage } from '../../usage'
@@ -79,8 +79,8 @@ const doc: ComponentDoc = {
         'ChatMessage',
         [str('sender', v.sender), str('density', v.density, 'balanced'), raw('avatar', v.avatar, `avatar={<Avatar name="${who}" size="sm" />}`)],
         v.group
-          ? [line(`<ChatMessageBubble${variant}${name} group="first">${v.text}</ChatMessageBubble>`), line(`<ChatMessageBubble${variant} group="last"${metadata}>Obrigada!</ChatMessageBubble>`)]
-          : [line(`<ChatMessageBubble${variant}${name}${metadata}>${v.text}</ChatMessageBubble>`)],
+          ? [line(`<ChatMessageBubble${variant}${name} group="first">${text('text', v.text).text}</ChatMessageBubble>`), line(`<ChatMessageBubble${variant} group="last"${metadata}>Obrigada!</ChatMessageBubble>`)]
+          : [line(`<ChatMessageBubble${variant}${name}${metadata}>${text('text', v.text).text}</ChatMessageBubble>`)],
       ),
     })
   },

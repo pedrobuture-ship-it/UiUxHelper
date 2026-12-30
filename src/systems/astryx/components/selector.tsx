@@ -60,7 +60,7 @@ const doc: ComponentDoc = {
     example({
       imports: ['Selector'],
       extraImports: [useStateImport],
-      setup: ['const [value, setValue] = useState<string | null>(null)', ''],
+      setup: [v.hasClear ? 'const [value, setValue] = useState<string | null>(null)' : 'const [value, setValue] = useState<string>()', ''],
       body: jsx('Selector', [
         ...fieldLines(v),
         line(v.sections ? "options={[{ type: 'section', title: 'Norte', options: [{ value: 'Acre' }, { value: 'Pará' }] }]}" : "options={['Acre', 'Bahia', 'Ceará', 'Goiás']}", 'sections'),

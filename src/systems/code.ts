@@ -23,7 +23,7 @@ export const raw = (key: string, on: unknown, text: string): Maybe => !!on && { 
 /** Texto como filho de um elemento. */
 export const text = (key: string, value: unknown): CodeLine => {
   const s = String(value)
-  return { key, text: /[<>{}&]/.test(s) ? `{${JSON.stringify(s)}}` : s }
+  return { key, text: !s || /[<>{}&]/.test(s) ? `{${JSON.stringify(s)}}` : s }
 }
 
 export const line = (content: string, key?: string): CodeLine => ({ text: content, key })
