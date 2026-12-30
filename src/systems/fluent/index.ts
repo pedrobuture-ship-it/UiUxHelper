@@ -1,17 +1,22 @@
 import {
+  AppsListRegular,
   ButtonRegular,
+  CardUiRegular,
   CaretDownRegular,
   CheckboxCheckedRegular,
+  ChevronDoubleRightRegular,
   ChevronDownRegular,
   ColorFillRegular,
   ColorRegular,
   DataBarHorizontalRegular,
   DividerShortRegular,
   FormRegular,
+  GridRegular,
   IconsRegular,
   ImageRegular,
   InfoRegular,
   LinkRegular,
+  NavigationRegular,
   NumberCircle1Regular,
   NumberSymbolRegular,
   OptionsRegular,
@@ -19,22 +24,30 @@ import {
   PersonCircleRegular,
   PersonRegular,
   RadioButtonRegular,
+  RowTripleRegular,
   SearchRegular,
+  SlideMultipleRegular,
   SpinnerIosRegular,
   SquareHintRegular,
   StarRegular,
+  TabDesktopRegular,
+  TableRegular,
+  TagDismissRegular,
   TagMultipleRegular,
   TagRegular,
+  TextBulletListTreeRegular,
   TextDescriptionRegular,
   TextTRegular,
   TextboxAlignTopRegular,
   TextboxRegular,
   ToggleLeftRegular,
+  WrenchRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
 const basics = 'Básicos'
 const forms = 'Formulários'
+const structure = 'Estrutura e navegação'
 
 // Cada módulo de components/ vira um arquivo separado, carregado ao abrir a janela.
 const modules = import.meta.glob<Awaited<ReturnType<ComponentEntry['load']>>>('./components/*.tsx')
@@ -52,7 +65,7 @@ export const fluent: DesignSystem = {
   name: 'Fluent 2',
   vendor: 'Microsoft',
   docsUrl: 'https://fluent2.microsoft.design/components/web/react',
-  categories: [basics, forms],
+  categories: [basics, forms, structure],
   loadFrame: () => import('./Frame'),
   components: [
     entry(basics, 'avatar', 'Avatar', PersonCircleRegular, 'Representa uma pessoa, equipe ou empresa.'),
@@ -86,5 +99,17 @@ export const fluent: DesignSystem = {
     entry(forms, 'switch', 'Switch', ToggleLeftRegular, 'Liga ou desliga na hora.'),
     entry(forms, 'tagpicker', 'Tag picker', TagMultipleRegular, 'Vários itens escolhidos como tags.'),
     entry(forms, 'textarea', 'Textarea', TextDescriptionRegular, 'Texto longo.'),
+    entry(structure, 'accordion', 'Accordion', RowTripleRegular, 'Seções que abrem e fecham.'),
+    entry(structure, 'breadcrumb', 'Breadcrumb', ChevronDoubleRightRegular, 'O caminho até a página atual.'),
+    entry(structure, 'card', 'Card', CardUiRegular, 'Informação e ações sobre uma coisa.'),
+    entry(structure, 'carousel', 'Carousel', SlideMultipleRegular, 'Itens em destaque, um de cada vez.'),
+    entry(structure, 'datagrid', 'DataGrid', GridRegular, 'Tabela com ordenação e seleção.'),
+    entry(structure, 'list', 'List', AppsListRegular, 'Itens parecidos empilhados.'),
+    entry(structure, 'nav', 'Nav', NavigationRegular, 'Menu das seções principais.'),
+    entry(structure, 'table', 'Table', TableRegular, 'Dados em linhas e colunas.'),
+    entry(structure, 'tablist', 'Tablist', TabDesktopRegular, 'Abas para alternar conteúdo.'),
+    entry(structure, 'tag', 'Tag', TagDismissRegular, 'Valor escolhido, que se pode remover.'),
+    entry(structure, 'toolbar', 'Toolbar', WrenchRegular, 'Barra de ações frequentes.'),
+    entry(structure, 'tree', 'Tree', TextBulletListTreeRegular, 'Dados em hierarquia.'),
   ],
 }

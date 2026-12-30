@@ -105,10 +105,9 @@ input[type='checkbox'] { accent-color: #3daee9; }
 .knob output { font: 11px ui-monospace, monospace; color: #a1a9b1; }
 .knob > input:not([type='range']), .knob > select { width: 100%; padding: 3px 6px; border: 1px solid #4d5258; border-radius: 4px; background: #1b1e20; }
 .knob.theme { margin-top: auto; padding-top: 10px; border-top: 1px solid #3b4045; }
-.segmented { display: flex; border: 1px solid #4d5258; border-radius: 5px; overflow: hidden; }
+.segmented { display: flex; flex-wrap: wrap; gap: 1px; background: #4d5258; border: 1px solid #4d5258; border-radius: 5px; overflow: hidden; }
 .segmented label { flex: 1 0 auto; text-align: center; cursor: pointer; }
 .segmented span { display: block; padding: 4px 6px; background: #1b1e20; }
-.segmented label + label span { border-left: 1px solid #4d5258; }
 .segmented :checked + span { background: #3daee9; color: #101214; }
 .segmented :focus-visible + span { outline: 2px solid #fcfcfc; outline-offset: -3px; }
 
