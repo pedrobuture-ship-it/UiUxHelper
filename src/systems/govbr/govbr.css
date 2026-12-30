@@ -55,18 +55,6 @@
 /* O campo continua branco no escuro, então o botão dentro dele usa o azul do tema claro. */
 .gv.gv-dark .br-input input ~ .br-button.br-button { --interactive: var(--interactive-light); --interactive-rgb: var(--interactive-light-rgb); color: var(--interactive-light); }
 
-/* Listas e painéis flutuantes são brancos: dentro deles valem as cores claras. */
-.gv-dark .br-select .br-list,
-.gv-dark .br-select .br-list .br-item {
-  --color: var(--color-light);
-  --color-rgb: var(--color-light-rgb);
-  --background: var(--background-light);
-  --interactive: var(--interactive-light);
-  --interactive-rgb: var(--interactive-light-rgb);
-  background-color: var(--background-light);
-  color: var(--color-light);
-}
-
 /* A versão escura das abas procura `.active`; a biblioteca React usa `.is-active`. */
 .gv-dark .br-tab .tab-item.is-active button { border-bottom-color: var(--color); color: var(--color); }
 /* A grade do GOV.BR segue a largura da tela, não a da janela: abaixo disto, rola de lado. */
@@ -76,6 +64,18 @@
 /* O carrossel mede o palco em porcentagem: sem altura definida, os slides ficam com zero. */
 .gv .br-carousel { --carousel-min-height: 240px; height: 240px; }
 .gv-dark .br-carousel .carousel-content { color: var(--color-light); }
+
+/* Superfícies claras nos dois temas (ver `outsideLight` em vite.config.ts): dentro delas valem as cores claras. */
+.gv-dark :is(.br-header, .br-modal, .br-cookiebar, .br-message, .br-select .br-list, .br-select .br-list .br-item) {
+  --color: var(--color-light);
+  --color-rgb: var(--color-light-rgb);
+  --background: var(--background-light);
+  --interactive: var(--interactive-light);
+  --interactive-rgb: var(--interactive-light-rgb);
+  color: var(--color-light);
+}
+.gv-dark :is(.br-header, .br-modal, .br-cookiebar) :is(.br-button:not(.primary), .br-card) { --interactive: var(--interactive-light); --interactive-rgb: var(--interactive-light-rgb); }
+.gv-dark .br-select .br-list, .gv-dark .br-select .br-list .br-item { background-color: var(--background-light); }
 
 /* Fora do fluxo (camada da janela e calendário) a caixa só leva o CSS, sem pintar nada. */
 .overlay-host > .gv,
@@ -100,13 +100,9 @@
 /* Caixa que serve de "tela" para o que no site real ocupa a página: menu, cabeçalho, cookiebar. */
 .gv-box { position: relative; contain: layout; overflow: auto; width: 100%; border: 1px solid var(--colorNeutralStroke1); background: var(--background); text-align: left; }
 .gv-box > * { flex: none; }
-/* Cabeçalho, rodapé e menu são brancos nos dois temas quando não recebem a versão invertida. */
-.gv-dark .br-header {
-  --color: var(--color-light);
-  --color-rgb: var(--color-light-rgb);
-  --background: var(--background-light);
-  --interactive: var(--interactive-light);
-  --interactive-rgb: var(--interactive-light-rgb);
-  color: var(--color-light);
-}
-.gv-dark .br-header .br-button:not(.primary) { --interactive: var(--interactive-light); --interactive-rgb: var(--interactive-light-rgb); color: var(--interactive-light); }
+
+/* Na camada da janela o modal obedece ao tamanho dela (a biblioteca mede a tela inteira). */
+.overlay-host .br-modal { max-width: calc(100% - 16px); }
+.overlay-host .br-modal-body { max-width: 100%; min-width: 0 !important; max-height: 50vh !important; }
+.overlay-host .br-scrim.foco.active { display: block; }
+.gv .br-notification:not([hidden]) { display: block; }

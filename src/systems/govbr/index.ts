@@ -1,5 +1,5 @@
 import {
-  ArrowRightRegular, ArrowUploadRegular, CalendarLtrRegular, CheckboxCheckedRegular, ChevronDownRegular, ChevronDownUpRegular, ChevronRightRegular, ColumnTripleRegular, CursorClickRegular, LineHorizontal1Regular, ListRegular, MoreHorizontalRegular, NavigationRegular, PanelBottomRegular, PersonCircleRegular, PersonRegular, RadioButtonRegular, SparkleRegular, SpinnerIosRegular, SquareRegular, SquareShadowRegular, StepsRegular, TabDesktopRegular, TableRegular, TagRegular, TextBulletListRegular, TextBulletListSquareSearchRegular, TextBulletListTreeRegular, TextDirectionHorizontalRightRegular, TextboxMoreRegular, TextboxRegular, ToggleRightRegular, TooltipQuoteRegular, WindowHeaderHorizontalRegular,
+  AlertRegular, ArrowRightRegular, ArrowUploadRegular, CalendarLtrRegular, CheckboxCheckedRegular, ChevronDownRegular, ChevronDownUpRegular, ChevronRightRegular, ColumnTripleRegular, ContentViewRegular, CursorClickRegular, InfoRegular, LineHorizontal1Regular, ListRegular, MoreHorizontalRegular, NavigationRegular, PanelBottomRegular, PersonCircleRegular, PersonRegular, RadioButtonRegular, ShapesRegular, SparkleRegular, SpinnerIosRegular, SquareRegular, SquareShadowRegular, StepsRegular, TabDesktopRegular, TableRegular, TagRegular, TextBulletListRegular, TextBulletListSquareSearchRegular, TextBulletListTreeRegular, TextDirectionHorizontalRightRegular, TextboxMoreRegular, TextboxRegular, ToggleRightRegular, TooltipQuoteRegular, WindowHeaderHorizontalRegular, WindowRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
@@ -39,7 +39,7 @@ export const govbr: DesignSystem = {
     { kind: 'start', name: 'Como começar', url: 'https://www.gov.br/ds/como-comecar/introducao' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://gitlab.com/govbr-ds/bibliotecas/react-components' },
   ],
-  categories: [basics, forms, navigation, content],
+  categories: [basics, forms, navigation, content, overlays],
   loadFrame: () => import('./Frame'),
   components: [
     entry(basics, 'button', 'Button', CursorClickRegular, 'Ações, com três níveis de ênfase.'),
@@ -77,5 +77,10 @@ export const govbr: DesignSystem = {
     entry(content, 'list', 'List', TextBulletListSquareSearchRegular, 'Itens parecidos em sequência.'),
     entry(content, 'item', 'Item', MoreHorizontalRegular, 'A linha de uma lista ou menu.'),
     entry(content, 'table', 'Table', TableRegular, 'Dados em linhas e colunas.'),
+    entry(overlays, 'message', 'Message', InfoRegular, 'Resultado de ação ou condição do serviço.'),
+    entry(overlays, 'modal', 'Modal', WindowRegular, 'Interrompe para pedir uma decisão.'),
+    entry(overlays, 'notification', 'Notification', AlertRegular, 'Painel de avisos para a pessoa.'),
+    entry(overlays, 'cookiebar', 'Cookiebar', ShapesRegular, 'Pede consentimento de cookies.'),
+    entry(overlays, 'scrim', 'Scrim', ContentViewRegular, 'Película para focar ou bloquear.'),
   ],
 }
