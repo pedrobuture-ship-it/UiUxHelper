@@ -27,7 +27,7 @@ function Demo({ values }: { values: Values }) {
         aria-labelledby="pf-modal-titulo"
         aria-describedby="pf-modal-corpo"
       >
-        <ModalHeader title={String(values.title)} titleIconVariant={danger ? 'warning' : undefined} labelId="pf-modal-titulo" />
+        <ModalHeader title={String(values.title)} titleIconVariant={danger ? 'warning' : undefined} titleScreenReaderText={danger ? 'Atenção:' : undefined} labelId="pf-modal-titulo" />
         <ModalBody id="pf-modal-corpo">
           {String(values.body)}
           {!!values.confirm && (
@@ -100,7 +100,7 @@ const doc: ComponentDoc = {
         '    aria-labelledby="titulo"',
         '    aria-describedby="corpo"',
         '  >',
-        [`    <ModalHeader title=${attr(v.title)}${danger ? ' titleIconVariant="warning"' : ''} labelId="titulo" />`, 'title'],
+        [`    <ModalHeader title=${attr(v.title)}${danger ? ' titleIconVariant="warning" titleScreenReaderText="Atenção:"' : ''} labelId="titulo" />`, 'title'],
         '    <ModalBody id="corpo">',
         [`      {${JSON.stringify(String(v.body))}}`, 'body'],
         !!v.confirm && ['      <TextInput aria-label="Digite pagamentos para confirmar" value={typed} onChange={(_, value) => setTyped(value)} />', 'confirm'],

@@ -184,5 +184,5 @@ export const patternfly: DesignSystem = {
     entry(charts, 'chart-stack', 'Stack chart', DataBarVerticalAscendingRegular, 'Séries empilhadas.'),
     entry(charts, 'chart-threshold', 'Threshold chart', ArrowMaximizeVerticalRegular, 'Série contra um limite.'),
     entry(charts, 'chart-tooltip', 'Chart tooltip', CursorHoverRegular, 'Valores ao passar o mouse.'),
-  ].filter((c) => c.load),
+  ],
 }
