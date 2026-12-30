@@ -1,7 +1,8 @@
-import { AddSquareRegular, ArrowSyncCircleRegular, ButtonRegular, ChevronDownRegular, CodeRegular, CopyRegular, IconsRegular, LinkRegular, MoreCircleRegular, RatioOneToOneRegular, SparkleRegular, SpinnerIosRegular, SquareHintRegular, TagRegular, TextBulletListRegular, TextHeader1Regular } from '@fluentui/react-icons'
+import { AddSquareRegular, ArrowSyncCircleRegular, ArrowUploadRegular, ButtonRegular, CalendarMonthRegular, CaretDownRegular, CheckboxCheckedRegular, ChevronDownRegular, ClockRegular, CodeRegular, CopyRegular, FormRegular, IconsRegular, LinkRegular, MoreCircleRegular, MultiselectLtrRegular, NumberSymbolRegular, OptionsRegular, PasswordRegular, RadioButtonRegular, RatioOneToOneRegular, SearchRegular, SparkleRegular, SpinnerIosRegular, SquareHintRegular, TagRegular, TextBulletListRegular, TextBulletListSquareRegular, TextFieldRegular, TextHeader1Regular, TextboxAlignTopRegular, TextboxRegular, ToggleLeftRegular } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
 const basics = 'Básicos'
+const forms = 'Formulários'
 
 const modules = import.meta.glob<Awaited<ReturnType<ComponentEntry['load']>>>('./components/*.tsx')
 
@@ -27,7 +28,7 @@ export const carbon: DesignSystem = {
     { kind: 'start', name: 'Começar a desenvolver', url: 'https://www.carbondesignsystem.com/getting-started/developing/overview' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/carbon-design-system/carbon' },
   ],
-  categories: [basics],
+  categories: [basics, forms],
   loadFrame: () => import('./Frame'),
   components: [
     entry(basics, 'button', 'Button', ButtonRegular, 'Dispara uma ação.'),
@@ -46,5 +47,22 @@ export const carbon: DesignSystem = {
     entry(basics, 'inlineloading', 'Inline loading', ArrowSyncCircleRegular, 'Andamento de uma ação.'),
     entry(basics, 'skeleton', 'Skeleton', SquareHintRegular, 'Silhueta enquanto carrega.'),
     entry(basics, 'aspectratio', 'Aspect ratio', RatioOneToOneRegular, 'Proporção fixa.'),
+    entry(forms, 'textinput', 'Text input', TextboxRegular, 'Uma linha de texto.'),
+    entry(forms, 'textarea', 'Text area', TextboxAlignTopRegular, 'Texto longo.'),
+    entry(forms, 'passwordinput', 'Password input', PasswordRegular, 'Senha com mostrar.'),
+    entry(forms, 'numberinput', 'Number input', NumberSymbolRegular, 'Número em passos.'),
+    entry(forms, 'checkbox', 'Checkbox', CheckboxCheckedRegular, 'Várias escolhas.'),
+    entry(forms, 'radiobutton', 'Radio button', RadioButtonRegular, 'Uma escolha entre poucas.'),
+    entry(forms, 'toggle', 'Toggle', ToggleLeftRegular, 'Liga e desliga.'),
+    entry(forms, 'select', 'Select', CaretDownRegular, 'Lista nativa.'),
+    entry(forms, 'dropdown', 'Dropdown', TextBulletListSquareRegular, 'Lista do Carbon.'),
+    entry(forms, 'combobox', 'Combo box', TextFieldRegular, 'Lista com busca.'),
+    entry(forms, 'multiselect', 'Multiselect', MultiselectLtrRegular, 'Várias numa lista.'),
+    entry(forms, 'search', 'Search', SearchRegular, 'Campo de busca.'),
+    entry(forms, 'slider', 'Slider', OptionsRegular, 'Valor numa faixa.'),
+    entry(forms, 'datepicker', 'Date picker', CalendarMonthRegular, 'Datas e períodos.'),
+    entry(forms, 'timepicker', 'Time picker', ClockRegular, 'Hora e fuso.'),
+    entry(forms, 'fileuploader', 'File uploader', ArrowUploadRegular, 'Envio de arquivos.'),
+    entry(forms, 'form', 'Form', FormRegular, 'Organiza os campos.'),
   ],
 }
