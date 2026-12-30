@@ -2,6 +2,7 @@ import {
   SpacebarRegular, ColumnDoubleCompareRegular, ColumnTripleRegular, CursorClickRegular, IconsRegular, LayoutColumnTwoRegular, LineHorizontal1Regular, AddCircleRegular, ArrowAutofitWidthRegular, TableSimpleRegular, TextFontSizeRegular,
   LinkRegular, ChevronRightRegular, ChevronDownRegular, NavigationRegular, MoreHorizontalRegular, StepsRegular, TabDesktopRegular,
   TextBulletListSquareSearchRegular, TextBulletListTreeRegular, CheckboxCheckedRegular, ColorRegular, CalendarLtrRegular, ClipboardTextEditRegular, TextboxRegular, NumberSymbolRegular, ClockRegular,
+  ArrowSwapRegular, ArrowUploadRegular, ChevronUpDownRegular, MentionRegular, OptionsRegular, OrganizationRegular, RadioButtonRegular, StarRegular, ToggleRightRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
@@ -66,6 +67,15 @@ export const antd: DesignSystem = {
     entry(entryData, 'form', 'Form', ClipboardTextEditRegular, 'Valores, validação e erros.'),
     entry(entryData, 'input', 'Input', TextboxRegular, 'Campo de texto e variações.'),
     entry(entryData, 'input-number', 'InputNumber', NumberSymbolRegular, 'Quantidades com limites e passo.'),
+    entry(entryData, 'mentions', 'Mentions', MentionRegular, 'Cita pessoas com @ no texto.'),
+    entry(entryData, 'radio', 'Radio', RadioButtonRegular, 'Uma opção entre poucas.'),
+    entry(entryData, 'rate', 'Rate', StarRegular, 'Avaliação em estrelas.'),
+    entry(entryData, 'select', 'Select', ChevronUpDownRegular, 'Lista de seleção com busca.'),
+    entry(entryData, 'slider', 'Slider', OptionsRegular, 'Valor ou intervalo numa faixa.'),
+    entry(entryData, 'switch', 'Switch', ToggleRightRegular, 'Liga e desliga na hora.'),
     entry(entryData, 'time-picker', 'TimePicker', ClockRegular, 'Escolha de horário.'),
+    entry(entryData, 'transfer', 'Transfer', ArrowSwapRegular, 'Passa itens entre duas colunas.'),
+    entry(entryData, 'tree-select', 'TreeSelect', OrganizationRegular, 'Seleção numa árvore.'),
+    entry(entryData, 'upload', 'Upload', ArrowUploadRegular, 'Envio de arquivos.'),
   ],
 }

@@ -8,7 +8,7 @@ import { type FieldVariant, type Size, disabledDoc, example, fieldVariant, lines
 const cities = ['Belo Horizonte', 'Belém', 'Brasília', 'Curitiba', 'Fortaleza', 'Florianópolis', 'Porto Alegre', 'Recife', 'Salvador'].map((value) => ({ value }))
 
 // Compara sem acento e sem diferenciar maiúsculas: "brasi" acha "Brasília".
-const plain = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+const plain = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 
 const doc: ComponentDoc = {
   controls: [
