@@ -3,6 +3,7 @@ import {
   LinkRegular, ChevronRightRegular, ChevronDownRegular, NavigationRegular, MoreHorizontalRegular, StepsRegular, TabDesktopRegular,
   TextBulletListSquareSearchRegular, TextBulletListTreeRegular, CheckboxCheckedRegular, ColorRegular, CalendarLtrRegular, ClipboardTextEditRegular, TextboxRegular, NumberSymbolRegular, ClockRegular,
   ArrowSwapRegular, ArrowUploadRegular, ChevronUpDownRegular, MentionRegular, OptionsRegular, OrganizationRegular, RadioButtonRegular, StarRegular, ToggleRightRegular,
+  PersonCircleRegular, AlertBadgeRegular, CalendarMonthRegular, SquareShadowRegular, SlideMultipleRegular, ChevronDownUpRegular, DocumentTextRegular, BoxRegular, ImageRegular, ListRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
@@ -10,6 +11,7 @@ const general = 'Geral'
 const layout = 'Leiaute'
 const navigation = 'Navegação'
 const entryData = 'Entrada de dados'
+const display = 'Exibição de dados'
 
 type Load = ComponentEntry['load']
 const modules = import.meta.glob<Awaited<ReturnType<Load>>>(['./components/*.tsx', './pages/*.tsx'])
@@ -38,7 +40,7 @@ export const antd: DesignSystem = {
     { kind: 'start', name: 'Começar com React', url: 'https://ant.design/docs/react/introduce/' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/ant-design/ant-design' },
   ],
-  categories: [general, layout, navigation, entryData],
+  categories: [general, layout, navigation, entryData, display],
   loadFrame: () => import('./Frame'),
   components: [
     entry(general, 'button', 'Button', CursorClickRegular, 'Dispara uma ação, em cinco níveis de ênfase.'),
@@ -77,5 +79,15 @@ export const antd: DesignSystem = {
     entry(entryData, 'transfer', 'Transfer', ArrowSwapRegular, 'Passa itens entre duas colunas.'),
     entry(entryData, 'tree-select', 'TreeSelect', OrganizationRegular, 'Seleção numa árvore.'),
     entry(entryData, 'upload', 'Upload', ArrowUploadRegular, 'Envio de arquivos.'),
+    entry(display, 'avatar', 'Avatar', PersonCircleRegular, 'Pessoa ou coisa em imagem ou letras.'),
+    entry(display, 'badge', 'Badge', AlertBadgeRegular, 'Contador ou ponto de situação.'),
+    entry(display, 'calendar', 'Calendar', CalendarMonthRegular, 'Dados organizados por data.'),
+    entry(display, 'card', 'Card', SquareShadowRegular, 'Um assunto num bloco.'),
+    entry(display, 'carousel', 'Carousel', SlideMultipleRegular, 'Conteúdos alternados no mesmo espaço.'),
+    entry(display, 'collapse', 'Collapse', ChevronDownUpRegular, 'Painéis que abrem e fecham.'),
+    entry(display, 'descriptions', 'Descriptions', DocumentTextRegular, 'Pares de rótulo e valor.'),
+    entry(display, 'empty', 'Empty', BoxRegular, 'Quando não há o que mostrar.'),
+    entry(display, 'image', 'Image', ImageRegular, 'Imagem com ampliação.'),
+    entry(display, 'listy', 'Listy', ListRegular, 'Lista longa com grupos.'),
   ],
 }

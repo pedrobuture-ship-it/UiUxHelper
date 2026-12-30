@@ -25,6 +25,9 @@ export type FieldVariant = 'outlined' | 'filled' | 'borderless' | 'underlined'
 
 export const sizeControl = () => choice('size', 'Tamanho', 'medium', SIZES)
 
+/** Para componentes em que o tamanho não segue a altura dos controles (24/32/40px). */
+export const plainSizeControl = (initial: Size = 'medium') => choice('size', 'Tamanho', initial, [['small', 'P'], ['medium', 'M'], ['large', 'G']])
+
 export const fieldVariant = () =>
   select('variant', 'Aparência', 'outlined', [
     ['outlined', 'Com borda', 'O padrão: o campo aparece bem em qualquer fundo.'],

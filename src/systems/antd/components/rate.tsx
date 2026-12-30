@@ -4,7 +4,7 @@ import { flag, jsx, line, num, propTable, str } from '../../code'
 import { bool, choice, range } from '../../controls'
 import type { ComponentDoc } from '../../types'
 import { Usage } from '../../usage'
-import { disabledDoc, example, icons, sizeControl } from '../kit'
+import { disabledDoc, example, icons, plainSizeControl } from '../kit'
 
 const words = ['péssimo', 'ruim', 'regular', 'bom', 'ótimo']
 
@@ -12,7 +12,7 @@ const doc: ComponentDoc = {
   controls: [
     range('count', 'Quantas', 5, [3, 10, 1]),
     choice('character', 'Símbolo', 'star', [['star', 'Estrela'], ['heart', 'Coração'], ['number', 'Número']]),
-    sizeControl(),
+    plainSizeControl(),
     bool('allowHalf', 'Aceitar metades'),
     bool('allowClear', 'Zerar ao clicar de novo', true),
     bool('tooltips', 'Palavra em cada nota', false, { hint: 'Com 5 estrelas.' }),

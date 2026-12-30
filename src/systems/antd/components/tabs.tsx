@@ -5,7 +5,7 @@ import { flag, jsx, line, propTable, str } from '../../code'
 import { bool, choice } from '../../controls'
 import type { ComponentDoc, Values } from '../../types'
 import { Usage } from '../../usage'
-import { example, icons, lines, sizeControl, sizeDoc } from '../kit'
+import { example, icons, lines, plainSizeControl, sizeDoc } from '../kit'
 
 const base = [
   { key: 'dados', label: 'Dados', icon: <UserOutlined />, children: 'Nome, documento e contato.' },
@@ -66,7 +66,7 @@ const doc: ComponentDoc = {
       ['bottom', 'Baixo'],
       ['start', 'Início'],
     ]),
-    sizeControl(),
+    plainSizeControl(),
     bool('centered', 'Centralizadas'),
     bool('icon', 'Ícones', false, { prop: 'items' }),
     bool('disabled', 'Desativar uma', false, { prop: 'items' }),
