@@ -15,6 +15,7 @@ A licença MIT deste projeto (arquivo `LICENSE`) cobre o código e os textos daq
 | Fluent UI e Fluent Icons | Microsoft | MIT |
 | Primer React, Primitives e Octicons | GitHub | MIT |
 | Carbon | IBM | Apache-2.0 |
+| Base Web e Styletron | Uber | MIT |
 | IBM Plex (fontes) | IBM | OFL-1.1 |
 | React | Meta | MIT |
 

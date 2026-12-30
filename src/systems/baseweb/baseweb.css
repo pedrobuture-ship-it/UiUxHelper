@@ -1,0 +1,12 @@
+/* O BaseProvider acrescenta duas divs: a do gerenciador e a do conteúdo. Ambas precisam esticar. */
+.bw { display: flex; flex-direction: column; flex: 1; min-height: 100%; }
+.bw div:has(> .stage-frame), .bw > div { display: flex; flex-direction: column; }
+.bw div:has(> .stage-frame), .bw > div:first-child { flex: 1; }
+.knobs .bw { min-height: 0; background: none !important; }
+/* diálogos, gavetas e toasts são fixed: ficam presos à janela */
+.viewer:has(.bw) { contain: layout; }
+/* page.tsx estiliza listas soltas; as dos componentes mantêm o próprio desenho. */
+.bw .page [data-baseweb] :is(ol, ul), .bw .page :is(ol, ul)[data-baseweb] { flex-direction: row; gap: 0; padding-left: 0; }
+
+/* botão simples dos exemplos (recomeçar, restaurar, copiar) */
+.bw .again { padding: 4px 8px; border: 1px solid var(--colorNeutralStroke1); border-radius: 4px; background: none; color: inherit; cursor: pointer; }

@@ -23,9 +23,12 @@
     "@primer/octicons-react": "^19.44.0",
     "@primer/primitives": "^11.10.1",
     "@primer/react": "^38.50.0",
+    "baseui": "^18.2.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-is": "^19.3.1"
+    "react-is": "^19.3.1",
+    "styletron-engine-atomic": "^1.6.2",
+    "styletron-react": "^6.1.1"
   },
   "devDependencies": {
     "@types/react": "^19.3.4",

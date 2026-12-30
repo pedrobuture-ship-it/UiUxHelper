@@ -6,7 +6,9 @@ import type { Plugin } from 'vite'
 
 const fileName = 'licencas.txt'
 /** Licenças que permitem publicar o site; qualquer outra gera um aviso no build. */
-const allowed = /^(MIT|Apache-2\.0|BSD-2-Clause|BSD-3-Clause|ISC|0BSD|OFL-1\.1|W3C|CC0-1\.0)$/
+const allowed = /^(MIT|Apache-2\.0|BSD-2-Clause|BSD-3-Clause|ISC|0BSD|OFL-1\.1|W3C|CC0-1\.0|Unlicense|MPL-2\.0)$/
+/** Pacotes que não declaram a licença no padrão, já conferidos. Vale só para a versão principal citada. */
+const reviewed: Record<string, string> = { 'mapbox-gl@1': 'BSD-3-Clause' }
 
 const read = (path: string) => readFileSync(path, 'utf8').trim()
 
@@ -32,7 +34,7 @@ function notices(warn: (message: string) => void) {
   const packages = new Map<string, string>()
   for (const dir of dependencies(process.cwd())) {
     const pkg = JSON.parse(read(join(dir, 'package.json')))
-    const license = String(pkg.license ?? 'não declarada')
+    const license = reviewed[`${pkg.name}@${String(pkg.version).split('.')[0]}`] ?? String(pkg.license ?? 'não declarada')
     if (!allowed.test(license)) warn(`licença a conferir antes de publicar: ${pkg.name} (${license})`)
     const files = readdirSync(dir).filter((f) => /^(licen[cs]e|notice|copying)/i.test(f) && statSync(join(dir, f)).isFile())
     const author = typeof pkg.author === 'string' ? pkg.author : pkg.author?.name

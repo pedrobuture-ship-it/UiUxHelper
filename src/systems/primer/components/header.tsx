@@ -6,7 +6,7 @@ import { bool } from '../../controls'
 import type { ComponentDoc } from '../../types'
 import { Usage } from '../../usage'
 import { example } from '../kit'
-import { people } from '../media'
+import { people } from '../../media'
 
 const doc: ComponentDoc = {
   controls: [bool('link', 'Links', true, { prop: false }), bool('avatar', 'Avatar', true, { prop: false })],

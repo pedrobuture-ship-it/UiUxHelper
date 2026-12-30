@@ -5,7 +5,7 @@ import { bool, choice, range } from '../../controls'
 import type { ComponentDoc } from '../../types'
 import { Usage } from '../../usage'
 import { example } from '../kit'
-import { people } from '../media'
+import { people } from '../../media'
 
 type Props = ComponentProps<typeof AvatarStack>
 
