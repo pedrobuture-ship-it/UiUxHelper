@@ -1,10 +1,11 @@
 import {
-  AddSubtractCircleRegular, ArrowRightRegular, ArrowUploadRegular, CalendarLtrRegular, CheckboxCheckedRegular, ChevronDownRegular, ClockRegular, CursorClickRegular, EmojiSparkleRegular, FormRegular, GlobeClockRegular, LineHorizontal1Regular, LinkRegular, MoreHorizontalRegular, OptionsRegular, PanelBottomRegular, PasswordRegular, PaymentRegular, PersonCircleRegular, PhoneRegular, PresenceAvailableRegular, RadioButtonRegular, StarRegular, TagMultipleRegular, TagRegular, TextBulletListSquareSearchRegular, TextFontRegular, TextHeader1Regular, TextboxMoreRegular, TextboxRegular, TimerRegular, ToggleRightRegular,
+  AddSubtractCircleRegular, ArrowRightRegular, ArrowUploadRegular, BookOpenRegular, CalendarLtrRegular, CheckboxCheckedRegular, ChevronDownRegular, ChevronRightRegular, ClockRegular, ColumnTripleRegular, CursorClickRegular, EmojiSparkleRegular, FormRegular, GlobeClockRegular, LineHorizontal1Regular, LinkRegular, MoreHorizontalRegular, NavigationRegular, OptionsRegular, PanelBottomRegular, PanelLeftRegular, PasswordRegular, PaymentRegular, PersonCircleRegular, PhonePageHeaderRegular, PhoneRegular, PresenceAvailableRegular, RadioButtonRegular, StarRegular, StepsRegular, TabDesktopRegular, TagMultipleRegular, TagRegular, TextBulletListRegular, TextBulletListSquareSearchRegular, TextBulletListTreeRegular, TextFontRegular, TextHeader1Regular, TextboxMoreRegular, TextboxRegular, TimerRegular, ToggleRightRegular, WindowHeaderHorizontalRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
 const basics = 'Básicos'
 const forms = 'Formulários'
+const navigation = 'Navegação'
 
 type Load = ComponentEntry['load']
 const modules = import.meta.glob<Awaited<ReturnType<Load>>>('./components/*.tsx')
@@ -34,7 +35,7 @@ export const baseweb: DesignSystem = {
     { kind: 'start', name: 'Instalação', url: 'https://baseweb.design/getting-started/setup/' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/uber/baseweb' },
   ],
-  categories: [basics, forms],
+  categories: [basics, forms, navigation],
   loadFrame: () => import('./Frame'),
   components: [
     entry(basics, 'button', 'Button', CursorClickRegular, 'Dispara uma ação.'),
@@ -69,5 +70,18 @@ export const baseweb: DesignSystem = {
     entry(forms, 'file-uploader', 'File uploader', ArrowUploadRegular, 'Envio de arquivos.'),
     entry(forms, 'stepper', 'Stepper', AddSubtractCircleRegular, 'Menos e mais.'),
     entry(forms, 'rating', 'Rating', StarRegular, 'Nota por estrelas ou carinhas.'),
+    entry(navigation, 'app-nav-bar', 'App nav bar', NavigationRegular, 'Barra do topo pronta.'),
+    entry(navigation, 'header-navigation', 'Header navigation', WindowHeaderHorizontalRegular, 'Cabeçalho peça por peça.'),
+    entry(navigation, 'side-navigation', 'Side navigation', PanelLeftRegular, 'Navegação lateral.'),
+    entry(navigation, 'bottom-navigation', 'Bottom navigation', PhoneRegular, 'Áreas do app no celular.'),
+    entry(navigation, 'mobile-header', 'Mobile header', PhonePageHeaderRegular, 'Topo de tela de celular.'),
+    entry(navigation, 'breadcrumbs', 'Breadcrumbs', ChevronRightRegular, 'Onde a página está.'),
+    entry(navigation, 'pagination', 'Pagination', BookOpenRegular, 'Divide listas longas.'),
+    entry(navigation, 'page-control', 'Page control', MoreHorizontalRegular, 'Posição num carrossel.'),
+    entry(navigation, 'tabs-motion', 'Tabs', TabDesktopRegular, 'Partes do mesmo assunto.'),
+    entry(navigation, 'segmented-control', 'Segmented control', ColumnTripleRegular, 'Alterna modos.'),
+    entry(navigation, 'menu', 'Menu', TextBulletListRegular, 'Lista de ações.'),
+    entry(navigation, 'progress-steps', 'Progress steps', StepsRegular, 'Etapas de um processo.'),
+    entry(navigation, 'tree-view', 'Tree view', TextBulletListTreeRegular, 'Hierarquia que abre e fecha.'),
   ],
 }

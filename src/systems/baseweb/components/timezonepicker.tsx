@@ -11,7 +11,7 @@ function Demo({ values }: { values: Values }) {
   const [zone, setZone] = useState<string | null>('America/Sao_Paulo')
   return (
     <div style={{ width: 320, minHeight: 240 }}>
-      <TimezonePicker overrides={{ Select: { props: { maxDropdownHeight: '200px' } } }} value={zone} onChange={(z) => setZone(z?.id ?? null)} size={values.size as TimezonePickerProps['size']} disabled={values.disabled as boolean} {...status(values.status)} />
+      <TimezonePicker overrides={{ Select: { props: { overrides: { Dropdown: { style: { maxHeight: '200px' } } } } } }} value={zone} onChange={(z) => setZone(z?.id ?? null)} size={values.size as TimezonePickerProps['size']} disabled={values.disabled as boolean} {...status(values.status)} />
     </div>
   )
 }
