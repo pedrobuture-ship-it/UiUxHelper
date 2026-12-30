@@ -13,7 +13,7 @@ const doc: ComponentDoc = {
   // A biblioteca monta o passo a passo uma vez; a chave remonta quando o painel muda.
   Preview: ({ values }) => (
     <div style={{ width: '100%', textAlign: 'left' }}>
-      <BrWizard key={`${values.vertical}-${values.showCancelButton}`} height="300px" vertical={values.vertical as boolean} showCancelButton={values.showCancelButton as boolean}>
+      <BrWizard key={`${values.vertical}-${values.showCancelButton}`} height="440px" vertical={values.vertical as boolean} showCancelButton={values.showCancelButton as boolean}>
         <BrWizardPanel title="Identificação">
           <BrInput label="Nome completo" />
         </BrWizardPanel>

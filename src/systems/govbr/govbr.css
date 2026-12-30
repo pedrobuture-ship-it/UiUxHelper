@@ -75,7 +75,6 @@
   color: var(--color-light);
 }
 .gv-dark :is(.br-header, .br-modal, .br-cookiebar) :is(.br-button:not(.primary), .br-card) { --interactive: var(--interactive-light); --interactive-rgb: var(--interactive-light-rgb); }
-.gv-dark .br-select .br-list, .gv-dark .br-select .br-list .br-item { background-color: var(--background-light); }
 
 /* Fora do fluxo (camada da janela e calendário) a caixa só leva o CSS, sem pintar nada. */
 .overlay-host > .gv,

@@ -39,7 +39,7 @@ const doc: ComponentDoc = {
     bool('empty', 'Sem resultados', false, { prop: 'data' }),
   ],
   Preview: ({ values }) => (
-    <div style={{ width: '100%', textAlign: 'left' }}>
+    <div style={{ width: '100%', textAlign: 'left', overflowX: 'auto' }}>
       <BrTable<Request>
         title={String(values.title) || undefined}
         data={values.empty ? [] : data}

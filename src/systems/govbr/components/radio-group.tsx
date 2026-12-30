@@ -1,4 +1,4 @@
-import type { ComponentProps } from 'react'
+import { useState, type ComponentProps } from 'react'
 import { BrRadioGroup } from '@govbr-ds/react-components'
 import { flag, jsx, propTable, str } from '../../code'
 import { bool, txt } from '../../controls'
@@ -14,6 +14,12 @@ const options = [
   { id: 'gv-noite', label: 'Noite (indisponível)', value: 'noite', disabled: true },
 ]
 
+// A biblioteca sempre marca pela prop `value`: sem guardar a escolha, o rádio não muda.
+function Group(props: Omit<GroupProps, 'value' | 'onChange'>) {
+  const [value, setValue] = useState('')
+  return <BrRadioGroup {...props} value={value} onChange={(e) => setValue(e.target.value)} />
+}
+
 const doc: ComponentDoc = {
   controls: [
     txt('title', 'Título', 'Qual o melhor horário?'),
@@ -23,7 +29,7 @@ const doc: ComponentDoc = {
   ],
   Preview: ({ values }) => (
     <div style={{ textAlign: 'left' }}>
-      <BrRadioGroup
+      <Group
         name="gv-horario"
         title={String(values.title)}
         info={String(values.info) || undefined}
@@ -43,8 +49,8 @@ const doc: ComponentDoc = {
       sections={[
         {
           title: 'Opções',
-          good: { caption: 'Alternativas claras e sem sobreposição.', node: <BrRadioGroup name="gv-faixa-a" title="Idade" options={[{ id: 'a1', label: 'Até 17 anos', value: 1 }, { id: 'a2', label: '18 a 59 anos', value: 2 }, { id: 'a3', label: '60 ou mais', value: 3 }]} /> },
-          bad: { caption: '18 anos cabe em duas opções.', node: <BrRadioGroup name="gv-faixa-b" title="Idade" options={[{ id: 'b1', label: 'Até 18 anos', value: 1 }, { id: 'b2', label: '18 a 60 anos', value: 2 }]} /> },
+          good: { caption: 'Alternativas claras e sem sobreposição.', node: <Group name="gv-faixa-a" title="Idade" options={[{ id: 'a1', label: 'Até 17 anos', value: '1' }, { id: 'a2', label: '18 a 59 anos', value: '2' }, { id: 'a3', label: '60 ou mais', value: '3' }]} /> },
+          bad: { caption: '18 anos cabe em duas opções.', node: <Group name="gv-faixa-b" title="Idade" options={[{ id: 'b1', label: 'Até 18 anos', value: '1' }, { id: 'b2', label: '18 a 60 anos', value: '2' }]} /> },
         },
       ]}
       tips={['Ofereça "Prefiro não informar" quando a pergunta for sensível.']}
@@ -53,8 +59,22 @@ const doc: ComponentDoc = {
   code: (v) =>
     example({
       imports: ['BrRadioGroup'],
-      setup: [{ text: "const options = [{ label: 'Manhã', value: 'manha' }, { label: 'Tarde', value: 'tarde' }]" }, { text: '' }],
-      body: jsx('BrRadioGroup', [{ text: 'name="horario"' }, str('title', v.title), !!v.info && str('info', v.info), { text: 'options={options}' }, flag('inline', v.inline), flag('disabled', v.disabled)]),
+      extraImports: [{ text: "import { useState } from 'react'" }],
+      setup: [
+        { text: "const options = [{ label: 'Manhã', value: 'manha' }, { label: 'Tarde', value: 'tarde' }]" },
+        { text: "const [value, setValue] = useState('')" },
+        { text: '' },
+      ],
+      body: jsx('BrRadioGroup', [
+        { text: 'name="horario"' },
+        str('title', v.title),
+        !!v.info && str('info', v.info),
+        { text: 'options={options}' },
+        { text: 'value={value}' },
+        { text: 'onChange={(e) => setValue(e.target.value)}' },
+        flag('inline', v.inline),
+        flag('disabled', v.disabled),
+      ]),
     }),
   props: propTable<GroupProps>()([
     { name: 'name', type: 'string', default: '—', description: 'Nome do grupo.' },

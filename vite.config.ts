@@ -17,7 +17,7 @@ const modifiers = /(\.(dark-mode|inverted|is-inverted)(?![\w-])|\[(dark-mode|inv
 const inverted = new RegExp(modifiers.source)
 
 /** Superfícies que o GOV.BR mantém claras mesmo em fundo escuro: nada dentro delas é invertido. */
-const outsideLight = ':where(:not(.br-modal *, .br-cookiebar *, .br-header *, .br-message *, .br-select .br-list *))'
+const outsideLight = ':where(:not(.br-modal *, .br-cookiebar *, .br-header *, .br-message *, .br-select .br-list, .br-select .br-list *))'
 
 /** O CSS do GOV.BR também é global (e não é Sass): aqui cada seletor ganha o prefixo .gv do quadro dele. */
 const scopeGovbr: Plugin = {
@@ -32,7 +32,7 @@ const scopeGovbr: Plugin = {
       // O rodapé fica de fora: o padrão dele já é escuro, e `.inverted` é a versão clara.
       const dark = rule.selectors
         .filter((s) => inverted.test(s) && !s.includes('br-footer') && !/\([^)]*(dark-mode|inverted)/.test(s) && !s.split(/[\s>+~]+/).some((part) => part && !part.replace(modifiers, '')))
-        .map((s) => `.gv-dark ${s.replace(modifiers, '').replace(/(\.br-[\w-]+)/, `$1${outsideLight}`)}`)
+        .map((s) => `.gv-dark ${s.replace(modifiers, '').replace(/(::[\w-]+(\([^)]*\))?|:before|:after)*$/, (pseudo) => outsideLight + pseudo)}`)
       rule.selectors = [...new Set([...rule.selectors.map((s) => {
         const rest = s.replace(/^(?::root|html|body)(?![\w-])/, '')
         return rest === s ? `:where(.gv) ${s}` : `:where(.gv)${rest}`

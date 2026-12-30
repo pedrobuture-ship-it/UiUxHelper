@@ -39,7 +39,7 @@ const doc: ComponentDoc = {
     bool('disabled', 'Desativado'),
   ],
   Preview: ({ values }) => (
-    <div style={{ width: '100%', textAlign: 'left' }}>
+    <div style={{ width: '100%', position: 'relative', textAlign: 'left', overflowX: 'clip' }}>
       <Demo key={String(values.total)} values={values} />
     </div>
   ),
