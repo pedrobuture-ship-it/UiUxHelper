@@ -11,3 +11,5 @@
 /* Os estilos de lista e tabela do site não valem para as peças do Cloudscape. */
 .cs :is(.usage, .page) :is(ul, ol)[class*='awsui'] { gap: 0; padding-left: 0; }
 .cs :is(.usage, .page) table[class*='awsui'] { font-size: inherit; }
+/* App layout em miniatura: a caixa rola sozinha. */
+.cs-screen { overflow: auto; position: relative; isolation: isolate; }
