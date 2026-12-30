@@ -71,6 +71,49 @@ a.file { color: inherit; text-align: center; text-decoration: none; }
 
 .snap-preview { position: absolute; z-index: 0; border: 8px solid transparent; background: #3daee940 padding-box; border-radius: 12px; pointer-events: none; }
 
+.window.snapped { min-width: 0; min-height: 0; }
+
+/* divisões: miniaturas do botão verde e da barra no alto */
+.layouts { display: grid; grid-template-columns: repeat(2, 76px); gap: 10px; }
+.layout { position: relative; height: 50px; }
+.layout button { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; }
+.layout button::before { content: ''; position: absolute; inset: 1px; border-radius: 3px; background: #4d5258; }
+.layout button:hover::before, .layout button:focus-visible::before { background: #3daee9; }
+.flyout, .snap-bar { position: absolute; z-index: 100000; padding: 12px; border: 1px solid #4a4f55; border-radius: 9px; background: #25282cf5; box-shadow: 0 10px 30px #000a; backdrop-filter: blur(12px); }
+.flyout { width: 188px; animation: pop .12s ease-out; }
+.snap-bar { left: 50%; top: 16px; translate: -50% 0; }
+.snap-bar .layouts { grid-template-columns: repeat(4, 76px); }
+.snap-bar [data-layout]:hover::before { background: #3daee9; }
+
+/* sugestão de janelas para as partes livres */
+.assist { position: absolute; z-index: 99999; display: flex; padding: 8px; }
+.assist > div { flex: 1; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 10px; overflow: auto; padding: 14px; border: 1px solid #4a4f55; border-radius: 9px; background: #1b1e20e6; backdrop-filter: blur(10px); }
+.assist button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: 140px; height: 96px; padding: 8px; border: 1px solid #4a4f55; border-radius: 7px; background: #31363b; cursor: pointer; }
+.assist button:hover, .assist button:focus-visible { border-color: #3daee9; background: #3daee933; }
+.assist button svg { width: 34px; height: 34px; }
+.assist button .tile { font-size: 36px; }
+.assist button .tile svg { width: .64em; height: .64em; }
+.assist button .folder text { display: none; }
+.assist button span:last-child { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+.divider { position: absolute; touch-action: none; }
+.divider::after { content: ''; position: absolute; background: #3daee9; opacity: 0; transition: opacity .12s .08s; }
+.divider:hover::after, .divider:active::after { opacity: 1; }
+.divider.vertical { width: 10px; translate: -5px 0; cursor: col-resize; }
+.divider.vertical::after { inset: 0 3px; }
+.divider.horizontal { height: 10px; translate: 0 -5px; cursor: row-resize; }
+.divider.horizontal::after { inset: 3px 0; }
+
+.shortcuts { width: min(520px, calc(100% - 24px)); padding: 0; border: 1px solid #4a4f55; border-radius: 9px; background: #25282c; color: #fcfcfc; box-shadow: 0 14px 44px #000c; }
+.shortcuts::backdrop { background: #0008; }
+.shortcuts > div { display: flex; flex-direction: column; gap: 12px; padding: 16px 18px; }
+.shortcuts h2 { margin: 0; font-size: 15px; }
+.shortcuts dl { display: flex; flex-direction: column; margin: 0; }
+.shortcuts dl div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 10px; padding: 6px 0; border-bottom: 1px solid #3b4045; }
+.shortcuts dd { margin: 0; }
+.shortcuts kbd { font: 11px ui-monospace, monospace; padding: 2px 6px; border: 1px solid #4d5258; border-radius: 4px; background: #1b1e20; white-space: nowrap; }
+.shortcuts button { align-self: flex-end; padding: 4px 18px; border: 1px solid #4d5258; border-radius: 4px; background: #31363b; cursor: pointer; }
+
 /* explorer */
 .explorer { height: 100%; display: flex; flex-direction: column; }
 .address { padding: 5px 10px; background: linear-gradient(#292c30, #292c30); border-bottom: 1px solid #3b4045; }
@@ -223,7 +266,7 @@ a.file { color: inherit; text-align: center; text-decoration: none; }
 
 @media (max-width: 700px) {
   .window { inset: 0 !important; width: auto !important; height: auto !important; border-radius: 0; }
-  .handle, .tray { display: none; }
+  .handle, .tray, .flyout, .snap-bar, .assist, .divider { display: none; }
   .task span, .clock span + span { display: none; }
 }
 

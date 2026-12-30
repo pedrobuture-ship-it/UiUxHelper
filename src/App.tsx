@@ -7,8 +7,11 @@ import { ComponentIcon, FolderIcon } from './desktop/icons'
 import { Launcher } from './desktop/Launcher'
 import { Panel } from './desktop/Panel'
 import { findComponent, systems } from './systems/registry'
-import { snapStyle } from './wm/snap'
-import { useWindows, type Snap, type Target, type Win } from './wm/useWindows'
+import { Assist, Dividers, LayoutPicker } from './wm/Layouts'
+import { ShortcutsDialog, useShortcuts } from './wm/Shortcuts'
+import { layouts, snapStyle } from './wm/snap'
+import { useWindows, type Target, type Win } from './wm/useWindows'
+import { useSnapping } from './wm/useSnapping'
 import { Window } from './wm/Window'
 
 /** Link direto: #/<design-system>/<componente> ou #/<design-system> */
@@ -31,9 +34,11 @@ function describe(win: Win) {
 }
 
 export function App() {
-  const { windows, active, dispatch } = useWindows()
+  const { windows, split, active, dispatch } = useWindows()
   const [launcherOpen, setLauncherOpen] = useState(false)
-  const [preview, setPreview] = useState<Snap>(null)
+  const [help, setHelp] = useState(false)
+  const desktop = useRef<HTMLElement>(null)
+  const { preview, bar, flyout, assist, snapping, closeAssist, flyoutEvents } = useSnapping(windows, dispatch)
   const booted = useRef(false)
 
   const open = useCallback(
@@ -76,9 +81,18 @@ export function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
+  useShortcuts({
+    active,
+    dispatch,
+    help: () => setHelp((h) => !h),
+    dismiss: closeAssist,
+    snap: (id, snap) => (snap ? snapping.snap(id, snap) : dispatch({ type: 'snap', id, snap })),
+    layout: (id, index) => snapping.layout(id, index, layouts[index].zones[0]),
+  })
+
   return (
     <div className="shell">
-      <main className="desktop" onPointerDown={() => setLauncherOpen(false)}>
+      <main ref={desktop} className="desktop" onPointerDown={() => setLauncherOpen(false)}>
         <ul className="desktop-icons">
           {systems.map((system) => (
             <li key={system.id}>
@@ -94,7 +108,12 @@ export function App() {
           Projeto independente, sem vínculo com as empresas citadas. <LicensesLink />
         </p>
 
-        {preview && <div className="snap-preview" style={snapStyle(preview)} />}
+        {preview && <div className="snap-preview" style={snapStyle(preview.snap, preview.split ?? split)} />}
+        {bar && (
+          <div className="snap-bar">
+            <LayoutPicker />
+          </div>
+        )}
 
         {windows.map((win) => {
           const { target } = win
@@ -105,7 +124,8 @@ export function App() {
               {...describe(win)}
               active={win.id === active?.id}
               dispatch={dispatch}
-              onSnapPreview={setPreview}
+              split={split}
+              snapping={snapping}
             >
               {target.kind === 'folder' ? (
                 <Explorer system={systems.find((s) => s.id === target.systemId)!} onOpen={open} />
@@ -117,7 +137,23 @@ export function App() {
             </Window>
           )
         })}
+        <Dividers windows={windows} split={split} dispatch={dispatch} />
+        {assist && (
+          <Assist
+            windows={windows}
+            split={split}
+            zones={assist}
+            describe={describe}
+            onPick={(id, zone) => dispatch({ type: 'snap', id, snap: zone })}
+          />
+        )}
+        {flyout && (
+          <div className="flyout" style={{ left: flyout.x, top: flyout.y }} {...flyoutEvents}>
+            <LayoutPicker onPick={(layout, zone) => snapping.layout(flyout.id, layouts.indexOf(layout), zone)} />
+          </div>
+        )}
       </main>
+      {help && <ShortcutsDialog onClose={() => setHelp(false)} />}
 
       {launcherOpen && <Launcher onOpen={open} />}
       <Panel

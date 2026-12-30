@@ -1,10 +1,21 @@
 import { useRef, type PointerEvent, type ReactNode } from 'react'
-import { snapAt, snapStyle } from './snap'
+import { layouts, snapAt, snapStyle, type Split, type Zone } from './snap'
 import type { Dispatch, Rect, Snap, Win } from './useWindows'
 
 const MIN_W = 340
 const MIN_H = 240
 const handles = ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw'] as const
+
+/** O que a janela pede à área de trabalho enquanto é arrastada ou encaixada. */
+export interface Snapping {
+  preview: (preview: { snap: Exclude<Snap, null>; split?: Split } | null) => void
+  /** Mostra ou esconde as divisões no alto da tela. */
+  bar: (show: boolean) => void
+  snap: (id: string, snap: Exclude<Snap, null>) => void
+  layout: (id: string, layout: number, zone: Zone) => void
+  /** Ponteiro parado sobre o botão verde (ou saindo dele). */
+  hover: (id: string, button: HTMLElement | null) => void
+}
 
 interface Props {
   win: Win
@@ -12,11 +23,12 @@ interface Props {
   icon: ReactNode
   active: boolean
   dispatch: Dispatch
-  onSnapPreview: (snap: Snap) => void
+  split: Split
+  snapping: Snapping
   children: ReactNode
 }
 
-export function Window({ win, title, icon, active, dispatch, onSnapPreview, children }: Props) {
+export function Window({ win, title, icon, active, dispatch, split, snapping, children }: Props) {
   const ref = useRef<HTMLElement>(null)
 
   /** Acompanha o ponteiro até soltar. Coordenadas relativas à área de trabalho. */
@@ -60,6 +72,7 @@ export function Window({ win, title, icon, active, dispatch, onSnapPreview, chil
       ? { ...win.rect, x: shown.x + grabX - (grabX / shown.w) * win.rect.w, y: shown.y }
       : win.rect
     let zone: Snap = null
+    let cell: { layout: number; zone: Zone } | null = null
     let last: Rect | undefined
 
     track(
@@ -71,14 +84,23 @@ export function Window({ win, title, icon, active, dispatch, onSnapPreview, chil
           x: Math.max(80 - origin.w, Math.min(origin.x + dx, bounds.width - 80)),
           y: Math.max(0, Math.min(origin.y + dy, bounds.height - 32)),
         }
-        zone = snapAt(x, y, bounds.width, bounds.height)
-        onSnapPreview(zone)
+        // A barra de divisões fica por cima de tudo: o ponteiro pode estar numa parte dela.
+        const under = document.elementFromPoint(x + bounds.left, y + bounds.top)
+        const part = under?.closest<HTMLElement>('.snap-bar [data-layout]')
+        snapping.bar(y <= 48 || !!under?.closest('.snap-bar'))
+        cell = part ? { layout: layouts.findIndex((l) => l.id === part.dataset.layout), zone: part.dataset.zone as Zone } : null
+        zone = cell || under?.closest('.snap-bar') ? null : snapAt(x, y, bounds.width, bounds.height)
+        snapping.preview(cell ? { snap: cell.zone, split: layouts[cell.layout].split } : zone && { snap: zone })
         dispatch({ type: 'place', id: win.id, rect: last, snap: null })
       },
       () => {
-        onSnapPreview(null)
+        snapping.preview(null)
+        snapping.bar(false)
+        if (!last || (!zone && !cell)) return
         // Ao encaixar, guarda o retângulo anterior para poder restaurar.
-        if (zone && last) dispatch({ type: 'place', id: win.id, rect: origin, snap: zone })
+        dispatch({ type: 'place', id: win.id, rect: origin, snap: null })
+        if (cell) snapping.layout(win.id, cell.layout, cell.zone)
+        else snapping.snap(win.id, zone!)
       },
     )
   }
@@ -104,7 +126,7 @@ export function Window({ win, title, icon, active, dispatch, onSnapPreview, chil
   }
 
   const style = win.snap
-    ? snapStyle(win.snap)
+    ? snapStyle(win.snap, split)
     : { left: win.rect.x, top: win.rect.y, width: win.rect.w, height: win.rect.h }
 
   return (
@@ -129,7 +151,12 @@ export function Window({ win, title, icon, active, dispatch, onSnapPreview, chil
           </button>
           <button
             aria-label={win.snap === 'max' ? 'Restaurar' : 'Maximizar'}
-            onClick={() => dispatch({ type: 'toggleMax', id: win.id })}
+            onClick={() => {
+              snapping.hover(win.id, null)
+              dispatch({ type: 'toggleMax', id: win.id })
+            }}
+            onPointerEnter={(e) => e.pointerType === 'mouse' && snapping.hover(win.id, e.currentTarget)}
+            onPointerLeave={(e) => e.pointerType === 'mouse' && snapping.hover(win.id, null)}
           >
             <svg viewBox="0 0 10 10">
               <path d={win.snap === 'max' ? 'M5 2l3 3-3 3-3-3z' : 'M2 5h6M5 2v6'} />
