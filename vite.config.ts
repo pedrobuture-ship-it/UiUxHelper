@@ -26,8 +26,9 @@ const scopeGovbr: Plugin = {
       if (parent?.type === 'atrule' && parent.name?.endsWith('keyframes')) return
       // O tema escuro é o do próprio GOV.BR: o que vale para `.br-x.inverted` passa a valer para todo `.br-x` de
       // um quadro escuro, sem precisar marcar cada componente. A especificidade fica igual à original.
+      // O rodapé fica de fora: o padrão dele já é escuro, e `.inverted` é a versão clara.
       const dark = rule.selectors
-        .filter((s) => inverted.test(s) && !/\([^)]*(dark-mode|inverted)/.test(s) && !s.split(/[\s>+~]+/).some((part) => part && !part.replace(modifiers, '')))
+        .filter((s) => inverted.test(s) && !s.includes('br-footer') && !/\([^)]*(dark-mode|inverted)/.test(s) && !s.split(/[\s>+~]+/).some((part) => part && !part.replace(modifiers, '')))
         .map((s) => `.gv-dark ${s.replace(modifiers, '')}`)
       rule.selectors = [...new Set([...rule.selectors.map((s) => {
         const rest = s.replace(/^(?::root|html|body)(?![\w-])/, '')

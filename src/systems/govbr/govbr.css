@@ -67,6 +67,12 @@
   color: var(--color-light);
 }
 
+/* A versão escura das abas procura `.active`; a biblioteca React usa `.is-active`. */
+.gv-dark .br-tab .tab-item.is-active button { border-bottom-color: var(--color); color: var(--color); }
+/* A grade do GOV.BR segue a largura da tela, não a da janela: abaixo disto, rola de lado. */
+.gv-box > .br-header,
+.gv-box > .br-footer { min-width: 560px; }
+
 /* Fora do fluxo (camada da janela e calendário) a caixa só leva o CSS, sem pintar nada. */
 .overlay-host > .gv,
 .gv.gv-portal { display: contents; }
@@ -86,3 +92,17 @@
 .gv .usage h3 { font-size: 13px; line-height: 1.4; }
 .gv .usage.page h3 { font-size: 16px; }
 .gv .usage ul { margin-bottom: 0; }
+
+/* Caixa que serve de "tela" para o que no site real ocupa a página: menu, cabeçalho, cookiebar. */
+.gv-box { position: relative; contain: layout; overflow: auto; width: 100%; border: 1px solid var(--colorNeutralStroke1); background: var(--background); text-align: left; }
+.gv-box > * { flex: none; }
+/* Cabeçalho, rodapé e menu são brancos nos dois temas quando não recebem a versão invertida. */
+.gv-dark .br-header {
+  --color: var(--color-light);
+  --color-rgb: var(--color-light-rgb);
+  --background: var(--background-light);
+  --interactive: var(--interactive-light);
+  --interactive-rgb: var(--interactive-light-rgb);
+  color: var(--color-light);
+}
+.gv-dark .br-header .br-button:not(.primary) { --interactive: var(--interactive-light); --interactive-rgb: var(--interactive-light-rgb); color: var(--interactive-light); }

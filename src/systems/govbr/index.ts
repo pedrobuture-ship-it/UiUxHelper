@@ -1,5 +1,5 @@
 import {
-  ArrowUploadRegular, CalendarLtrRegular, CheckboxCheckedRegular, ChevronDownRegular, CursorClickRegular, LineHorizontal1Regular, ListRegular, PersonCircleRegular, PersonRegular, RadioButtonRegular, SparkleRegular, SpinnerIosRegular, SquareRegular, TagRegular, TextBulletListRegular, TextBulletListTreeRegular, TextboxMoreRegular, TextboxRegular, ToggleRightRegular, TooltipQuoteRegular,
+  ArrowRightRegular, ArrowUploadRegular, CalendarLtrRegular, CheckboxCheckedRegular, ChevronDownRegular, ChevronRightRegular, CursorClickRegular, LineHorizontal1Regular, ListRegular, MoreHorizontalRegular, NavigationRegular, PanelBottomRegular, PersonCircleRegular, PersonRegular, RadioButtonRegular, SparkleRegular, SpinnerIosRegular, SquareRegular, StepsRegular, TabDesktopRegular, TagRegular, TextBulletListRegular, TextBulletListTreeRegular, TextDirectionHorizontalRightRegular, TextboxMoreRegular, TextboxRegular, ToggleRightRegular, TooltipQuoteRegular, WindowHeaderHorizontalRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
@@ -39,7 +39,7 @@ export const govbr: DesignSystem = {
     { kind: 'start', name: 'Como começar', url: 'https://www.gov.br/ds/como-comecar/introducao' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://gitlab.com/govbr-ds/bibliotecas/react-components' },
   ],
-  categories: [basics, forms],
+  categories: [basics, forms, navigation],
   loadFrame: () => import('./Frame'),
   components: [
     entry(basics, 'button', 'Button', CursorClickRegular, 'Ações, com três níveis de ênfase.'),
@@ -62,5 +62,14 @@ export const govbr: DesignSystem = {
     entry(forms, 'select-standard', 'Select Standard', ListRegular, 'A lista nativa do navegador.'),
     entry(forms, 'datetimepicker', 'DateTimePicker', CalendarLtrRegular, 'Data e hora com calendário.'),
     entry(forms, 'upload', 'Upload', ArrowUploadRegular, 'Envio de arquivos.'),
+    entry(navigation, 'header', 'Header', WindowHeaderHorizontalRegular, 'Cabeçalho do serviço, com busca e entrada.'),
+    entry(navigation, 'menu', 'Menu', NavigationRegular, 'Navegação lateral.'),
+    entry(navigation, 'breadcrumbs', 'Breadcrumbs', ChevronRightRegular, 'Caminho até a página atual.'),
+    entry(navigation, 'pagination', 'Pagination', MoreHorizontalRegular, 'Divide muitos resultados.'),
+    entry(navigation, 'tabs', 'Tabs', TabDesktopRegular, 'Alterna partes do mesmo assunto.'),
+    entry(navigation, 'step', 'Step', StepsRegular, 'Em que etapa do processo se está.'),
+    entry(navigation, 'wizard', 'Wizard', ArrowRightRegular, 'Tarefa longa em etapas.'),
+    entry(navigation, 'skip-link', 'Skip Link', TextDirectionHorizontalRightRegular, 'Atalhos para pular ao conteúdo.'),
+    entry(navigation, 'footer', 'Footer', PanelBottomRegular, 'Rodapé com mapa de links.'),
   ],
 }
