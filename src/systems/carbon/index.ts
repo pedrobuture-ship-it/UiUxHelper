@@ -1,9 +1,10 @@
-import { AddSquareRegular, ArrowSyncCircleRegular, ArrowUploadRegular, ButtonRegular, CalendarMonthRegular, CaretDownRegular, CheckboxCheckedRegular, ChevronCircleDownRegular, ChevronDoubleRightRegular, ChevronDownRegular, ClockRegular, CodeRegular, CopyRegular, DocumentMultipleRegular, FormRegular, GridRegular, IconsRegular, LinkRegular, ListRegular, MoreCircleRegular, MoreHorizontalRegular, MultiselectLtrRegular, NumberSymbolRegular, OptionsRegular, PanelLeftRegular, PasswordRegular, RadioButtonRegular, RatioOneToOneRegular, SearchRegular, SparkleRegular, SpinnerIosRegular, SquareHintRegular, SquareRegular, StackRegular, StepsRegular, TabDesktopRegular, TableRegular, TagRegular, TextBulletListRegular, TextBulletListSquareRegular, TextBulletListTreeRegular, TextFieldRegular, TextHeader1Regular, TextboxAlignTopRegular, TextboxRegular, ToggleLeftRegular, ToggleMultipleRegular, WindowHeaderHorizontalRegular } from '@fluentui/react-icons'
+import { AddSquareRegular, AlertRegular, ArrowSyncCircleRegular, ArrowUploadRegular, ButtonRegular, CalendarMonthRegular, CaretDownRegular, ChatBubblesQuestionRegular, CheckboxCheckedRegular, ChevronCircleDownRegular, ChevronDoubleRightRegular, ChevronDownRegular, ClockRegular, CodeRegular, CommentRegular, CopyRegular, DataBarHorizontalRegular, DocumentMultipleRegular, FormRegular, GridRegular, IconsRegular, LayerRegular, LightbulbRegular, LinkRegular, ListRegular, MoreCircleRegular, MoreHorizontalRegular, MoreVerticalRegular, MultiselectLtrRegular, NavigationRegular, NumberSymbolRegular, OptionsRegular, PaintBrushRegular, PanelLeftRegular, PasswordRegular, RadioButtonRegular, RatioOneToOneRegular, SearchRegular, SparkleRegular, SpinnerIosRegular, SquareHintRegular, SquareRegular, StackRegular, StepsRegular, TabDesktopRegular, TableRegular, TagRegular, TextBulletListRegular, TextBulletListSquareRegular, TextBulletListTreeRegular, TextFieldRegular, TextHeader1Regular, TextboxAlignTopRegular, TextboxRegular, ToggleLeftRegular, ToggleMultipleRegular, WindowHeaderHorizontalRegular, WindowRegular } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
 const basics = 'Básicos'
 const forms = 'Formulários'
 const structure = 'Estrutura e navegação'
+const feedback = 'Sobreposição e avisos'
 
 const modules = import.meta.glob<Awaited<ReturnType<ComponentEntry['load']>>>('./components/*.tsx')
 
@@ -29,7 +30,7 @@ export const carbon: DesignSystem = {
     { kind: 'start', name: 'Começar a desenvolver', url: 'https://www.carbondesignsystem.com/getting-started/developing/overview' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/carbon-design-system/carbon' },
   ],
-  categories: [basics, forms, structure],
+  categories: [basics, forms, structure, feedback],
   loadFrame: () => import('./Frame'),
   components: [
     entry(basics, 'button', 'Button', ButtonRegular, 'Dispara uma ação.'),
@@ -81,5 +82,15 @@ export const carbon: DesignSystem = {
     entry(structure, 'tabs', 'Tabs', TabDesktopRegular, 'Conteúdos no mesmo lugar.'),
     entry(structure, 'tile', 'Tile', SquareRegular, 'O cartão do Carbon.'),
     entry(structure, 'treeview', 'Tree view', TextBulletListTreeRegular, 'Hierarquia.'),
+    entry(feedback, 'menu', 'Menu', NavigationRegular, 'Menu de contexto.'),
+    entry(feedback, 'modal', 'Modal', WindowRegular, 'Janela de decisão.'),
+    entry(feedback, 'notification', 'Notification', AlertRegular, 'Na página, toast ou com ação.'),
+    entry(feedback, 'overflowmenu', 'Overflow menu', MoreVerticalRegular, 'Ações nos três pontos.'),
+    entry(feedback, 'popover', 'Popover', CommentRegular, 'Camada flutuante.'),
+    entry(feedback, 'progressbar', 'Progress bar', DataBarHorizontalRegular, 'Andamento com valor.'),
+    entry(feedback, 'toggletip', 'Toggletip', LightbulbRegular, 'Ajuda que abre no clique.'),
+    entry(feedback, 'tooltip', 'Tooltip', ChatBubblesQuestionRegular, 'Dica ao passar o mouse.'),
+    entry(feedback, 'theme', 'Theme', PaintBrushRegular, 'Os quatro temas.'),
+    entry(feedback, 'layer', 'Layer', LayerRegular, 'Camadas de fundo.'),
   ],
 }

@@ -68,7 +68,7 @@ function Loaded({ system, component, doc }: { system: DesignSystem; component: C
 
   const lines = doc.code(values)
   // A mudança pode não gerar linha: o valor padrão não precisa ser escrito.
-  const omitted = lines.some((l) => l.key === changed) ? undefined : doc.controls.find((c) => c.key === changed)
+  const omitted = lines.some((l) => l.key === changed) ? undefined : doc.controls.find((c) => c.key === changed && c.prop !== false)
 
   const set = (key: string, value: string | boolean | number) => {
     setValues((v) => ({ ...v, [key]: value }))
