@@ -13,6 +13,7 @@ A licença MIT deste projeto (arquivo `LICENSE`) cobre o código e os textos daq
 | Biblioteca | De | Licença |
 | --- | --- | --- |
 | Fluent UI e Fluent Icons | Microsoft | MIT |
+| Ant Design (antd) e Ant Design Icons, Copyright (c) 2015-present Ant UED | Ant Group e comunidade | MIT |
 | Astryx (core e sete temas), Copyright (c) 2026 Meta Platforms, Inc. | Meta | MIT |
 | StyleX | Meta | MIT |
 | Lucide (ícones do Astryx) | Lucide Icons and Contributors | ISC |

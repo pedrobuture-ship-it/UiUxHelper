@@ -1,4 +1,23 @@
-import type { DesignSystem } from '../types'
+import {
+  SpacebarRegular, ColumnDoubleCompareRegular, ColumnTripleRegular, CursorClickRegular, IconsRegular, LayoutColumnTwoRegular, LineHorizontal1Regular, AddCircleRegular, ArrowAutofitWidthRegular, TableSimpleRegular, TextFontSizeRegular,
+} from '@fluentui/react-icons'
+import type { ComponentEntry, DesignSystem } from '../types'
+
+const general = 'Geral'
+const layout = 'Leiaute'
+
+type Load = ComponentEntry['load']
+const modules = import.meta.glob<Awaited<ReturnType<Load>>>(['./components/*.tsx', './pages/*.tsx'])
+
+const load = (folder: 'components' | 'pages') => (category: string, id: string, name: string, icon: ComponentEntry['icon'], description: string): ComponentEntry => ({
+  category,
+  id,
+  name,
+  icon,
+  description,
+  load: modules[`./${folder}/${id}.tsx`],
+})
+const entry = load('components')
 
 export const antd: DesignSystem = {
   id: 'antd',
@@ -14,6 +33,19 @@ export const antd: DesignSystem = {
     { kind: 'start', name: 'Começar com React', url: 'https://ant.design/docs/react/introduce/' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/ant-design/ant-design' },
   ],
-  categories: [],
-  components: [],
+  categories: [general, layout],
+  loadFrame: () => import('./Frame'),
+  components: [
+    entry(general, 'button', 'Button', CursorClickRegular, 'Dispara uma ação, em cinco níveis de ênfase.'),
+    entry(general, 'float-button', 'FloatButton', AddCircleRegular, 'Botão que flutua sobre a página.'),
+    entry(general, 'icon', 'Icon', IconsRegular, 'Ícones SVG em três estilos.'),
+    entry(general, 'typography', 'Typography', TextFontSizeRegular, 'Títulos, parágrafos e trechos.'),
+    entry(layout, 'divider', 'Divider', LineHorizontal1Regular, 'Linha que separa conteúdo.'),
+    entry(layout, 'flex', 'Flex', ArrowAutofitWidthRegular, 'Alinha blocos em linha ou coluna.'),
+    entry(layout, 'grid', 'Grid', TableSimpleRegular, 'Linhas e colunas sobre 24 divisões.'),
+    entry(layout, 'layout', 'Layout', LayoutColumnTwoRegular, 'Moldura da página: topo, lateral e rodapé.'),
+    entry(layout, 'masonry', 'Masonry', ColumnTripleRegular, 'Colunas com blocos de alturas diferentes.'),
+    entry(layout, 'space', 'Space', SpacebarRegular, 'Intervalo entre itens vizinhos.'),
+    entry(layout, 'splitter', 'Splitter', ColumnDoubleCompareRegular, 'Painéis que se redimensionam.'),
+  ],
 }

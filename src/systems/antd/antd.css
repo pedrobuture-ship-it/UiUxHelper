@@ -1,0 +1,26 @@
+/* Ajustes do quadro. O antd gera o próprio CSS em tempo de execução, sempre em classes .ant-. */
+.an {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100%;
+  text-align: left;
+}
+.an > .stage-frame { flex: 1; }
+.knobs .an { display: block; min-height: 0; background: none !important; }
+
+/* Na camada da janela a caixa só recebe os portais, sem ocupar nada. */
+.overlay-host > .an-portal { display: contents; }
+/* Avisos e diálogos não podem passar da janela. */
+.overlay-host .ant-modal { max-width: calc(100% - 16px); }
+.overlay-host .ant-drawer-content-wrapper { max-width: 100%; max-height: 100%; }
+.overlay-host :is(.ant-message, .ant-notification) { max-width: 100%; }
+
+/* Larguras das demonstrações. */
+.an .an-field { width: min(300px, 100%); }
+.an .an-full { width: 100%; }
+.an .an-wide { width: min(440px, 100%); }
+/* Caixa que prende o que é `position: fixed` (FloatButton, Affix) dentro do exemplo. */
+.an .an-box { position: relative; width: min(440px, 100%); height: 220px; overflow: hidden; contain: layout; border: 1px dashed var(--colorNeutralStroke1); border-radius: 8px; }
+.an .an-scroll { position: relative; width: min(440px, 100%); height: 220px; overflow: auto; border: 1px dashed var(--colorNeutralStroke1); border-radius: 8px; }
+.an .an-block { display: grid; place-items: center; min-height: 40px; padding: 4px 8px; border-radius: 4px; background: var(--colorNeutralBackground3); }

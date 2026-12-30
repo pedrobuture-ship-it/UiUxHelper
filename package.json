@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@adobe/spectrum-tokens": "^15.9.1",
+    "@ant-design/icons": "^6.3.4",
     "@astryxdesign/core": "^0.7.36",
     "@astryxdesign/theme-butter": "^0.7.36",
     "@astryxdesign/theme-chocolate": "^0.7.36",
@@ -48,8 +49,10 @@
     "@react-spectrum/s2": "^1.9.0",
     "@stylexjs/stylex": "^0.19.2",
     "ace-builds": "^1.45.2",
+    "antd": "^6.7.5",
     "baseui": "^18.2.0",
     "date-fns": "^2.30.0",
+    "dayjs": "^1.11.23",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-aria": "^3.54.0",
