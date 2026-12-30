@@ -4,7 +4,7 @@
 
 O UiUxHelper é um projeto independente, criado por Pedro Buture, **sem vínculo, patrocínio ou endosso** de nenhuma das empresas ou órgãos citados, atuais ou futuros.
 
-Nomes e marcas pertencem aos seus donos e aparecem só para identificar cada sistema de design. Nenhum logotipo oficial é usado: os ícones das pastas têm uma cor aproximada e duas letras. Nas páginas do GOV.BR não há brasão, a marca gov.br nem o botão de login oficial; órgãos, sistemas e pessoas dos exemplos são inventados. “Cloudscape” e “AWS” são marcas da Amazon.com, Inc. ou de suas afiliadas. Adobe, Adobe Spectrum e React Spectrum são nomes e marcas da Adobe, registradas ou não, nos Estados Unidos e/ou em outros países; a pasta Spectrum não usa logotipo, ícone de produto nem a fonte Adobe Clean.
+Nomes e marcas pertencem aos seus donos e aparecem só para identificar cada sistema de design. Nenhum logotipo oficial é usado: os ícones das pastas têm uma cor aproximada e duas letras. Nas páginas do GOV.BR não há brasão, a marca gov.br nem o botão de login oficial; órgãos, sistemas e pessoas dos exemplos são inventados. “Cloudscape” e “AWS” são marcas da Amazon.com, Inc. ou de suas afiliadas. Adobe, Adobe Spectrum e React Spectrum são nomes e marcas da Adobe, registradas ou não, nos Estados Unidos e/ou em outros países; a pasta Spectrum não usa logotipo, ícone de produto nem a fonte Adobe Clean. Ant Design é um projeto do Ant Group; a pasta Ant Design não usa o logotipo dele nem os ícones de marcas que vêm no pacote de ícones.
 
 A licença MIT deste projeto (arquivo `LICENSE`) cobre o código e os textos daqui. Ela não cobre as bibliotecas de terceiros nem as marcas.
 
@@ -13,6 +13,7 @@ A licença MIT deste projeto (arquivo `LICENSE`) cobre o código e os textos daq
 | Biblioteca | De | Licença |
 | --- | --- | --- |
 | Fluent UI e Fluent Icons | Microsoft | MIT |
+| Ant Design (antd) e Ant Design Icons, Copyright (c) 2015-present Ant UED | Ant Group e comunidade | MIT |
 | Astryx (core e sete temas), Copyright (c) 2026 Meta Platforms, Inc. | Meta | MIT |
 | StyleX | Meta | MIT |
 | Lucide (ícones do Astryx) | Lucide Icons and Contributors | ISC |

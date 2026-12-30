@@ -7,7 +7,7 @@ interface Extra {
 }
 
 /** `valor` ou `[valor, rótulo, explicação]`. */
-type Choice = string | [string, string?, string?]
+export type Choice = string | [string, string?, string?]
 
 const options = (list: Choice[]): Option[] =>
   list.map((o) => (typeof o === 'string' ? { value: o } : { value: o[0], label: o[1], hint: o[2] }))

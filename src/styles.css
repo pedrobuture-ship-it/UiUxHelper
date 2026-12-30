@@ -1,10 +1,10 @@
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; margin: 0; overflow: hidden; }
 body { font: 13px 'Noto Sans', system-ui, sans-serif; color: #fcfcfc; color-scheme: dark; user-select: none; }
-/* O CSS do Astryx fica em camadas (@layer), que perdem para qualquer regra solta: dentro do quadro dele (.ax) estas não entram. O mesmo vale para o Cloudscape (.cs), que tem estilos próprios, e para o React Spectrum (.sp), também em camadas. */
-button:not(:where(.ax *, .cs *, .sp *, [class*='awsui'])), input:not(:where(.ax *, .cs *, .sp *, [class*='awsui'])), select:not(:where(.ax *, .cs *, .sp *, [class*='awsui'])) { font: inherit; color: inherit; }
-input[type='checkbox']:not(:where(.ax *, .cs *, .sp *, [class*='awsui'])) { accent-color: #3daee9; }
-:focus-visible:not(:where(.ax *, .cs *, .sp *, [class*='awsui'])) { outline: 2px solid #3daee9; outline-offset: 1px; }
+/* O CSS do Astryx fica em camadas (@layer), que perdem para qualquer regra solta: dentro do quadro dele (.ax) estas não entram. O mesmo vale para o Cloudscape (.cs), que tem estilos próprios, e para o React Spectrum (.sp), também em camadas. O antd (.an) também fica de fora: os campos dele têm estilo e foco próprios. */
+button:not(:where(.ax *, .cs *, .sp *, .an *, [class*='awsui'])), input:not(:where(.ax *, .cs *, .sp *, .an *, [class*='awsui'])), select:not(:where(.ax *, .cs *, .sp *, .an *, [class*='awsui'])) { font: inherit; color: inherit; }
+input[type='checkbox']:not(:where(.ax *, .cs *, .sp *, .an *, [class*='awsui'])) { accent-color: #3daee9; }
+:focus-visible:not(:where(.ax *, .cs *, .sp *, .an *, [class*='awsui'])) { outline: 2px solid #3daee9; outline-offset: 1px; }
 
 /* papéis de parede próprios; a mesma regra pinta as miniaturas do menu */
 .shell { --panel: 46px; height: 100%; display: flex; flex-direction: column; }
@@ -235,8 +235,8 @@ a.file { color: inherit; text-align: center; text-decoration: none; }
 @keyframes flash { from { background: #3daee9aa; } }
 
 .usage { width: 100%; max-width: 600px; line-height: 1.5; }
-.usage h3 { margin: 18px 0 8px; font-size: 13px; }
-.usage p { margin: 0; }
+.usage h3:where(:not([class*='ant-'])) { margin: 18px 0 8px; font-size: 13px; }
+.usage p:where(:not([class*='ant-'])) { margin: 0; }
 .examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
 .example { margin: 0; display: flex; flex-direction: column; gap: 6px; }
 .example strong { color: var(--ui-good); }
@@ -246,7 +246,7 @@ a.file { color: inherit; text-align: center; text-decoration: none; }
 .bounds { border: 1px dashed #80808090; border-radius: 6px; }
 .row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .stack { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.usage ul { margin: 0; padding-left: 18px; }
+.usage ul:where(:not([class*='ant-'], [class*='ant-'] *)) { margin: 0; padding-left: 18px; }
 .source.code { flex: none; max-height: 320px; margin-top: 18px; border: 1px solid var(--ui-line); border-radius: 6px; overflow: hidden; color: #eff0f1; }
 .source.code pre { padding: 8px 12px; }
 .example figcaption { font-size: 12px; opacity: .75; }
@@ -358,16 +358,16 @@ a.file { color: inherit; text-align: center; text-decoration: none; }
 .usage.page { max-width: 720px; user-select: text; }
 .page section { margin-top: 22px; }
 .page section > * + * { margin-top: 10px; }
-.page h3 { margin: 0 0 8px; font-size: 16px; }
-.page h4 { margin: 14px 0 6px; font-size: 13px; }
-.page a:where(:not([class*='ButtonBase'], [data-baseweb])) { color: var(--colorBrandForegroundLink); }
+.page h3:where(:not([class*='ant-'])) { margin: 0 0 8px; font-size: 16px; }
+.page h4:where(:not([class*='ant-'])) { margin: 14px 0 6px; font-size: 13px; }
+.page a:where(:not([class*='ButtonBase'], [class*='ant-'], [class*='ant-'] *, [data-baseweb])) { color: var(--colorBrandForegroundLink); }
 .page code { font: 12px ui-monospace, monospace; }
-.page ul:where(:not([class*='awsui'])) { display: flex; flex-direction: column; gap: 4px; }
+.page ul:where(:not([class*='awsui'], [class*='ant-'], [class*='ant-'] *)) { display: flex; flex-direction: column; gap: 4px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
 .info { display: flex; flex-direction: column; gap: 4px; padding: 12px; border: 1px solid var(--colorNeutralStroke2); border-radius: 6px; background: var(--colorNeutralBackground2); }
 .table-scroll { overflow-x: auto; }
-.page table { width: 100%; border-collapse: collapse; font-size: 12px; }
-.page th, .page td { padding: 5px 8px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--colorNeutralStroke2); }
+.page table:where(:not([class*='ant-'] *)) { width: 100%; border-collapse: collapse; font-size: 12px; }
+.page th:where(:not([class*='ant-'])), .page td:where(:not([class*='ant-'])) { padding: 5px 8px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--colorNeutralStroke2); }
 .control { display: flex; flex-direction: column; gap: 4px; min-width: 0; margin: 0; padding: 0; border: 0; }
 .control legend { padding: 0; margin-bottom: 4px; }
 .control input[type='range'] { width: 100%; max-width: 320px; accent-color: #3daee9; }
@@ -411,7 +411,7 @@ a.file { color: inherit; text-align: center; text-decoration: none; }
 .chip { display: inline-block; width: 12px; height: 12px; margin-right: 5px; vertical-align: -1px; border: 1px solid var(--colorNeutralStroke1); border-radius: 3px; }
 .page td .copy.bar { padding: 0; }
 .page td .bar code:first-of-type { min-width: 0; white-space: nowrap; }
-.page ol:where(:not([class*='awsui'])) { display: flex; flex-direction: column; gap: 4px; margin: 0; padding-left: 20px; }
+.page ol:where(:not([class*='awsui'], [class*='ant-'], [class*='ant-'] *)) { display: flex; flex-direction: column; gap: 4px; margin: 0; padding-left: 20px; }
 
 /* janela de licenças */
 .licenses { height: 100%; overflow: auto; padding: 20px max(20px, calc(50% - 340px)) 28px; line-height: 1.55; user-select: text; overflow-wrap: break-word; }
