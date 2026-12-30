@@ -1,6 +1,6 @@
 # Área de trabalho de componentes
 
-Vitrine de design systems da Buture Tech com cara de KDE Plasma (Breeze Dark): cada empresa é uma pasta, cada componente abre numa janela redimensionável com encaixe nas bordas.
+UiUxHelper, criado por Pedro Buture, é uma vitrine de design systems com cara de KDE Plasma (Breeze Dark): cada empresa é uma pasta, cada componente abre numa janela redimensionável com encaixe nas bordas.
 
 ```sh
 npm install

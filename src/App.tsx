@@ -119,7 +119,7 @@ export function App() {
       >
         <DesktopIcons onOpen={open} />
         <p className="about">
-          Projeto independente, sem vínculo com as empresas citadas. <LicensesLink />
+          UiUxHelper, criado por Pedro Buture. Projeto independente, sem vínculo com as empresas citadas. <LicensesLink />
         </p>
 
         {preview && <div className="snap-preview" style={snapStyle(preview.snap, preview.split ?? split)} />}

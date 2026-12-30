@@ -114,7 +114,7 @@ export function Launcher({ onOpen }: { onOpen: (target: Target) => void }) {
       <footer>
         <span>↑ ↓ escolhe · Enter abre · Ctrl K</span>
         <span>
-          Buture Tech · <LicensesLink />
+          UiUxHelper · <LicensesLink />
         </span>
       </footer>
     </nav>

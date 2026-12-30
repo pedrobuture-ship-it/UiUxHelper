@@ -60,7 +60,7 @@ const doc: ComponentDoc = {
     <Usage
       intro={
         <>
-          <b>Extra da Buture Tech: não faz parte do Fluent 2.</b> Mostra em que <b>etapa de um processo com ordem
+          <b>Extra do UiUxHelper: não faz parte do Fluent 2.</b> Mostra em que <b>etapa de um processo com ordem
           fixa</b> a pessoa está, como um cadastro em partes. Para alternar entre conteúdos sem ordem, use{' '}
           <b>Tablist</b>; para progresso contínuo, <b>Progress bar</b>.
         </>

@@ -42,7 +42,7 @@ function Demo({ values }: { values: Values }) {
 }
 
 const doc: ComponentDoc = {
-  controls: [txt('prefix', 'Empresa', 'Buture'), txt('name', 'Produto', 'Portal', { prop: 'children' }), bool('nav', 'Navegação', true, { prop: false })],
+  controls: [txt('prefix', 'Empresa', 'UiUxHelper'), txt('name', 'Produto', 'Portal', { prop: 'children' }), bool('nav', 'Navegação', true, { prop: false })],
   Preview: ({ values }) => <Demo values={values} />,
   Usage: () => <Usage intro="O cabeçalho do UI Shell: nome do produto, navegação, ações globais e o painel da direita, onde fica a troca de aplicativos. Clique no último ícone." tips={['Só uma ação global aberta por vez.', 'Em telas estreitas a navegação vai para o menu lateral.']} />,
   code: (v) =>
