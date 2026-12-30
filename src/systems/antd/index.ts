@@ -6,6 +6,7 @@ import {
   PersonCircleRegular, AlertBadgeRegular, CalendarMonthRegular, SquareShadowRegular, SlideMultipleRegular, ChevronDownUpRegular, DocumentTextRegular, BoxRegular, ImageRegular, ListRegular,
   ChatRegular, QrCodeRegular, SelectAllOnRegular, DataTrendingRegular, TableRegular, TagRegular, TimelineRegular, ChatHelpRegular, CompassNorthwestRegular, BranchForkRegular,
   WarningRegular, PanelRightRegular, CommentRegular, WindowNewRegular, AlertRegular, QuestionCircleRegular, TopSpeedRegular, CheckmarkCircleRegular, LayoutRowTwoRegular, SpinnerIosRegular, DropRegular,
+  PinRegular, AppGenericRegular, BorderOutsideRegular, SettingsRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
@@ -15,6 +16,7 @@ const navigation = 'Navegação'
 const entryData = 'Entrada de dados'
 const display = 'Exibição de dados'
 const feedback = 'Avisos e retorno'
+const other = 'Outros'
 
 type Load = ComponentEntry['load']
 const modules = import.meta.glob<Awaited<ReturnType<Load>>>(['./components/*.tsx', './pages/*.tsx'])
@@ -43,7 +45,7 @@ export const antd: DesignSystem = {
     { kind: 'start', name: 'Começar com React', url: 'https://ant.design/docs/react/introduce/' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/ant-design/ant-design' },
   ],
-  categories: [general, layout, navigation, entryData, display, feedback],
+  categories: [general, layout, navigation, entryData, display, feedback, other],
   loadFrame: () => import('./Frame'),
   components: [
     entry(general, 'button', 'Button', CursorClickRegular, 'Dispara uma ação, em cinco níveis de ênfase.'),
@@ -113,5 +115,9 @@ export const antd: DesignSystem = {
     entry(feedback, 'skeleton', 'Skeleton', LayoutRowTwoRegular, 'Silhueta enquanto carrega.'),
     entry(feedback, 'spin', 'Spin', SpinnerIosRegular, 'Indicador de espera.'),
     entry(feedback, 'watermark', 'Watermark', DropRegular, 'Marca-d\'água sobre o conteúdo.'),
+    entry(other, 'affix', 'Affix', PinRegular, 'Prende um elemento na rolagem.'),
+    entry(other, 'app', 'App', AppGenericRegular, 'Base para mensagens e diálogos.'),
+    entry(other, 'border-beam', 'BorderBeam', BorderOutsideRegular, 'Feixe de luz na borda.'),
+    entry(other, 'config-provider', 'ConfigProvider', SettingsRegular, 'Tema, idioma e padrões gerais.'),
   ],
 }
