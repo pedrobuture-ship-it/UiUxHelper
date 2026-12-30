@@ -90,6 +90,18 @@ Cada `Frame` e componente é carregado sob demanda, então uma empresa nova não
 - `Code editor` e `Code view` usam o Ace (BSD-3-Clause).
 - "Cloudscape" é marca da AWS: use o nome só em texto, sem logotipo, sem sugerir vínculo e nunca em nome de domínio.
 
+## Particularidades do Spectrum
+
+- A pasta usa o Spectrum 2 (`@react-spectrum/s2`) e os componentes de conversa (`@react-spectrum/ai`, ainda na versão 0.x: confira a API ao atualizar).
+- A Adobe Clean é fonte proprietária. O plugin `noAdobeFonts` de `vite.config.ts` troca o módulo que a baixaria por `spectrum/noAdobeFonts.ts`, no build e no `npm run dev`, e o texto usa a Source Sans 3. O arquivo exporta um nome comprido, igual ao do pacote publicado: se ele mudar numa atualização, o build falha. Depois de atualizar, confira que nada é pedido a `use.typekit.net`.
+- Os estilos são gerados no build pela macro `style()` (`unplugin-parcel-macros`), que só aceita valores fixos no código.
+- O CSS vem em camadas. `styles.css` não se aplica dentro de `.sp`, e `spectrum.css` usa `all: revert-layer` para os estilos de lista, tabela e link do site não valerem nos exemplos.
+- Menus, dicas, diálogos e avisos são levados para dentro da janela pelo `UNSAFE_PortalProvider` (`spectrum/Frame.tsx`). Um diálogo aberto deixa o resto da página inerte, e a fila de avisos (`ToastQueue`) é uma só para o site: mantenha um `ToastContainer` por vez.
+- As páginas de fundamentos leem os valores de `@adobe/spectrum-tokens` (`spectrum/tokens.ts`); por isso o `tsconfig.json` tem `resolveJsonModule`.
+- Vêm em inglês da biblioteca: o item “Attach a file” do `PromptField`. O `Lightbox` de anexos só mostra algo com um `LightboxPicker`.
+- Os ícones de produtos e o logotipo da Adobe que vêm nos pacotes (inclusive no `PixelLoader`) não são exibidos: são marcas registradas. O `aiDisclaimer` dos exemplos é texto próprio, sem o link da Adobe.
+- A documentação citada é a de `spectrum.adobe.com` e `react-spectrum.adobe.com`, resumida com palavras próprias.
+
 Um erro em um componente fica só na janela dele (`src/apps/Boundary.tsx`).
 
 ## Janelas, menus e pastas
