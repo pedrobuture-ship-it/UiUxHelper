@@ -1,4 +1,6 @@
 import { lazy, Suspense, useEffect, useId, useMemo, useState, type ComponentType, type ReactNode } from 'react'
+import { useContextMenu } from '../desktop/ContextMenu'
+import { external, useMenus } from '../desktop/menus'
 import { OverlayHost } from '../systems/overlay'
 import type { ComponentDoc, ComponentEntry, Control, DesignSystem, PageDoc, Values } from '../systems/types'
 
@@ -31,9 +33,19 @@ export function ComponentViewer({ system, component }: { system: DesignSystem; c
 function PageView({ system, component, doc }: { system: DesignSystem; component: ComponentEntry; doc: PageDoc }) {
   const [dark, setDark] = useState(true)
   const Frame = useMemo(() => lazy(system.loadFrame!), [system])
+  const menu = useContextMenu()
+  const menus = useMenus()
 
   return (
-    <div className="viewer">
+    <div
+      className="viewer"
+      onContextMenu={(e) =>
+        menu(e, menus.viewer(system, component, [
+          { label: 'Tema escuro', checked: dark, run: () => setDark(!dark) },
+          { label: 'Abrir página oficial ↗', run: () => external(doc.source) },
+        ]))
+      }
+    >
       <div className="pagebar">
         <span>{component.description}</span>
         <label>
@@ -67,6 +79,9 @@ function Loaded({ system, component, doc }: { system: DesignSystem; component: C
   const Frame = useMemo(() => lazy(system.loadFrame!), [system])
 
   const lines = doc.code(values)
+  const menu = useContextMenu()
+  const menus = useMenus()
+  const copyCode = () => navigator.clipboard.writeText(lines.map((l) => l.text).join('\n')).then(() => setCopied(true))
   // A mudança pode não gerar linha: o valor padrão não precisa ser escrito.
   const omitted = lines.some((l) => l.key === changed) ? undefined : doc.controls.find((c) => c.key === changed && c.prop !== false)
 
@@ -78,7 +93,15 @@ function Loaded({ system, component, doc }: { system: DesignSystem; component: C
 
   return (
     <OverlayHost.Provider value={host}>
-    <div className="viewer">
+    <div
+      className="viewer"
+      onContextMenu={(e) =>
+        menu(e, menus.viewer(system, component, [
+          { label: 'Copiar código', run: copyCode },
+          { label: 'Tema escuro', checked: dark, run: () => setDark(!dark) },
+        ]))
+      }
+    >
       <div className="tabs" role="tablist">
         {tabs.map((t) => (
           <button key={t} role="tab" aria-selected={t === tab} onClick={() => setTab(t)}>
@@ -108,9 +131,7 @@ function Loaded({ system, component, doc }: { system: DesignSystem; component: C
                 </span>
                 <button
                   type="button"
-                  onClick={() =>
-                    navigator.clipboard.writeText(lines.map((l) => l.text).join('\n')).then(() => setCopied(true))
-                  }
+                  onClick={copyCode}
                 >
                   {copied ? 'Copiado ✓' : 'Copiar'}
                 </button>

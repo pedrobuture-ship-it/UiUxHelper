@@ -1,7 +1,9 @@
 import { useEffect, useState, type KeyboardEvent } from 'react'
 import type { Target } from '../wm/useWindows'
 import { LicensesLink } from './About'
+import { useContextMenu } from './ContextMenu'
 import { ComponentIcon, FolderIcon, LauncherIcon } from './icons'
+import { useMenus } from './menus'
 import { expand, normalize, search, type Result } from './search'
 
 const limit = 50
@@ -29,6 +31,8 @@ export function Launcher({ onOpen }: { onOpen: (target: Target) => void }) {
   const [selected, setSelected] = useState(0)
   const found = search(query)
   const results = found.slice(0, limit)
+  const menu = useContextMenu()
+  const menus = useMenus()
 
   useEffect(() => {
     document.getElementById(`result-${selected}`)?.scrollIntoView({ block: 'nearest' })
@@ -88,6 +92,7 @@ export function Launcher({ onOpen }: { onOpen: (target: Target) => void }) {
               aria-selected={i === selected}
               onMouseMove={() => setSelected(i)}
               onClick={() => open(result)}
+              onContextMenu={(e) => menu(e, component ? menus.component(system, component) : menus.folder(system))}
             >
               {component ? <ComponentIcon glyph={component.icon} /> : <FolderIcon system={system} />}
               <span className="result">

@@ -1,4 +1,4 @@
-import { useRef, type PointerEvent, type ReactNode } from 'react'
+import { useRef, type MouseEvent, type PointerEvent, type ReactNode } from 'react'
 import { layouts, snapAt, snapStyle, type Split, type Zone } from './snap'
 import type { Dispatch, Rect, Snap, Win } from './useWindows'
 
@@ -25,10 +25,11 @@ interface Props {
   dispatch: Dispatch
   split: Split
   snapping: Snapping
+  onMenu: (e: MouseEvent) => void
   children: ReactNode
 }
 
-export function Window({ win, title, icon, active, dispatch, split, snapping, children }: Props) {
+export function Window({ win, title, icon, active, dispatch, split, snapping, onMenu, children }: Props) {
   const ref = useRef<HTMLElement>(null)
 
   /** Acompanha o ponteiro até soltar. Coordenadas relativas à área de trabalho. */
@@ -135,6 +136,7 @@ export function Window({ win, title, icon, active, dispatch, split, snapping, ch
       className={`window${active ? ' active' : ''}${win.snap ? ' snapped' : ''}`}
       style={{ ...style, zIndex: win.z, display: win.minimized ? 'none' : undefined }}
       onPointerDownCapture={() => !active && dispatch({ type: 'focus', id: win.id })}
+      onContextMenu={onMenu}
       role="dialog"
       aria-label={title}
     >

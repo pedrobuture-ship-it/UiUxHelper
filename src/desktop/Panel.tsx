@@ -1,6 +1,9 @@
 import { useEffect, useState, type ReactNode } from 'react'
+import { findComponent } from '../systems/registry'
 import type { Dispatch, Win } from '../wm/useWindows'
+import { useContextMenu } from './ContextMenu'
 import { LauncherIcon } from './icons'
+import { useMenus } from './menus'
 
 function Clock() {
   const [now, setNow] = useState(() => new Date())
@@ -27,8 +30,11 @@ interface Props {
 }
 
 export function Panel({ windows, activeId, describe, dispatch, floating, launcherOpen, onToggleLauncher }: Props) {
+  const menu = useContextMenu()
+  const menus = useMenus()
+
   return (
-    <footer className={`panel${floating ? ' floating' : ''}`}>
+    <footer className={`panel${floating ? ' floating' : ''}`} onContextMenu={(e) => menu(e, menus.desktop())}>
       <button className="kickoff" aria-label="Lançador de aplicativos" aria-expanded={launcherOpen} onClick={onToggleLauncher}>
         <LauncherIcon />
       </button>
@@ -41,6 +47,9 @@ export function Panel({ windows, activeId, describe, dispatch, floating, launche
               key={win.id}
               className={`task${active ? ' active' : ''}${win.minimized ? ' minimized' : ''}`}
               onClick={() => dispatch({ type: active ? 'minimize' : 'focus', id: win.id })}
+              onContextMenu={(e) =>
+                menu(e, menus.window(win, win.target.kind === 'component' ? findComponent(win.target.systemId, win.target.componentId) : undefined))
+              }
             >
               {icon}
               <span>{title}</span>

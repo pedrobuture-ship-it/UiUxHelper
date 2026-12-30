@@ -1,5 +1,7 @@
 import { BookOpenRegular, CodeRegular, ColorRegular, RocketRegular } from '@fluentui/react-icons'
+import { useContextMenu } from '../desktop/ContextMenu'
 import { ComponentIcon } from '../desktop/icons'
+import { useMenus } from '../desktop/menus'
 import type { DesignSystem, DocLink } from '../systems/types'
 import type { Target } from '../wm/useWindows'
 
@@ -13,9 +15,11 @@ const docIcons: Record<DocLink['kind'], typeof BookOpenRegular> = {
 export function Explorer({ system, onOpen }: { system: DesignSystem; onOpen: (target: Target) => void }) {
   const docs = system.docs ?? []
   const count = system.components.length + docs.length
+  const menu = useContextMenu()
+  const menus = useMenus()
 
   return (
-    <div className="explorer">
+    <div className="explorer" onContextMenu={(e) => menu(e, menus.explorer(system))}>
       <div className="address">
         Componentes ▸ {system.vendor} ▸ {system.name}
       </div>
@@ -31,6 +35,7 @@ export function Explorer({ system, onOpen }: { system: DesignSystem; onOpen: (ta
                     key={c.id}
                     className="file"
                     title={c.description}
+                    onContextMenu={(e) => menu(e, menus.component(system, c, { kind: 'folder', systemId: system.id }))}
                     onClick={() => onOpen({ kind: 'component', systemId: system.id, componentId: c.id })}
                   >
                     <ComponentIcon glyph={c.icon} />

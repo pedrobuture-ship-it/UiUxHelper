@@ -3,6 +3,8 @@ import { Boundary } from './apps/Boundary'
 import { ComponentViewer } from './apps/ComponentViewer'
 import { Explorer } from './apps/Explorer'
 import { LicensesLink } from './desktop/About'
+import { useContextMenu } from './desktop/ContextMenu'
+import { createMenus, MenusContext } from './desktop/menus'
 import { ComponentIcon, FolderIcon } from './desktop/icons'
 import { Launcher } from './desktop/Launcher'
 import { Panel } from './desktop/Panel'
@@ -37,7 +39,6 @@ export function App() {
   const { windows, split, active, dispatch } = useWindows()
   const [launcherOpen, setLauncherOpen] = useState(false)
   const [help, setHelp] = useState(false)
-  const desktop = useRef<HTMLElement>(null)
   const { preview, bar, flyout, assist, snapping, closeAssist, flyoutEvents } = useSnapping(windows, dispatch)
   const booted = useRef(false)
 
@@ -81,6 +82,9 @@ export function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
+  const menu = useContextMenu()
+  const menus = createMenus({ windows, active, dispatch, snapping, open, help: () => setHelp(true), launcher: () => setLauncherOpen(true) })
+
   useShortcuts({
     active,
     dispatch,
@@ -91,12 +95,17 @@ export function App() {
   })
 
   return (
+    <MenusContext.Provider value={menus}>
     <div className="shell">
-      <main ref={desktop} className="desktop" onPointerDown={() => setLauncherOpen(false)}>
+      <main
+        className="desktop"
+        onPointerDown={() => setLauncherOpen(false)}
+        onContextMenu={(e) => !(e.target as Element).closest('.window, .assist, .flyout, .divider') && menu(e, menus.desktop())}
+      >
         <ul className="desktop-icons">
           {systems.map((system) => (
             <li key={system.id}>
-              <button className="file" onClick={() => open({ kind: 'folder', systemId: system.id })}>
+              <button className="file" onClick={() => open({ kind: 'folder', systemId: system.id })} onContextMenu={(e) => menu(e, menus.folder(system))}>
                 <FolderIcon system={system} />
                 <span>{system.name}</span>
                 <small>{system.vendor}</small>
@@ -126,6 +135,7 @@ export function App() {
               dispatch={dispatch}
               split={split}
               snapping={snapping}
+              onMenu={(e) => menu(e, menus.window(win, target.kind === 'component' ? findComponent(target.systemId, target.componentId) : undefined))}
             >
               {target.kind === 'folder' ? (
                 <Explorer system={systems.find((s) => s.id === target.systemId)!} onOpen={open} />
@@ -166,5 +176,6 @@ export function App() {
         onToggleLauncher={() => setLauncherOpen((o) => !o)}
       />
     </div>
+    </MenusContext.Provider>
   )
 }
