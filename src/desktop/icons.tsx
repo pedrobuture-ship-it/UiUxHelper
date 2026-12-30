@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react'
-import lemure from '../assets/lemure.png'
+import lagarto from '../assets/lagarto.svg'
 import type { DesignSystem } from '../systems/types'
 
 // Ícones próprios, no espírito do Breeze.
@@ -21,4 +21,4 @@ export const ComponentIcon = ({ glyph: Glyph }: { glyph: ComponentType }) => (
   </span>
 )
 
-export const LauncherIcon = () => <img src={lemure} alt="" draggable={false} />
+export const LauncherIcon = () => <img src={lagarto} alt="" draggable={false} />

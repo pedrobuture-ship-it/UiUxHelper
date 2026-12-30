@@ -1,5 +1,5 @@
 import { Avatar, type AvatarProps } from '@fluentui/react-components'
-import lemur from '../../../assets/lemure.png'
+import lagarto from '../../../assets/lagarto.svg'
 import { example, jsx, propTable, raw, str } from '../../code'
 import type { ComponentDoc, Values } from '../../types'
 import { Usage } from '../../usage'
@@ -15,7 +15,7 @@ const toProps = (v: Values): AvatarProps => ({
   color: v.color as AvatarProps['color'],
   size: Number(v.size) as AvatarProps['size'],
   shape: v.shape as AvatarProps['shape'],
-  image: v.image ? { src: lemur } : undefined,
+  image: v.image ? { src: lagarto } : undefined,
   badge: v.presence === 'none' ? undefined : { status: v.presence as 'available' },
   active: v.active ? 'active' : 'unset',
 })

@@ -1,6 +1,6 @@
 import { Button, Card, CardFooter, CardHeader, CardPreview, Text, type CardProps } from '@fluentui/react-components'
 import { useState } from 'react'
-import lemur from '../../../assets/lemure.png'
+import lagarto from '../../../assets/lagarto.svg'
 import { bool, choice, variant } from '../../controls'
 import { example, flag, jsx, line, propTable, raw, str } from '../../code'
 import type { ComponentDoc, Values } from '../../types'
@@ -21,7 +21,7 @@ function Service({ values }: { values: Values }) {
     >
       {values.preview && !horizontal && (
         <CardPreview>
-          <img src={lemur} alt="" style={{ height: 90, objectFit: 'contain' }} />
+          <img src={lagarto} alt="" style={{ height: 90, objectFit: 'contain' }} />
         </CardPreview>
       )}
       <CardHeader header={<Text weight="semibold">Formatação</Text>} description="Pronto em um dia útil" />

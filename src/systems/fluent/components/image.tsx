@@ -1,5 +1,5 @@
 import { Image, type ImageProps } from '@fluentui/react-components'
-import lemur from '../../../assets/lemure.png'
+import lagarto from '../../../assets/lagarto.svg'
 import { example, flag, jsx, propTable, str } from '../../code'
 import type { ComponentDoc, Values } from '../../types'
 import { Usage } from '../../usage'
@@ -33,17 +33,17 @@ const doc: ComponentDoc = {
     },
     { type: 'boolean', key: 'bordered', label: 'Borda', default: true },
     { type: 'boolean', key: 'shadow', label: 'Sombra', default: false, hint: 'Dá destaque. Use pouco, para não poluir.' },
-    { type: 'text', key: 'alt', label: 'Texto alternativo', default: 'Lêmure de olhos laranja', hint: 'Descreva em uma ou duas frases. Não repita o texto da tela.' },
+    { type: 'text', key: 'alt', label: 'Texto alternativo', default: 'Lagarto verde de olhos amarelos', hint: 'Descreva em uma ou duas frases. Não repita o texto da tela.' },
   ],
 
   // Quadro mais largo que a imagem, para o encaixe fazer diferença.
   Preview: ({ values }) => (
     <div style={{ width: 280, height: 180 }}>
-      <Image {...toProps(values)} src={lemur} alt={String(values.alt)} width={280} height={180} />
+      <Image {...toProps(values)} src={lagarto} alt={String(values.alt)} width={280} height={180} />
     </div>
   ),
   Sample: ({ option }) => (
-    <Image src={lemur} alt="" shape={option as ImageProps['shape']} width={48} height={48} bordered />
+    <Image src={lagarto} alt="" shape={option as ImageProps['shape']} width={48} height={48} bordered />
   ),
 
   Usage: () => (
@@ -57,8 +57,8 @@ const doc: ComponentDoc = {
       sections={[
         {
           title: 'Encaixe',
-          good: { caption: 'O recorte mantém a proporção.', node: <Image src={lemur} alt="Lêmure" fit="contain" width={150} height={90} bordered /> },
-          bad: { caption: 'Esticada, a imagem deforma.', node: <Image src={lemur} alt="Lêmure esticado" width={190} height={90} bordered /> },
+          good: { caption: 'O recorte mantém a proporção.', node: <Image src={lagarto} alt="Lagarto" fit="contain" width={150} height={90} bordered /> },
+          bad: { caption: 'Esticada, a imagem deforma.', node: <Image src={lagarto} alt="Lagarto esticado" width={190} height={90} bordered /> },
         },
       ]}
       tips={[
