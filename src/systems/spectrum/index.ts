@@ -1,5 +1,5 @@
 import {
-  AppsRegular, ArrowAutofitWidthRegular, ArrowDownloadRegular, ArrowUploadRegular, ButtonRegular, CalendarAddRegular, CalendarEditRegular, CalendarLtrRegular, CalendarMonthRegular, CalendarWeekNumbersRegular, CheckboxCheckedRegular, ChevronDownRegular, CircleRegular, ClockRegular, ColumnTripleRegular, CursorClickRegular, DismissRegular, FlashRegular, FormRegular, GridRegular, GroupRegular, LineHorizontal3Regular, LinkSquareRegular, MoreHorizontalRegular, NavigationRegular, NumberSymbolRegular, NumberSymbolSquareRegular, OptionsRegular, PanelBottomRegular, RadioButtonRegular, SearchRegular, SquareHintRegular, SquareRegular, TextBoldRegular, TextBulletListSquareSearchRegular, TextBulletListTreeRegular, TextboxMoreRegular, TextboxRegular, ToggleLeftRegular, ToggleRightRegular,
+  AppsRegular, ArrowAutofitWidthRegular, ArrowDownloadRegular, ArrowUploadRegular, ButtonRegular, CalendarAddRegular, CalendarEditRegular, CalendarLtrRegular, CalendarMonthRegular, CalendarWeekNumbersRegular, CheckboxCheckedRegular, ChevronDownRegular, ChevronRightRegular, CircleRegular, ClockRegular, ColumnTripleRegular, CursorClickRegular, DismissRegular, FlashRegular, FormRegular, GridRegular, GroupRegular, LineHorizontal3Regular, LinkRegular, LinkSquareRegular, MoreHorizontalRegular, NavigationRegular, NumberSymbolRegular, NumberSymbolSquareRegular, OptionsRegular, PanelBottomRegular, PanelLeftContractRegular, PanelLeftRegular, RadioButtonRegular, SearchRegular, SquareHintRegular, SquareRegular, TabDesktopRegular, TextBoldRegular, TextBulletListSquareSearchRegular, TextBulletListTreeRegular, TextboxMoreRegular, TextboxRegular, ToggleLeftRegular, ToggleRightRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 // A ordem das camadas do CSS da biblioteca precisa vir antes de qualquer componente.
@@ -9,6 +9,7 @@ const acoes = 'Ações'
 const formularios = 'Formulários'
 const datas = 'Datas e horas'
 const cor = 'Cor'
+const navegacao = 'Navegação'
 
 type Load = ComponentEntry['load']
 const modules = import.meta.glob<Awaited<ReturnType<Load>>>(['./components/*.tsx', './pages/*.tsx'])
@@ -40,7 +41,7 @@ export const spectrum: DesignSystem = {
     { kind: 'start', name: 'Instalação', url: 'https://react-spectrum.adobe.com/getting-started' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/adobe/react-spectrum' },
   ],
-  categories: [acoes, formularios, datas, cor],
+  categories: [acoes, formularios, datas, cor, navegacao],
   loadFrame: () => import('./Frame'),
   components: [
     entry(acoes, 'button', 'Button', CursorClickRegular, 'Ações, com quatro níveis de ênfase e variantes especiais.'),
@@ -83,5 +84,11 @@ export const spectrum: DesignSystem = {
     entry(cor, 'colorfield', 'ColorField', NumberSymbolSquareRegular, 'Cor digitada em hexadecimal.'),
     entry(cor, 'colorswatch', 'ColorSwatch', SquareHintRegular, 'Amostra de uma cor.'),
     entry(cor, 'colorswatchpicker', 'ColorSwatchPicker', AppsRegular, 'Escolha numa paleta pronta.'),
+    entry(navegacao, 'link', 'Link', LinkRegular, 'Leva a outro lugar.'),
+    entry(navegacao, 'breadcrumbs', 'Breadcrumbs', ChevronRightRegular, 'Caminho até a página atual.'),
+    entry(navegacao, 'tabs', 'Tabs', TabDesktopRegular, 'Partes do mesmo assunto.'),
+    entry(navegacao, 'sidenav', 'SideNav', PanelLeftRegular, 'Navegação lateral.'),
+    entry(navegacao, 'sidenavpanel', 'SideNavPanel', PanelLeftContractRegular, 'Lateral que recolhe para ícones.'),
+    entry(navegacao, 'treeview', 'TreeView', TextBulletListTreeRegular, 'Hierarquia que abre e fecha.'),
   ],
 }
