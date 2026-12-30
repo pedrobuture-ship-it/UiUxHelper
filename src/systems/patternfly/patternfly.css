@@ -57,3 +57,5 @@
 /* O Compass é feito para a janela inteira (100dvh e partes fixas): aqui fica preso à caixa. */
 .ptf .ptf-compass { transform: translateZ(0); overflow: hidden; border: 1px dashed var(--colorNeutralStroke1); border-radius: 8px; }
 .ptf .ptf-compass .pf-v6-c-compass { height: 100%; }
+/* Caixa da página de temas: um quadro dentro do quadro, para as classes de tema valerem só nela. */
+.ptf.ptf-theme-demo { min-height: 0; padding: var(--pf-t--global--spacer--md); border: 1px dashed var(--colorNeutralStroke1); border-radius: 8px; }
