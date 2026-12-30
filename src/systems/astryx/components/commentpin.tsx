@@ -13,6 +13,9 @@ const users: CommentUser[] = [
   { id: 'carla', name: 'Carla Souza' },
 ]
 
+// O componente ignora um total de não lidas maior que o de conversas.
+const unread = (v: Values) => Math.min(Number(v.unreadCount), Number(v.threadCount))
+
 const label = (v: Values) => {
   const n = Number(v.people)
   return n === 1 ? 'Abrir comentário de Ana Prado' : `Abrir comentários de Ana Prado e mais ${n - 1}`
@@ -29,7 +32,7 @@ function Demo({ values }: { values: Values }) {
         participants={[first, ...rest]}
         size={values.size as CommentPinProps['size']}
         threadCount={Number(values.threadCount)}
-        unreadCount={Number(values.unreadCount)}
+        unreadCount={unread(values)}
         isDisabled={Boolean(values.isDisabled)}
         isHighlighted={open}
         onClick={() => setOpen(!open)}
@@ -44,7 +47,7 @@ const doc: ComponentDoc = {
     choice('size', 'Tamanho', 'sm', [['sm', 'P'], ['md', 'M'], ['lg', 'G']]),
     choice('people', 'Participantes', '1', [['1', '1'], ['2', '2'], ['3', '3']]),
     range('threadCount', 'Conversas no ponto', 1, [1, 12, 1]),
-    range('unreadCount', 'Não lidas', 0, [0, 5, 1]),
+    range('unreadCount', 'Não lidas', 0, [0, 5, 1], { hint: 'Nunca passa do total de conversas.' }),
     bool('isDisabled', 'Desativado'),
   ],
   Preview: ({ values }) => <Demo values={values} />,
@@ -80,7 +83,7 @@ const doc: ComponentDoc = {
         ),
         str('size', v.size, 'sm'),
         num('threadCount', v.threadCount, 1),
-        num('unreadCount', v.unreadCount, 0),
+        num('unreadCount', unread(v), 0),
         flag('isDisabled', v.isDisabled),
         raw('click', true, "onClick={() => console.log('abrir conversa')}"),
       ]),

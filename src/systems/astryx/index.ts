@@ -80,7 +80,7 @@ export const astryx: DesignSystem = {
     page(visual, 'color', 'Cor', ColorRegular, 'Superfícies, texto e estados.'),
     page(visual, 'typography', 'Tipografia', TextFontSizeRegular, 'A escala e as famílias.'),
     page(visual, 'spacing', 'Espaçamento', RulerRegular, 'Múltiplos de 4.'),
-    page(visual, 'layout', 'Leiaute', PhoneLaptopRegular, 'Molduras e larguras.'),
+    page(visual, 'layout-pattern', 'Leiaute', PhoneLaptopRegular, 'Molduras e larguras.'),
     page(visual, 'shapes', 'Formas', ShapeUnionRegular, 'Os raios dos cantos.'),
     page(visual, 'elevation', 'Elevação', LayerDiagonalRegular, 'Três níveis de sombra.'),
     page(visual, 'iconography', 'Iconografia', EmojiRegular, 'Nomes e tamanhos.'),

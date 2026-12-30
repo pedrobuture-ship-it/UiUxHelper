@@ -12,7 +12,7 @@ export const similarGroups: string[] = [
   'fluent/start-develop carbon/start-develop primer/start-develop baseweb/start-develop govbr/start-develop astryx/start-develop',
   'fluent/color carbon/color primer/color baseweb/colors govbr/color astryx/color',
   'fluent/typography carbon/typography primer/typography baseweb/type-scale govbr/typography astryx/typography',
-  'fluent/layout carbon/2x-grid primer/layout primer/responsive baseweb/breakpoints govbr/layout astryx/layout',
+  'fluent/layout carbon/2x-grid primer/layout primer/responsive baseweb/breakpoints govbr/layout astryx/layout-pattern',
   'fluent/layout carbon/spacing primer/spacing baseweb/sizing govbr/spacing astryx/spacing',
   'fluent/elevation carbon/layers baseweb/shapes govbr/elevation astryx/elevation',
   'fluent/shapes baseweb/shapes govbr/shapes astryx/shapes',

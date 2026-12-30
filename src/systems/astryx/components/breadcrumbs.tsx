@@ -12,7 +12,7 @@ const doc: ComponentDoc = {
     choice('variant', 'Estilo', 'default', [['default', 'Padrão'], ['supporting', 'Discreto', 'Menor, para telas densas.']]),
     choice('separator', 'Separador', '/', [['/', 'Barra'], ['·', 'Ponto'], ['—', 'Traço']]),
     bool('startIcon', 'Ícone no início'),
-    bool('menu', 'Menu num nível', false, { hint: 'Para trocar entre irmãos sem voltar.' }),
+    bool('menu', 'Menu num nível', false, { hint: 'Para trocar entre irmãos sem voltar. O nível com menu deixa de ser link.' }),
   ],
   Preview: ({ values }) => (
     <NoNavigation>
@@ -20,9 +20,11 @@ const doc: ComponentDoc = {
         <BreadcrumbItem href="#" startIcon={values.startIcon ? <House size={14} /> : undefined}>
           Início
         </BreadcrumbItem>
-        <BreadcrumbItem href="#" menu={values.menu ? [{ label: 'Relatórios' }, { label: 'Pedidos' }, { label: 'Clientes' }] : undefined}>
-          Relatórios
-        </BreadcrumbItem>
+        {values.menu ? (
+          <BreadcrumbItem menu={[{ label: 'Relatórios' }, { label: 'Pedidos' }, { label: 'Clientes' }]}>Relatórios</BreadcrumbItem>
+        ) : (
+          <BreadcrumbItem href="#">Relatórios</BreadcrumbItem>
+        )}
         <BreadcrumbItem isCurrent>Vendas de março</BreadcrumbItem>
       </Breadcrumbs>
     </NoNavigation>
@@ -66,7 +68,7 @@ const doc: ComponentDoc = {
         [str('variant', v.variant, 'default'), str('separator', v.separator, '/'), line('label="Trilha"')],
         [
           line(v.startIcon ? '<BreadcrumbItem href="/" startIcon={<House size={14} />}>Início</BreadcrumbItem>' : '<BreadcrumbItem href="/">Início</BreadcrumbItem>', 'startIcon'),
-          line(v.menu ? '<BreadcrumbItem href="/relatorios" menu={[{ label: \'Pedidos\' }, { label: \'Clientes\' }]}>Relatórios</BreadcrumbItem>' : '<BreadcrumbItem href="/relatorios">Relatórios</BreadcrumbItem>', 'menu'),
+          line(v.menu ? '<BreadcrumbItem menu={[{ label: \'Relatórios\' }, { label: \'Pedidos\' }, { label: \'Clientes\' }]}>Relatórios</BreadcrumbItem>' : '<BreadcrumbItem href="/relatorios">Relatórios</BreadcrumbItem>', 'menu'),
           line('<BreadcrumbItem isCurrent>Vendas de março</BreadcrumbItem>'),
         ],
       ),
