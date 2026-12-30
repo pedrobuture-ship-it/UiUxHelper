@@ -32,8 +32,8 @@ const doc: ComponentDoc = {
       sections={[
         {
           title: 'Quantidade',
-          good: { caption: 'Número curto, com teto.', node: <NotificationCircle content="9+"><Button kind={KIND.secondary}>Avisos</Button></NotificationCircle> },
-          bad: { caption: 'Número enorme estoura o círculo.', node: <NotificationCircle content="1287"><Button kind={KIND.secondary}>Avisos</Button></NotificationCircle> },
+          good: { caption: 'Número curto, com teto.', node: <div className="row"><NotificationCircle content="9+"><Button kind={KIND.secondary}>Avisos</Button></NotificationCircle></div> },
+          bad: { caption: 'Número enorme estoura o círculo.', node: <div className="row"><NotificationCircle content="1287"><Button kind={KIND.secondary}>Avisos</Button></NotificationCircle></div> },
         },
       ]}
       tips={['Leve a contagem também para o nome acessível do botão.']}

@@ -51,8 +51,8 @@ const doc: ComponentDoc = {
         },
         {
           title: 'Texto',
-          good: { caption: 'Verbo e objeto.', node: <Button kind={KIND.dangerPrimary}>Excluir endereço</Button> },
-          bad: { caption: 'Não diz o que será feito.', node: <Button kind={KIND.dangerPrimary}>Sim</Button> },
+          good: { caption: 'Verbo e objeto.', node: <div className="row"><Button kind={KIND.dangerPrimary}>Excluir endereço</Button></div> },
+          bad: { caption: 'Não diz o que será feito.', node: <div className="row"><Button kind={KIND.dangerPrimary}>Sim</Button></div> },
         },
       ]}
       tips={['Use isLoading enquanto a ação roda, para não haver dois cliques.', 'Botão só com ícone usa shape square ou circle e precisa de aria-label.']}

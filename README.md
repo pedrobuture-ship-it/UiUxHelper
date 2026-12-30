@@ -51,6 +51,17 @@ Cada `Frame` e componente é carregado sob demanda, então uma empresa nova não
 - Componentes obsoletos (`@primer/react/deprecated`) e utilitários internos ficaram de fora.
 - Os logotipos do GitHub presentes nos Octicons não são exibidos: são marcas registradas.
 
+## Particularidades do Base Web
+
+- O estilo é gerado pelo Styletron com o prefixo `bw-`, então não vaza para o resto do site.
+- A versão 18.2 foi feita para o React 18. No React 19, o campo com máscara quebra (o Datepicker usa `overrides` para trocá-lo por `Input`) e o `Card` precisa receber `overrides` e `hasThumbnail`. Ao atualizar o `baseui`, confira se ainda é preciso.
+- `baseui/locale` chega ao Vite como módulo CommonJS inteiro; `pages/internationalization.tsx` mostra como pegar o `default`.
+- O `baseui` depende do `mapbox-gl` 1, com licença BSD-3-Clause; `licencas.ts` registra essa conferência.
+- A fonte Uber Move é da empresa e não está incluída: o texto usa a fonte do sistema.
+- Versões antigas de componentes (`tabs`, `table`, `table-grid`, `checkbox`, `radio`) e utilitários internos ficaram de fora.
+
+Um erro em um componente fica só na janela dele (`src/apps/Boundary.tsx`).
+
 ## Licença e marcas
 
 O projeto é MIT (`LICENSE`). `NOTICE.md` traz o aviso de não afiliação e as bibliotecas exibidas; `licencas.ts` gera `dist/licencas.txt` com o texto de cada licença em todo build.

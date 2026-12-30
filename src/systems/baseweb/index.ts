@@ -1,8 +1,26 @@
 import {
-  AddSubtractCircleRegular, AlertRegular, ArrowRightRegular, ArrowUndoRegular, ArrowUploadRegular, BookOpenRegular, CalendarLtrRegular, ChatRegular, CheckboxCheckedRegular, ChevronDownRegular, ChevronDownUpRegular, ChevronRightRegular, ClockRegular, ColumnTripleRegular, CommentRegular, ContentViewRegular, CursorClickRegular, DataBarHorizontalRegular, DatabaseRegular, EmojiSparkleRegular, FlagRegular, FormRegular, GlobeClockRegular, GridRegular, ImageRegular, InfoRegular, LayoutColumnThreeRegular, LineHorizontal1Regular, LinkRegular, ListRegular, LocationRegular, MegaphoneRegular, MoreHorizontalRegular, NavigationRegular, OptionsRegular, PanelBottomExpandRegular, PanelBottomRegular, PanelLeftRegular, PanelRightRegular, PasswordRegular, PaymentRegular, PersonCircleRegular, PhonePageHeaderRegular, PhoneRegular, PresenceAvailableRegular, RadioButtonRegular, ReOrderDotsVerticalRegular, ShapesRegular, SpinnerIosRegular, SquareRegular, StarRegular, StepsRegular, TabDesktopRegular, TableRegular, TableSimpleRegular, TagMultipleRegular, TagRegular, TextBulletListRegular, TextBulletListSquareSearchRegular, TextBulletListTreeRegular, TextFontRegular, TextHeader1Regular, TextboxMoreRegular, TextboxRegular, TimerRegular, ToggleRightRegular, TooltipQuoteRegular, WifiWarningRegular, WindowHeaderHorizontalRegular, WindowRegular,
+  AccessibilityRegular, AddSubtractCircleRegular, AlertRegular, ArrowRightRegular, ArrowUndoRegular,
+  ArrowUploadRegular, BookOpenRegular, BracesRegular, CalendarLtrRegular, ChatRegular, CheckboxCheckedRegular,
+  ChevronDownRegular, ChevronDownUpRegular, ChevronRightRegular, ClipboardTextEditRegular, ClockRegular, CodeRegular,
+  ColorRegular, ColumnTripleRegular, CommentRegular, CompassNorthwestRegular, ContentViewRegular, CursorClickRegular,
+  DataBarHorizontalRegular, DatabaseRegular, DesignIdeasRegular, EmojiSparkleRegular, FlagRegular, FormRegular,
+  GlobeClockRegular, GridRegular, HourglassRegular, IconsRegular, ImageRegular, InfoRegular, LayoutColumnThreeRegular,
+  LineHorizontal1Regular, LinkRegular, ListRegular, LocalLanguageRegular, LocationRegular, MegaphoneLoudRegular,
+  MegaphoneRegular, MoreHorizontalRegular, NavigationRegular, OptionsRegular, PanelBottomExpandRegular,
+  PanelBottomRegular, PanelLeftRegular, PanelRightRegular, PasswordRegular, PaymentRegular, PersonCircleRegular,
+  PhoneLaptopRegular, PhonePageHeaderRegular, PhoneRegular, PlayCircleRegular, PresenceAvailableRegular,
+  RadioButtonRegular, ReOrderDotsVerticalRegular, RulerRegular, ShapesRegular, SpinnerIosRegular, SquareRegular,
+  SquareShadowRegular, StarRegular, StepsRegular, TabDesktopRegular, TableRegular, TableSimpleRegular,
+  TagMultipleRegular, TagRegular, TextBulletListRegular, TextBulletListSquareSearchRegular, TextBulletListTreeRegular,
+  TextDirectionHorizontalRightRegular, TextFontRegular, TextFontSizeRegular, TextHeader1Regular, TextboxMoreRegular,
+  TextboxRegular, TimerRegular, ToggleRightRegular, TooltipQuoteRegular, WifiWarningRegular,
+  WindowHeaderHorizontalRegular, WindowRegular, WrenchRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
+const base = 'Fundamentos · Base'
+const visual = 'Fundamentos · Visual'
+const experience = 'Fundamentos · Conteúdo e experiência'
 const basics = 'Básicos'
 const forms = 'Formulários'
 const navigation = 'Navegação'
@@ -10,16 +28,18 @@ const content = 'Conteúdo e layout'
 const overlays = 'Sobreposição e avisos'
 
 type Load = ComponentEntry['load']
-const modules = import.meta.glob<Awaited<ReturnType<Load>>>('./components/*.tsx')
+const modules = import.meta.glob<Awaited<ReturnType<Load>>>(['./components/*.tsx', './pages/*.tsx'])
 
-const entry = (category: string, id: string, name: string, icon: ComponentEntry['icon'], description: string): ComponentEntry => ({
+const load = (folder: 'components' | 'pages') => (category: string, id: string, name: string, icon: ComponentEntry['icon'], description: string): ComponentEntry => ({
   category,
   id,
   name,
   icon,
   description,
-  load: modules[`./components/${id}.tsx`],
+  load: modules[`./${folder}/${id}.tsx`],
 })
+const entry = load('components')
+const page = load('pages')
 
 export const baseweb: DesignSystem = {
   id: 'baseweb',
@@ -37,9 +57,27 @@ export const baseweb: DesignSystem = {
     { kind: 'start', name: 'Instalação', url: 'https://baseweb.design/getting-started/setup/' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/uber/baseweb' },
   ],
-  categories: [basics, forms, navigation, content, overlays],
+  categories: [base, visual, experience, basics, forms, navigation, content, overlays],
   loadFrame: () => import('./Frame'),
   components: [
+    page(base, 'principles', 'Princípios', CompassNorthwestRegular, 'O que guia o Base Web.'),
+    page(base, 'theming', 'Tema e tokens', BracesRegular, 'O objeto que muda tudo.'),
+    page(base, 'overrides', 'Overrides', WrenchRegular, 'Ajustar as peças de um componente.'),
+    page(base, 'accessibility', 'Acessibilidade', AccessibilityRegular, 'O que vem pronto e o que é com você.'),
+    page(base, 'start-design', 'Começar: design', DesignIdeasRegular, 'A galeria no Figma.'),
+    page(base, 'start-develop', 'Começar: código', CodeRegular, 'Instalar e usar em React.'),
+    page(visual, 'colors', 'Cor', ColorRegular, 'Três camadas de tokens.'),
+    page(visual, 'type-scale', 'Tipografia', TextFontSizeRegular, 'Famílias e tamanhos.'),
+    page(visual, 'sizing', 'Espaços e tamanhos', RulerRegular, 'A escala do tema.'),
+    page(visual, 'breakpoints', 'Grade e telas', PhoneLaptopRegular, 'Colunas por largura.'),
+    page(visual, 'shapes', 'Cantos, bordas e sombras', SquareShadowRegular, 'Separar superfícies.'),
+    page(visual, 'icon-guide', 'Iconografia', IconsRegular, 'Usar e trocar os ícones.'),
+    page(visual, 'motion', 'Movimento', PlayCircleRegular, 'Durações e curvas.'),
+    page(visual, 'rtl', 'Direita para esquerda', TextDirectionHorizontalRightRegular, 'Espelhar a tela.'),
+    page(experience, 'forms-pattern', 'Formulários', ClipboardTextEditRegular, 'Rótulo, erro e envio.'),
+    page(experience, 'loading-pattern', 'Espera', HourglassRegular, 'Qual indicador usar.'),
+    page(experience, 'feedback', 'Avisos', MegaphoneLoudRegular, 'Qual aviso usar.'),
+    page(experience, 'internationalization', 'Outros idiomas', LocalLanguageRegular, 'Traduzir textos e datas.'),
     entry(basics, 'button', 'Button', CursorClickRegular, 'Dispara uma ação.'),
     entry(basics, 'button-group', 'Button group', MoreHorizontalRegular, 'Ações ou opções lado a lado.'),
     entry(basics, 'button-dock', 'Button dock', PanelBottomRegular, 'Ações finais da tela.'),

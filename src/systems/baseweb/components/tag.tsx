@@ -42,8 +42,8 @@ const doc: ComponentDoc = {
       sections={[
         {
           title: 'Cor com texto',
-          good: { caption: 'A palavra diz o estado.', node: <Tag kind="red" closeable={false}>Cancelada</Tag> },
-          bad: { caption: 'Só a cor não informa.', node: <Tag kind="red" closeable={false}>Viagem</Tag> },
+          good: { caption: 'A palavra diz o estado.', node: <div className="row"><Tag kind="red" closeable={false}>Cancelada</Tag></div> },
+          bad: { caption: 'Só a cor não informa.', node: <div className="row"><Tag kind="red" closeable={false}>Viagem</Tag></div> },
         },
       ]}
     />
