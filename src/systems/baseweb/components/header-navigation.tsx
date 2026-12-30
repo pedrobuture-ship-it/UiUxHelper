@@ -65,7 +65,7 @@ const doc: ComponentDoc = {
     }),
   props: propTable<{ $align?: string; children?: string }>()([
     { name: 'children', type: 'nó', default: '—', description: 'As listas do cabeçalho.' },
-    { name: '$align', type: 'ALIGN', default: "'left'", description: 'Em StyledNavigationList: lado da lista.' },
+    { name: '$align', type: 'ALIGN', default: '—', description: 'Em StyledNavigationList: lado da lista.' },
   ]),
 }
 export default doc

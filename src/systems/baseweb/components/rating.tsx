@@ -34,8 +34,8 @@ const doc: ComponentDoc = {
   props: propTable<StarRatingProps>()([
     { name: 'value', type: 'number', default: '—', description: 'Nota.' },
     { name: 'onChange', type: '({ value }) => void', default: '—', description: 'Mudança.' },
-    { name: 'numItems', type: 'number', default: 'obrigatório', description: 'Quantas estrelas.' },
-    { name: 'size', type: 'number', default: '—', description: 'Lado de cada item.' },
+    { name: 'numItems', type: 'number', default: '5', description: 'Quantas estrelas.' },
+    { name: 'size', type: 'number', default: '22 nas estrelas', description: 'Lado de cada item.' },
     { name: 'readOnly', type: 'boolean', default: 'false', description: 'Só mostra.' },
   ]),
 }

@@ -54,7 +54,7 @@ const doc: ComponentDoc = {
   props: propTable<SegmentedControlProps>()([
     { name: 'activeKey', type: 'Key', default: "'0'", description: 'Segmento marcado.' },
     { name: 'onChange', type: '({ activeKey }) => void', default: '—', description: 'Troca.' },
-    { name: 'fill', type: "'fixed' | 'intrinsic'", default: '—', description: 'Largura dos segmentos.' },
+    { name: 'fill', type: "'fixed' | 'intrinsic'", default: "'intrinsic'", description: 'Largura dos segmentos.' },
     { name: 'width', type: 'string', default: '—', description: 'Largura do conjunto.' },
     { name: 'height', type: 'string', default: '—', description: 'Altura do conjunto.' },
     { name: 'disabled', type: 'boolean', default: 'false', description: 'Desativa.' },

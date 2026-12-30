@@ -57,7 +57,7 @@ const doc: ComponentDoc = {
     { name: 'buttonLabel', type: 'nó', default: '—', description: 'Texto da ação.' },
     { name: 'buttonKind', type: "'secondary' | 'tertiary'", default: "'secondary'", description: 'Aparência da ação.' },
     { name: 'image', type: '{ src, layout, ariaLabel }', default: '—', description: 'Imagem no topo ou ao lado.' },
-    { name: 'backgroundColor', type: 'string', default: '—', description: 'Cor de fundo.' },
+    { name: 'backgroundColor', type: 'string', default: 'branco', description: 'Cor de fundo.' },
     { name: 'backgroundColorType', type: "'light' | 'dark'", default: '—', description: 'Diz se o fundo é claro ou escuro.' },
     { name: 'onDismiss', type: '(evento) => void', default: '—', description: 'Mostra o botão de fechar.' },
   ]),

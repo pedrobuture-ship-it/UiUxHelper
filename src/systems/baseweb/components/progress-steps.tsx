@@ -46,7 +46,7 @@ const doc: ComponentDoc = {
     })
   },
   props: propTable<ProgressStepsProps>()([
-    { name: 'current', type: 'number', default: '0', description: 'Índice da etapa atual.' },
+    { name: 'current', type: 'number', default: '0; no React 19, informe sempre', description: 'Índice da etapa atual.' },
     { name: 'orientation', type: "'vertical' | 'horizontal'", default: "'vertical'", description: 'Direção.' },
     { name: 'alwaysShowDescription', type: 'boolean', default: 'false', description: 'Mantém o texto das etapas concluídas.' },
     { name: 'children', type: 'Step[] ou NumberedStep[]', default: '—', description: 'As etapas, com title e texto.' },

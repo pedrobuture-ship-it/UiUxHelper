@@ -55,7 +55,7 @@ const doc: ComponentDoc = {
   },
   props: propTable<BadgeProps>()([
     { name: 'content', type: 'nó', default: 'obrigatório', description: 'Texto ou número. HintDot não tem.' },
-    { name: 'color', type: 'COLOR', default: "'accent'", description: 'Significado.' },
+    { name: 'color', type: 'COLOR', default: '—', description: 'Significado.' },
     { name: 'placement', type: 'PLACEMENT', default: "'topRight'", description: 'Onde fica em relação ao filho.' },
     { name: 'hidden', type: 'boolean', default: 'false', description: 'Some sem mexer no layout.' },
     { name: 'children', type: 'nó', default: '—', description: 'O item marcado.' },

@@ -1,5 +1,5 @@
 import {
-  AddSubtractCircleRegular, ArrowRightRegular, ArrowUploadRegular, BookOpenRegular, CalendarLtrRegular, CheckboxCheckedRegular, ChevronDownRegular, ChevronDownUpRegular, ChevronRightRegular, ClockRegular, ColumnTripleRegular, ContentViewRegular, CursorClickRegular, DatabaseRegular, EmojiSparkleRegular, FormRegular, GlobeClockRegular, GridRegular, ImageRegular, LayoutColumnThreeRegular, LineHorizontal1Regular, LinkRegular, ListRegular, LocationRegular, MegaphoneRegular, MoreHorizontalRegular, NavigationRegular, OptionsRegular, PanelBottomRegular, PanelLeftRegular, PasswordRegular, PaymentRegular, PersonCircleRegular, PhonePageHeaderRegular, PhoneRegular, PresenceAvailableRegular, RadioButtonRegular, ReOrderDotsVerticalRegular, SquareRegular, StarRegular, StepsRegular, TabDesktopRegular, TableRegular, TableSimpleRegular, TagMultipleRegular, TagRegular, TextBulletListRegular, TextBulletListSquareSearchRegular, TextBulletListTreeRegular, TextFontRegular, TextHeader1Regular, TextboxMoreRegular, TextboxRegular, TimerRegular, ToggleRightRegular, WindowHeaderHorizontalRegular,
+  AddSubtractCircleRegular, AlertRegular, ArrowRightRegular, ArrowUndoRegular, ArrowUploadRegular, BookOpenRegular, CalendarLtrRegular, ChatRegular, CheckboxCheckedRegular, ChevronDownRegular, ChevronDownUpRegular, ChevronRightRegular, ClockRegular, ColumnTripleRegular, CommentRegular, ContentViewRegular, CursorClickRegular, DataBarHorizontalRegular, DatabaseRegular, EmojiSparkleRegular, FlagRegular, FormRegular, GlobeClockRegular, GridRegular, ImageRegular, InfoRegular, LayoutColumnThreeRegular, LineHorizontal1Regular, LinkRegular, ListRegular, LocationRegular, MegaphoneRegular, MoreHorizontalRegular, NavigationRegular, OptionsRegular, PanelBottomExpandRegular, PanelBottomRegular, PanelLeftRegular, PanelRightRegular, PasswordRegular, PaymentRegular, PersonCircleRegular, PhonePageHeaderRegular, PhoneRegular, PresenceAvailableRegular, RadioButtonRegular, ReOrderDotsVerticalRegular, ShapesRegular, SpinnerIosRegular, SquareRegular, StarRegular, StepsRegular, TabDesktopRegular, TableRegular, TableSimpleRegular, TagMultipleRegular, TagRegular, TextBulletListRegular, TextBulletListSquareSearchRegular, TextBulletListTreeRegular, TextFontRegular, TextHeader1Regular, TextboxMoreRegular, TextboxRegular, TimerRegular, ToggleRightRegular, TooltipQuoteRegular, WifiWarningRegular, WindowHeaderHorizontalRegular, WindowRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
@@ -7,6 +7,7 @@ const basics = 'Básicos'
 const forms = 'Formulários'
 const navigation = 'Navegação'
 const content = 'Conteúdo e layout'
+const overlays = 'Sobreposição e avisos'
 
 type Load = ComponentEntry['load']
 const modules = import.meta.glob<Awaited<ReturnType<Load>>>('./components/*.tsx')
@@ -36,7 +37,7 @@ export const baseweb: DesignSystem = {
     { kind: 'start', name: 'Instalação', url: 'https://baseweb.design/getting-started/setup/' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/uber/baseweb' },
   ],
-  categories: [basics, forms, navigation, content],
+  categories: [basics, forms, navigation, content, overlays],
   loadFrame: () => import('./Frame'),
   components: [
     entry(basics, 'button', 'Button', CursorClickRegular, 'Dispara uma ação.'),
@@ -97,5 +98,19 @@ export const baseweb: DesignSystem = {
     entry(content, 'flex-grid', 'Flex grid', GridRegular, 'Grade de itens iguais.'),
     entry(content, 'layout-grid', 'Layout grid', LayoutColumnThreeRegular, 'A grade da página.'),
     entry(content, 'aspect-ratio-box', 'Aspect ratio box', ImageRegular, 'Reserva a proporção.'),
+    entry(overlays, 'modal', 'Modal', WindowRegular, 'Interrompe para uma decisão.'),
+    entry(overlays, 'dialog', 'Dialog', ChatRegular, 'Diálogo pronto, com imagem e ações.'),
+    entry(overlays, 'drawer', 'Drawer', PanelRightRegular, 'Painel que entra pelo lado.'),
+    entry(overlays, 'sheet', 'Sheet', PanelBottomExpandRegular, 'Folha na base do celular.'),
+    entry(overlays, 'popover', 'Popover', CommentRegular, 'Balão com conteúdo.'),
+    entry(overlays, 'tooltip', 'Tooltip', TooltipQuoteRegular, 'Dica curta de texto.'),
+    entry(overlays, 'toast', 'Toast', AlertRegular, 'Aviso breve que some.'),
+    entry(overlays, 'snackbar', 'Snackbar', ArrowUndoRegular, 'Aviso com uma ação.'),
+    entry(overlays, 'notification', 'Notification', InfoRegular, 'Aviso que fica na página.'),
+    entry(overlays, 'banner', 'Banner', FlagRegular, 'Mensagem em destaque.'),
+    entry(overlays, 'system-banner', 'System banner', WifiWarningRegular, 'Aviso para o app inteiro.'),
+    entry(overlays, 'spinner', 'Spinner', SpinnerIosRegular, 'Espera sem previsão.'),
+    entry(overlays, 'progress-bar', 'Progress bar', DataBarHorizontalRegular, 'Quanto falta.'),
+    entry(overlays, 'skeleton', 'Skeleton', ShapesRegular, 'A forma antes do conteúdo.'),
   ],
 }
