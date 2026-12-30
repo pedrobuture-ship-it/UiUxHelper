@@ -18,6 +18,7 @@ import {
   SearchSquareRegular, WindowNewRegular, PanelRightRegular, ContactCardRegular, FullScreenMaximizeRegular,
   LayerRegular, TooltipQuoteRegular, AlertRegular, CommentRegular, ChatMultipleRegular, ChatRegular, ComposeRegular,
   WrenchRegular, MicRegular, PaintBrushRegular, LocalLanguageRegular, EyeOffRegular,
+  CompassNorthwestRegular, BracesRegular, ColorBackgroundRegular, AccessibilityRegular, GlobeRegular, DesignIdeasRegular, DeveloperBoardRegular, BotRegular, ColorRegular, TextFontSizeRegular, RulerRegular, PhoneLaptopRegular, ShapeUnionRegular, LayerDiagonalRegular, EmojiRegular, PlayCircleRegular, DrawImageRegular, TextGrammarCheckmarkRegular, ClipboardTextEditRegular, MapRegular, DocumentRegular, HourglassRegular, MegaphoneLoudRegular, TextLineSpacingRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
@@ -47,6 +48,7 @@ const load = (folder: 'components' | 'pages') => (category: string, id: string, 
   load: modules[`./${folder}/${id}.tsx`],
 })
 const entry = load('components')
+const page = load('pages')
 
 export const astryx: DesignSystem = {
   id: 'astryx',
@@ -67,6 +69,31 @@ export const astryx: DesignSystem = {
   categories: [base, visual, experience, actions, forms, navigation, content, layout, data, status, overlays, chat, utilities],
   loadFrame: () => import('./Frame'),
   components: [
+    page(base, 'principles', 'Princípios', CompassNorthwestRegular, 'As ideias que guiam o sistema.'),
+    page(base, 'tokens', 'Tokens', BracesRegular, 'Variáveis, claro e escuro.'),
+    page(base, 'themes', 'Temas', ColorBackgroundRegular, 'Os sete prontos e como criar.'),
+    page(base, 'accessibility', 'Acessibilidade', AccessibilityRegular, 'O que vem pronto e o que fica com você.'),
+    page(base, 'internationalization', 'Internacionalização', GlobeRegular, 'Português e direita para a esquerda.'),
+    page(base, 'start-design', 'Começar: design', DesignIdeasRegular, 'Por onde começar a desenhar.'),
+    page(base, 'start-develop', 'Começar: código', DeveloperBoardRegular, 'Instalar e usar em React.'),
+    page(base, 'ai', 'IA e CLI', BotRegular, 'A ferramenta de linha de comando.'),
+    page(visual, 'color', 'Cor', ColorRegular, 'Superfícies, texto e estados.'),
+    page(visual, 'typography', 'Tipografia', TextFontSizeRegular, 'A escala e as famílias.'),
+    page(visual, 'spacing', 'Espaçamento', RulerRegular, 'Múltiplos de 4.'),
+    page(visual, 'layout', 'Leiaute', PhoneLaptopRegular, 'Molduras e larguras.'),
+    page(visual, 'shapes', 'Formas', ShapeUnionRegular, 'Os raios dos cantos.'),
+    page(visual, 'elevation', 'Elevação', LayerDiagonalRegular, 'Três níveis de sombra.'),
+    page(visual, 'iconography', 'Iconografia', EmojiRegular, 'Nomes e tamanhos.'),
+    page(visual, 'motion', 'Movimento', PlayCircleRegular, 'Durações e curvas.'),
+    page(visual, 'states', 'Estados', CursorClickRegular, 'Da pessoa e do sistema.'),
+    page(visual, 'illustration', 'Ilustração', DrawImageRegular, 'Onde e que tamanho.'),
+    page(experience, 'content', 'Textos da interface', TextGrammarCheckmarkRegular, 'O que escrever em cada lugar.'),
+    page(experience, 'forms-pattern', 'Formulários', ClipboardTextEditRegular, 'Arranjo, erro e envio.'),
+    page(experience, 'navigation-pattern', 'Navegação', MapRegular, 'Lateral, topo, trilha e abas.'),
+    page(experience, 'emptystates', 'Telas vazias', DocumentRegular, 'Quando não há o que mostrar.'),
+    page(experience, 'loading-pattern', 'Espera', HourglassRegular, 'Qual indicador usar.'),
+    page(experience, 'notifications', 'Avisos', MegaphoneLoudRegular, 'Qual aviso usar.'),
+    page(experience, 'density', 'Densidade', TextLineSpacingRegular, 'Mais ou menos respiro.'),
     entry(actions, 'button', 'Button', CursorClickRegular, 'Ações, em quatro níveis de ênfase.'),
     entry(actions, 'iconbutton', 'Icon button', CircleSmallRegular, 'Botão só com ícone.'),
     entry(actions, 'buttongroup', 'Button group', MoreCircleRegular, 'Ações parentes numa peça.'),

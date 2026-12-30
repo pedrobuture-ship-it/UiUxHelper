@@ -41,10 +41,15 @@
   text-align: revert-layer;
   vertical-align: revert-layer;
 }
+/* O reset da biblioteca tira marcadores e sublinhado; no texto das abas e páginas eles voltam. */
+.ax :is(.usage, .page) ul:not([class]) { list-style: disc; }
+.ax :is(.usage, .page) a:not([class]) { color: var(--color-text-info); text-decoration: underline; }
 .ax .usage.page code:not([class]) { font-family: var(--font-family-code); }
 
 /* Caixa que serve de "tela" para o que no site real ocupa a página: navegação, leiaute, conversa. */
 .ax-box { position: relative; contain: layout; overflow: auto; width: 100%; flex: none; border: 1px solid var(--color-border-emphasized); border-radius: var(--radius-container); background: var(--color-background-surface); }
+/* A grade de amostras desenha o primeiro span como quadro de cor; na de ícones ele é o ícone. */
+.ax .ax-icon > span { height: auto; border: 0; align-self: flex-start; }
 .ax-wide { width: min(460px, 100%); }
 .ax-narrow { width: min(320px, 100%); }
 .ax-demo { display: grid; place-items: center; min-height: 72px; padding: var(--spacing-3); border-radius: var(--radius-element); background: var(--color-background-blue); color: var(--color-text-blue); font-weight: var(--font-weight-medium); }
