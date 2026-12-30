@@ -20,6 +20,9 @@ A licença MIT deste projeto (arquivo `LICENSE`) cobre o código e os textos daq
 | Paletas de código do Astryx: One Dark Pro, Dracula, Monokai, Nord, Tokyo Night, Catppuccin e GitHub | Autores de cada tema | MIT |
 | Primer React, Primitives e Octicons | GitHub | MIT |
 | Carbon | IBM | Apache-2.0 |
+| Cloudscape (components, chat, code view, board, collection hooks, design tokens e global styles), Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved. | Amazon (AWS) | Apache-2.0 |
+| Open Sans (fonte que vem no global styles do Cloudscape) | The Open Sans Authors | Apache-2.0 |
+| Ace (editor do Code editor e do Code view) | Ajax.org | BSD-3-Clause |
 | Base Web e Styletron | Uber | MIT |
 | Padrão Digital de Governo (core e componentes React) | SERPRO e Dataprev | MIT |
 | Font Awesome Free 5 (ícones do GOV.BR) | Fonticons | Ícones CC BY 4.0, fontes OFL-1.1, código MIT |

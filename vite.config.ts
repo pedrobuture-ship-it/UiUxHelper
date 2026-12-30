@@ -74,13 +74,33 @@ const scopeAstryx: Plugin = {
   },
 }
 
+/**
+ * O CSS dos componentes do Cloudscape usa classes próprias; só o global-styles (normalize e fonte) vale para a
+ * página toda. Aqui os seletores dele passam a valer apenas dentro do quadro .cs, sem ganhar especificidade.
+ */
+const scopeCloudscape: Plugin = {
+  postcssPlugin: 'escopo-cloudscape',
+  Once(root) {
+    if (!/@cloudscape-design[\\/]global-styles[\\/]index\.css$/.test(root.source?.input.file ?? '')) return
+    root.walkRules((rule) => {
+      const parent = rule.parent as { type?: string; name?: string } | undefined
+      if (parent?.type === 'atrule' && parent.name?.endsWith('keyframes')) return
+      rule.selectors = rule.selectors.map((s) => {
+        if (s.includes('.awsui-')) return s
+        const rest = s.replace(/^(?:html|body)(?![\w-])/, '')
+        return rest === s ? `:where(.cs) ${s}` : `:where(.cs)${rest}`
+      })
+    })
+  },
+}
+
 export default defineConfig({
   plugins: [react(), licencas()],
   // No `npm run dev`, prepara de uma vez as bibliotecas de todos os componentes. Descobrindo uma só ao abrir
   // a janela, o Vite recarrega a página no meio (acontecia no “Comparar com”).
   optimizeDeps: { entries: ['index.html', 'src/**/*.{ts,tsx}'] },
   css: {
-    postcss: { plugins: [scopeRoot, scopeGovbr, scopeAstryx] },
+    postcss: { plugins: [scopeRoot, scopeGovbr, scopeAstryx, scopeCloudscape] },
     preprocessorOptions: { scss: { quietDeps: true } },
   },
 })
