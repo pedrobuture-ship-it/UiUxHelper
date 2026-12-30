@@ -1,6 +1,9 @@
 import {
+  AccessibilityRegular,
   AlertRegular,
   AppsListRegular,
+  ArrowSwapRegular,
+  BracesRegular,
   ButtonRegular,
   CardUiRegular,
   CaretDownRegular,
@@ -8,15 +11,20 @@ import {
   CheckboxCheckedRegular,
   ChevronDoubleRightRegular,
   ChevronDownRegular,
+  CodeRegular,
   ColorBackgroundRegular,
   ColorFillRegular,
   ColorRegular,
   CommentRegular,
+  CompassNorthwestRegular,
   DataBarHorizontalRegular,
+  DesignIdeasRegular,
   DividerShortRegular,
   EmojiSparkleRegular,
   FormRegular,
   GridRegular,
+  HandWaveRegular,
+  HourglassRegular,
   IconsRegular,
   ImageRegular,
   InfoRegular,
@@ -54,6 +62,7 @@ import {
   TagRegular,
   TextBulletListTreeRegular,
   TextDescriptionRegular,
+  TextEditStyleRegular,
   TextFontRegular,
   TextTRegular,
   TextboxAlignTopRegular,
@@ -65,6 +74,8 @@ import {
 import type { ComponentEntry, DesignSystem } from '../types'
 
 const visual = 'Fundamentos · Visual'
+const base = 'Fundamentos · Base'
+const experience = 'Fundamentos · Conteúdo e experiência'
 const basics = 'Básicos'
 const forms = 'Formulários'
 const structure = 'Estrutura e navegação'
@@ -97,9 +108,14 @@ export const fluent: DesignSystem = {
   name: 'Fluent 2',
   vendor: 'Microsoft',
   docsUrl: 'https://fluent2.microsoft.design/components/web/react',
-  categories: [visual, basics, forms, structure, feedback],
+  categories: [base, visual, experience, basics, forms, structure, feedback],
   loadFrame: () => import('./Frame'),
   components: [
+    page(base, 'principles', 'Princípios', CompassNorthwestRegular, 'Os quatro princípios de design.'),
+    page(base, 'tokens', 'Design tokens', BracesRegular, 'Os valores com nome e os temas.'),
+    page(base, 'accessibility', 'Acessibilidade', AccessibilityRegular, 'Contraste, teclado, zoom e texto.'),
+    page(base, 'start-design', 'Começar: design', DesignIdeasRegular, 'Kits do Figma.'),
+    page(base, 'start-develop', 'Começar: código', CodeRegular, 'Instalação em cada plataforma.'),
     page(visual, 'color', 'Cor', ColorBackgroundRegular, 'Paletas, tokens e estados.'),
     page(visual, 'typography', 'Tipografia', TextFontRegular, 'A escala de texto de cada plataforma.'),
     page(visual, 'layout', 'Layout', LayoutColumnTwoRegular, 'Espaçamento, grade e telas.'),
@@ -108,6 +124,10 @@ export const fluent: DesignSystem = {
     page(visual, 'material', 'Materiais', SquareShadowRegular, 'Sólido, acrílico, mica e fumaça.'),
     page(visual, 'iconography', 'Ícones', EmojiSparkleRegular, 'Coleções, tamanhos e uso.'),
     page(visual, 'motion', 'Movimento', PlayCircleRegular, 'Durações, curvas e coreografia.'),
+    page(experience, 'content', 'Escrita', TextEditStyleRegular, 'Como escrever a interface.'),
+    page(experience, 'onboarding', 'Onboarding', HandWaveRegular, 'Como apresentar o produto.'),
+    page(experience, 'wait', 'Espera', HourglassRegular, 'O que mostrar enquanto carrega.'),
+    page(experience, 'handoffs', 'Handoffs', ArrowSwapRegular, 'Passagens entre partes do fluxo.'),
     entry(basics, 'avatar', 'Avatar', PersonCircleRegular, 'Representa uma pessoa, equipe ou empresa.'),
     entry(basics, 'avatargroup', 'Avatar group', PeopleRegular, 'Mostra vários avatares juntos.'),
     entry(basics, 'badge', 'Badge', NumberCircle1Regular, 'Indica um status ou uma descrição curta.'),

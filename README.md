@@ -11,7 +11,7 @@ npm run dev
 
 - `src/wm/` gerenciador de janelas (arrastar, redimensionar, encaixar)
 - `src/desktop/` área de trabalho, painel e lançador de aplicativos
-- `src/apps/` conteúdo das janelas (pasta e visualizador de componente)
+- `src/apps/` conteúdo das janelas (pasta, visualizador de componente e páginas de fundamentos)
 - `src/systems/` um diretório por design system
 
 ## Adicionar um componente
@@ -20,6 +20,10 @@ npm run dev
 2. Registre-o no `index.ts` do design system, com categoria e ícone.
 
 `propTable<Props>()` confere os nomes das props contra o tipo do componente. Dialog, Drawer e Toaster usam `useWindowMount()` como `mountNode`, para ficarem presos à janela.
+
+## Adicionar uma página de fundamentos
+
+Crie `src/systems/<empresa>/pages/<id>.tsx` exportando um `PageDoc` (o componente `Page` e o endereço oficial em `source`), com os blocos de `systems/page.tsx`, e registre no `index.ts` com `page()`. Valores de design (cor, sombra, duração) vêm dos tokens do pacote, não são escritos à mão.
 
 ## Adicionar uma empresa
 

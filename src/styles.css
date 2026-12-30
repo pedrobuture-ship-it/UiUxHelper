@@ -278,3 +278,7 @@ input[type='checkbox'] { accent-color: #3daee9; }
 .info.enter { animation: enter var(--durationSlow) var(--curveDecelerateMid) backwards; }
 @keyframes enter { from { opacity: 0; transform: translateY(10px); } }
 @container (max-width: 520px) { .lane { grid-template-columns: 150px minmax(0, 1fr); } .copy.type { grid-template-columns: 1fr; gap: 2px; } }
+.chip { display: inline-block; width: 12px; height: 12px; margin-right: 5px; vertical-align: -1px; border: 1px solid var(--colorNeutralStroke1); border-radius: 3px; }
+.page td .copy.bar { padding: 0; }
+.page td .bar code:first-of-type { min-width: 0; white-space: nowrap; }
+.page ol { display: flex; flex-direction: column; gap: 4px; margin: 0; padding-left: 20px; }
