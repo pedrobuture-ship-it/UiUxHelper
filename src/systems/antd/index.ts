@@ -7,6 +7,7 @@ import {
   ChatRegular, QrCodeRegular, SelectAllOnRegular, DataTrendingRegular, TableRegular, TagRegular, TimelineRegular, ChatHelpRegular, CompassNorthwestRegular, BranchForkRegular,
   WarningRegular, PanelRightRegular, CommentRegular, WindowNewRegular, AlertRegular, QuestionCircleRegular, TopSpeedRegular, CheckmarkCircleRegular, LayoutRowTwoRegular, SpinnerIosRegular, DropRegular,
   PinRegular, AppGenericRegular, BorderOutsideRegular, SettingsRegular,
+  HeartRegular, LightbulbRegular, BracesRegular, AccessibilityRegular, DesignIdeasRegular, CodeRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
@@ -17,6 +18,7 @@ const entryData = 'Entrada de dados'
 const display = 'Exibição de dados'
 const feedback = 'Avisos e retorno'
 const other = 'Outros'
+const base = 'Fundamentos · Base'
 
 type Load = ComponentEntry['load']
 const modules = import.meta.glob<Awaited<ReturnType<Load>>>(['./components/*.tsx', './pages/*.tsx'])
@@ -30,6 +32,7 @@ const load = (folder: 'components' | 'pages') => (category: string, id: string, 
   load: modules[`./${folder}/${id}.tsx`],
 })
 const entry = load('components')
+const page = load('pages')
 
 export const antd: DesignSystem = {
   id: 'antd',
@@ -45,9 +48,15 @@ export const antd: DesignSystem = {
     { kind: 'start', name: 'Começar com React', url: 'https://ant.design/docs/react/introduce/' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/ant-design/ant-design' },
   ],
-  categories: [general, layout, navigation, entryData, display, feedback, other],
+  categories: [base, general, layout, navigation, entryData, display, feedback, other],
   loadFrame: () => import('./Frame'),
   components: [
+    page(base, 'principles', 'Valores', HeartRegular, 'Os quatro critérios de decisão.'),
+    page(base, 'design-principles', 'Princípios', LightbulbRegular, 'Composição e interação.'),
+    page(base, 'tokens', 'Tokens e temas', BracesRegular, 'Seed, map, alias e algoritmos.'),
+    page(base, 'accessibility', 'Acessibilidade', AccessibilityRegular, 'Contraste medido e cuidados.'),
+    page(base, 'start-design', 'Começar: design', DesignIdeasRegular, 'Kits e modelos.'),
+    page(base, 'start-develop', 'Começar: código', CodeRegular, 'Instalar e configurar.'),
     entry(general, 'button', 'Button', CursorClickRegular, 'Dispara uma ação, em cinco níveis de ênfase.'),
     entry(general, 'float-button', 'FloatButton', AddCircleRegular, 'Botão que flutua sobre a página.'),
     entry(general, 'icon', 'Icon', IconsRegular, 'Ícones SVG em três estilos.'),
