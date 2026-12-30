@@ -1,8 +1,9 @@
-import { AddSquareRegular, ArrowSyncCircleRegular, ArrowUploadRegular, ButtonRegular, CalendarMonthRegular, CaretDownRegular, CheckboxCheckedRegular, ChevronDownRegular, ClockRegular, CodeRegular, CopyRegular, FormRegular, IconsRegular, LinkRegular, MoreCircleRegular, MultiselectLtrRegular, NumberSymbolRegular, OptionsRegular, PasswordRegular, RadioButtonRegular, RatioOneToOneRegular, SearchRegular, SparkleRegular, SpinnerIosRegular, SquareHintRegular, TagRegular, TextBulletListRegular, TextBulletListSquareRegular, TextFieldRegular, TextHeader1Regular, TextboxAlignTopRegular, TextboxRegular, ToggleLeftRegular } from '@fluentui/react-icons'
+import { AddSquareRegular, ArrowSyncCircleRegular, ArrowUploadRegular, ButtonRegular, CalendarMonthRegular, CaretDownRegular, CheckboxCheckedRegular, ChevronCircleDownRegular, ChevronDoubleRightRegular, ChevronDownRegular, ClockRegular, CodeRegular, CopyRegular, DocumentMultipleRegular, FormRegular, GridRegular, IconsRegular, LinkRegular, ListRegular, MoreCircleRegular, MoreHorizontalRegular, MultiselectLtrRegular, NumberSymbolRegular, OptionsRegular, PanelLeftRegular, PasswordRegular, RadioButtonRegular, RatioOneToOneRegular, SearchRegular, SparkleRegular, SpinnerIosRegular, SquareHintRegular, SquareRegular, StackRegular, StepsRegular, TabDesktopRegular, TableRegular, TagRegular, TextBulletListRegular, TextBulletListSquareRegular, TextBulletListTreeRegular, TextFieldRegular, TextHeader1Regular, TextboxAlignTopRegular, TextboxRegular, ToggleLeftRegular, ToggleMultipleRegular, WindowHeaderHorizontalRegular } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
 const basics = 'Básicos'
 const forms = 'Formulários'
+const structure = 'Estrutura e navegação'
 
 const modules = import.meta.glob<Awaited<ReturnType<ComponentEntry['load']>>>('./components/*.tsx')
 
@@ -28,7 +29,7 @@ export const carbon: DesignSystem = {
     { kind: 'start', name: 'Começar a desenvolver', url: 'https://www.carbondesignsystem.com/getting-started/developing/overview' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/carbon-design-system/carbon' },
   ],
-  categories: [basics, forms],
+  categories: [basics, forms, structure],
   loadFrame: () => import('./Frame'),
   components: [
     entry(basics, 'button', 'Button', ButtonRegular, 'Dispara uma ação.'),
@@ -64,5 +65,21 @@ export const carbon: DesignSystem = {
     entry(forms, 'timepicker', 'Time picker', ClockRegular, 'Hora e fuso.'),
     entry(forms, 'fileuploader', 'File uploader', ArrowUploadRegular, 'Envio de arquivos.'),
     entry(forms, 'form', 'Form', FormRegular, 'Organiza os campos.'),
+    entry(structure, 'accordion', 'Accordion', ChevronCircleDownRegular, 'Seções que abrem e fecham.'),
+    entry(structure, 'breadcrumb', 'Breadcrumb', ChevronDoubleRightRegular, 'Onde a página está.'),
+    entry(structure, 'containedlist', 'Contained list', TextBulletListSquareRegular, 'Lista com título e ações.'),
+    entry(structure, 'contentswitcher', 'Content switcher', ToggleMultipleRegular, 'Outra visão do mesmo conteúdo.'),
+    entry(structure, 'datatable', 'Data table', TableRegular, 'Tabela com ordenação e seleção.'),
+    entry(structure, 'grid', 'Grid', GridRegular, 'A 2x Grid.'),
+    entry(structure, 'pagination', 'Pagination', DocumentMultipleRegular, 'Páginas de uma tabela.'),
+    entry(structure, 'paginationnav', 'Pagination nav', MoreHorizontalRegular, 'Páginas numeradas.'),
+    entry(structure, 'progressindicator', 'Progress indicator', StepsRegular, 'Passos de um processo.'),
+    entry(structure, 'sidenav', 'UI shell: lateral', PanelLeftRegular, 'Navegação do produto.'),
+    entry(structure, 'uiheader', 'UI shell: cabeçalho', WindowHeaderHorizontalRegular, 'Cabeçalho e painel direito.'),
+    entry(structure, 'stack', 'Stack', StackRegular, 'Espaçamento entre blocos.'),
+    entry(structure, 'structuredlist', 'Structured list', ListRegular, 'Comparar poucas informações.'),
+    entry(structure, 'tabs', 'Tabs', TabDesktopRegular, 'Conteúdos no mesmo lugar.'),
+    entry(structure, 'tile', 'Tile', SquareRegular, 'O cartão do Carbon.'),
+    entry(structure, 'treeview', 'Tree view', TextBulletListTreeRegular, 'Hierarquia.'),
   ],
 }

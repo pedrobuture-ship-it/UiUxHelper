@@ -36,3 +36,6 @@
 .knobs .cb .carbon-theme { background: none; }
 .knobs .swatch .cds--btn { min-width: 0; max-width: 100%; padding-inline: 10px; }
 .knobs .swatch > span { display: flex; justify-content: center; max-width: 100%; overflow: hidden; }
+
+// UI Shell usa position: fixed; a caixa vira o bloco de referência.
+.cb .shell-box { position: relative; contain: layout; overflow: hidden; width: 100%; height: 190px; border: 1px solid var(--cds-border-subtle-01); background: var(--cds-background); text-align: left; }
