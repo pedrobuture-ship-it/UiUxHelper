@@ -1,10 +1,13 @@
 import {
   CursorClickRegular, CircleSmallRegular, MoreCircleRegular, ToggleLeftRegular, LinkRegular, TabDesktopRegular,
-  ChevronDownRegular, MoreHorizontalRegular, CursorHoverRegular, ToolboxRegular,
-  TextboxRegular, TextboxAlignTopRegular, NumberSymbolRegular, CheckboxCheckedRegular, SelectAllOnRegular, RadioButtonRegular,
-  ToggleRightRegular, OptionsRegular, CalendarLtrRegular, CalendarMultipleRegular, CalendarClockRegular, ClockRegular, CalendarMonthRegular,
-  AttachRegular, FilterRegular, AppsListRegular, ArrowSwapRegular, TextBulletListAddRegular, TextFieldRegular, ErrorCircleRegular,
-  GroupRegular, FormRegular, CircleRegular, TextboxSettingsRegular, MultiselectLtrRegular, SearchRegular, TagMultipleRegular,
+  ChevronDownRegular, MoreHorizontalRegular, CursorHoverRegular, ToolboxRegular, TextboxRegular,
+  TextboxAlignTopRegular, NumberSymbolRegular, CheckboxCheckedRegular, SelectAllOnRegular, RadioButtonRegular,
+  ToggleRightRegular, OptionsRegular, CalendarLtrRegular, CalendarMultipleRegular, CalendarClockRegular,
+  ClockRegular, CalendarMonthRegular, AttachRegular, FilterRegular, AppsListRegular, ArrowSwapRegular,
+  TextBulletListAddRegular, TextFieldRegular, ErrorCircleRegular, GroupRegular, FormRegular, CircleRegular,
+  ChevronDoubleRightRegular, PanelLeftExpandRegular, TextBulletListRegular, DocumentBulletListRegular,
+  PanelLeftRegular, StepsRegular, PanelTopContractRegular, TextboxSettingsRegular, MultiselectLtrRegular,
+  SearchRegular, TagMultipleRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
@@ -91,5 +94,15 @@ export const astryx: DesignSystem = {
     entry(forms, 'inputgroup', 'Input group', GroupRegular, 'Campo com prefixo ou botão.'),
     entry(forms, 'formlayout', 'Form layout', FormRegular, 'Arranjo dos campos.'),
     entry(forms, 'indicator', 'Indicator', CircleRegular, 'A marca de seleção.'),
+    entry(navigation, 'breadcrumbs', 'Breadcrumbs', ChevronDoubleRightRegular, 'A trilha até a página.'),
+    entry(navigation, 'mobilenav', 'Mobile nav', PanelLeftExpandRegular, 'Gaveta para telas estreitas.'),
+    entry(navigation, 'navicon', 'Nav icon', CircleSmallRegular, 'A marca no cabeçalho.'),
+    entry(navigation, 'navmenu', 'Nav menu', TextBulletListRegular, 'Menu do título.'),
+    entry(navigation, 'outline', 'Outline', DocumentBulletListRegular, 'Sumário da página.'),
+    entry(navigation, 'pagination', 'Pagination', MoreHorizontalRegular, 'Páginas de uma lista.'),
+    entry(navigation, 'sidenav', 'Side nav', PanelLeftRegular, 'Navegação lateral.'),
+    entry(navigation, 'stepper', 'Stepper', StepsRegular, 'Etapas de um processo.'),
+    entry(navigation, 'tablist', 'Tab list', TabDesktopRegular, 'Abas.'),
+    entry(navigation, 'topnav', 'Top nav', PanelTopContractRegular, 'Barra do topo.'),
   ],
 }
