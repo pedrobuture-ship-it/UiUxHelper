@@ -1,10 +1,12 @@
 import {
   SpacebarRegular, ColumnDoubleCompareRegular, ColumnTripleRegular, CursorClickRegular, IconsRegular, LayoutColumnTwoRegular, LineHorizontal1Regular, AddCircleRegular, ArrowAutofitWidthRegular, TableSimpleRegular, TextFontSizeRegular,
+  LinkRegular, ChevronRightRegular, ChevronDownRegular, NavigationRegular, MoreHorizontalRegular, StepsRegular, TabDesktopRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
 const general = 'Geral'
 const layout = 'Leiaute'
+const navigation = 'Navegação'
 
 type Load = ComponentEntry['load']
 const modules = import.meta.glob<Awaited<ReturnType<Load>>>(['./components/*.tsx', './pages/*.tsx'])
@@ -33,7 +35,7 @@ export const antd: DesignSystem = {
     { kind: 'start', name: 'Começar com React', url: 'https://ant.design/docs/react/introduce/' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/ant-design/ant-design' },
   ],
-  categories: [general, layout],
+  categories: [general, layout, navigation],
   loadFrame: () => import('./Frame'),
   components: [
     entry(general, 'button', 'Button', CursorClickRegular, 'Dispara uma ação, em cinco níveis de ênfase.'),
@@ -47,5 +49,12 @@ export const antd: DesignSystem = {
     entry(layout, 'masonry', 'Masonry', ColumnTripleRegular, 'Colunas com blocos de alturas diferentes.'),
     entry(layout, 'space', 'Space', SpacebarRegular, 'Intervalo entre itens vizinhos.'),
     entry(layout, 'splitter', 'Splitter', ColumnDoubleCompareRegular, 'Painéis que se redimensionam.'),
+    entry(navigation, 'anchor', 'Anchor', LinkRegular, 'Links para partes da mesma página.'),
+    entry(navigation, 'breadcrumb', 'Breadcrumb', ChevronRightRegular, 'Caminho até a página atual.'),
+    entry(navigation, 'dropdown', 'Dropdown', ChevronDownRegular, 'Ações guardadas num menu.'),
+    entry(navigation, 'menu', 'Menu', NavigationRegular, 'Navegação no topo ou na lateral.'),
+    entry(navigation, 'pagination', 'Pagination', MoreHorizontalRegular, 'Divide uma lista em páginas.'),
+    entry(navigation, 'steps', 'Steps', StepsRegular, 'Etapas de uma tarefa em ordem.'),
+    entry(navigation, 'tabs', 'Tabs', TabDesktopRegular, 'Alterna partes do mesmo assunto.'),
   ],
 }
