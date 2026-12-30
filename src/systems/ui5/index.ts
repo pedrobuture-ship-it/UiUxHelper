@@ -4,6 +4,9 @@ export const ui5: DesignSystem = {
   id: 'ui5',
   name: 'UI5 (Fiori)',
   vendor: 'SAP',
+  color: '#0854a0',
+  mark: 'U5',
+  group: 'Corporativo',
   docsUrl: 'https://www.sap.com/design-system/fiori-design-web/',
   docs: [
     { kind: 'components', name: 'Guia dos componentes', url: 'https://www.sap.com/design-system/fiori-design-web/v1-154/ui-elements' },

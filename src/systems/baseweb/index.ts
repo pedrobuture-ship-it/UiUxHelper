@@ -4,6 +4,9 @@ export const baseweb: DesignSystem = {
   id: 'baseweb',
   name: 'Base Web',
   vendor: 'Uber',
+  color: '#000000',
+  mark: 'BW',
+  group: 'Consumo',
   docsUrl: 'https://baseweb.design/',
   docs: [
     { kind: 'components', name: 'Componentes', url: 'https://baseweb.design/components/' },

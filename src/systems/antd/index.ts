@@ -4,6 +4,9 @@ export const antd: DesignSystem = {
   id: 'antd',
   name: 'Ant Design',
   vendor: 'Ant Group',
+  color: '#1668dc',
+  mark: 'An',
+  group: 'Corporativo',
   docsUrl: 'https://ant.design/',
   docs: [
     { kind: 'components', name: 'Componentes', url: 'https://ant.design/components/overview/' },

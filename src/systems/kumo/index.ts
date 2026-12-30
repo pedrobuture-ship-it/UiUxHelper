@@ -4,6 +4,9 @@ export const kumo: DesignSystem = {
   id: 'kumo',
   name: 'Kumo',
   vendor: 'Cloudflare',
+  color: '#b85c0a',
+  mark: 'Km',
+  group: 'Nuvem e dev',
   docsUrl: 'https://kumo-ui.com/',
   docs: [
     { kind: 'components', name: 'Componentes', url: 'https://kumo-ui.com/components/button' },

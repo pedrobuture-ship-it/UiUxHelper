@@ -4,6 +4,9 @@ export const tdesign: DesignSystem = {
   id: 'tdesign',
   name: 'TDesign',
   vendor: 'Tencent',
+  color: '#0052d9',
+  mark: 'TD',
+  group: 'Corporativo',
   docsUrl: 'https://tdesign.tencent.com/',
   docs: [
     { kind: 'components', name: 'Componentes React', url: 'https://tdesign.tencent.com/react/overview' },

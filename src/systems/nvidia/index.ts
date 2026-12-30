@@ -4,6 +4,9 @@ export const nvidia: DesignSystem = {
   id: 'nvidia',
   name: 'KUI Foundations',
   vendor: 'NVIDIA',
+  color: '#4d7a00',
+  mark: 'KU',
+  group: 'Nuvem e dev',
   docsUrl: 'https://design.nvidia.com/design-system/docs/',
   docs: [
     { kind: 'components', name: 'Componentes', url: 'https://design.nvidia.com/design-system/docs/components/' },

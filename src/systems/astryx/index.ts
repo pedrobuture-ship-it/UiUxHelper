@@ -4,6 +4,9 @@ export const astryx: DesignSystem = {
   id: 'astryx',
   name: 'Astryx',
   vendor: 'Meta',
+  color: '#0064e0',
+  mark: 'Ax',
+  group: 'Consumo',
   docsUrl: 'https://astryx.atmeta.com/',
   docs: [
     { kind: 'components', name: 'Componentes', url: 'https://astryx.atmeta.com/components' },

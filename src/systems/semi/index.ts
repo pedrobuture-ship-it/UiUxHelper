@@ -4,6 +4,9 @@ export const semi: DesignSystem = {
   id: 'semi',
   name: 'Semi Design',
   vendor: 'ByteDance',
+  color: '#0058d6',
+  mark: 'Se',
+  group: 'Corporativo',
   docsUrl: 'https://semi.design/en-US',
   docs: [
     { kind: 'components', name: 'Componentes', url: 'https://semi.design/en-US/start/overview' },

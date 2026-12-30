@@ -4,6 +4,9 @@ export const govbr: DesignSystem = {
   id: 'govbr',
   name: 'GOV.BR',
   vendor: 'Governo do Brasil',
+  color: '#1351b4',
+  mark: 'BR',
+  group: 'Governo',
   docsUrl: 'https://www.gov.br/ds/home',
   docs: [
     { kind: 'components', name: 'Componentes', url: 'https://www.gov.br/ds/components/visao-geral' },

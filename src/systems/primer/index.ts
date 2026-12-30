@@ -52,6 +52,9 @@ export const primer: DesignSystem = {
   id: 'primer',
   name: 'Primer',
   vendor: 'GitHub',
+  color: '#24292f',
+  mark: 'Pr',
+  group: 'Nuvem e dev',
   docsUrl: 'https://primer.style/product/',
   docs: [
     { kind: 'components', name: 'Componentes', url: 'https://primer.style/product/components/' },

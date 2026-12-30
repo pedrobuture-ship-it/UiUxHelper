@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ComponentViewer } from './apps/ComponentViewer'
 import { Explorer } from './apps/Explorer'
+import { Folders } from './desktop/Folders'
 import { ComponentIcon, FolderIcon } from './desktop/icons'
 import { Launcher } from './desktop/Launcher'
 import { Panel } from './desktop/Panel'
@@ -22,7 +23,7 @@ function describe(win: Win) {
   const { target } = win
   if (target.kind === 'folder') {
     const system = systems.find((s) => s.id === target.systemId)!
-    return { title: system.name, icon: <FolderIcon /> }
+    return { title: system.name, icon: <FolderIcon system={system} /> }
   }
   const { system, component } = findComponent(target.systemId, target.componentId)!
   return { title: `${component.name} — ${system.name}`, icon: <ComponentIcon glyph={component.icon} /> }
@@ -71,17 +72,7 @@ export function App() {
   return (
     <div className="shell">
       <main className="desktop" onPointerDown={() => setLauncherOpen(false)}>
-        <ul className="desktop-icons">
-          {systems.map((system) => (
-            <li key={system.id}>
-              <button className="file" onClick={() => open({ kind: 'folder', systemId: system.id })}>
-                <FolderIcon />
-                <span>{system.name}</span>
-                <small>{system.vendor}</small>
-              </button>
-            </li>
-          ))}
-        </ul>
+        <Folders onOpen={(systemId) => open({ kind: 'folder', systemId })} />
 
         {preview && <div className="snap-preview" style={snapStyle(preview)} />}
 

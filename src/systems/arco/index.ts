@@ -4,6 +4,9 @@ export const arco: DesignSystem = {
   id: 'arco',
   name: 'Arco Design',
   vendor: 'ByteDance',
+  color: '#165dff',
+  mark: 'Ar',
+  group: 'Corporativo',
   docsUrl: 'https://arco.design/',
   docs: [
     { kind: 'components', name: 'Componentes React', url: 'https://arco.design/react/en-US/docs/overview' },

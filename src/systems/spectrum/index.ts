@@ -4,6 +4,9 @@ export const spectrum: DesignSystem = {
   id: 'spectrum',
   name: 'Spectrum 2',
   vendor: 'Adobe',
+  color: '#d7261c',
+  mark: 'Sp',
+  group: 'Corporativo',
   docsUrl: 'https://react-spectrum.adobe.com/',
   docs: [
     { kind: 'components', name: 'Componentes React', url: 'https://react-spectrum.adobe.com/Button' },

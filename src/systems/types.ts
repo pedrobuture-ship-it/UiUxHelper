@@ -79,11 +79,19 @@ export interface DocLink {
   url: string
 }
 
+/** Tipos de empresa usados no filtro das pastas. */
+export const groups = ['Corporativo', 'Nuvem e dev', 'Consumo', 'Governo'] as const
+
 /** Uma empresa / design system. Cada um vira uma pasta na área de trabalho. */
 export interface DesignSystem {
   id: string
   name: string
   vendor: string
+  /** Faixa do ícone da pasta: cor aproximada da marca, escura o bastante para texto branco. */
+  color: string
+  /** Duas letras do nome do sistema, escritas na faixa. Nunca o logotipo da empresa. */
+  mark: string
+  group: (typeof groups)[number]
   docsUrl: string
   /** Links mostrados na pasta. */
   docs?: DocLink[]

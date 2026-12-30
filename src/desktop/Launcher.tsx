@@ -2,8 +2,7 @@ import { useState } from 'react'
 import { systems } from '../systems/registry'
 import type { Target } from '../wm/useWindows'
 import { ComponentIcon, FolderIcon, LauncherIcon } from './icons'
-
-const normalize = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
+import { normalize } from './search'
 
 export function Launcher({ onOpen }: { onOpen: (target: Target) => void }) {
   const [query, setQuery] = useState('')
@@ -12,10 +11,10 @@ export function Launcher({ onOpen }: { onOpen: (target: Target) => void }) {
     .map((system) => ({
       system,
       components: system.components.filter((c) =>
-        normalize(`${c.name} ${c.category} ${system.name} ${system.vendor}`).includes(q),
+        normalize(`${c.name} ${c.category} ${system.name} ${system.vendor} ${system.group}`).includes(q),
       ),
     }))
-    .filter((g) => g.components.length > 0 || normalize(`${g.system.name} ${g.system.vendor}`).includes(q))
+    .filter((g) => g.components.length > 0 || normalize(`${g.system.name} ${g.system.vendor} ${g.system.group}`).includes(q))
   const first = groups[0]
 
   return (
@@ -41,7 +40,7 @@ export function Launcher({ onOpen }: { onOpen: (target: Target) => void }) {
         {groups.map(({ system, components }) => (
           <div key={system.id}>
             <button className="launcher-group" onClick={() => onOpen({ kind: 'folder', systemId: system.id })}>
-              <FolderIcon /> {system.name} <small>{system.vendor}</small>
+              <FolderIcon system={system} /> {system.name} <small>{system.vendor}</small>
             </button>
             {system.categories.map((category) => {
               const items = components.filter((c) => c.category === category)

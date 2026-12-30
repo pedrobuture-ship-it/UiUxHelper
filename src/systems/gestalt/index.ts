@@ -4,6 +4,9 @@ export const gestalt: DesignSystem = {
   id: 'gestalt',
   name: 'Gestalt',
   vendor: 'Pinterest',
+  color: '#cc0020',
+  mark: 'Gs',
+  group: 'Consumo',
   docsUrl: 'https://gestalt.pinterest.systems/',
   docs: [
     { kind: 'components', name: 'Componentes web', url: 'https://gestalt.pinterest.systems/v1/web/overview/' },

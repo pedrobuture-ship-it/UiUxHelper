@@ -4,6 +4,9 @@ export const patternfly: DesignSystem = {
   id: 'patternfly',
   name: 'PatternFly',
   vendor: 'Red Hat',
+  color: '#b00000',
+  mark: 'PF',
+  group: 'Nuvem e dev',
   docsUrl: 'https://www.patternfly.org/',
   docs: [
     { kind: 'components', name: 'Componentes', url: 'https://www.patternfly.org/components/overview' },

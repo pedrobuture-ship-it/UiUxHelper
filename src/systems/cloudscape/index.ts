@@ -4,6 +4,9 @@ export const cloudscape: DesignSystem = {
   id: 'cloudscape',
   name: 'Cloudscape',
   vendor: 'Amazon (AWS)',
+  color: '#b35400',
+  mark: 'Cs',
+  group: 'Nuvem e dev',
   docsUrl: 'https://cloudscape.design/',
   docs: [
     { kind: 'components', name: 'Componentes', url: 'https://cloudscape.design/components/' },

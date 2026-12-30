@@ -35,6 +35,9 @@ export const carbon: DesignSystem = {
   id: 'carbon',
   name: 'Carbon',
   vendor: 'IBM',
+  color: '#0f62fe',
+  mark: 'Cb',
+  group: 'Corporativo',
   docsUrl: 'https://www.carbondesignsystem.com/',
   docs: [
     { kind: 'components', name: 'Componentes', url: 'https://www.carbondesignsystem.com/building-blocks/core/components/overview/components' },

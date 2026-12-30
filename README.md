@@ -27,7 +27,7 @@ Crie `src/systems/<empresa>/pages/<id>.tsx` exportando um `PageDoc` (o component
 
 ## Adicionar uma empresa
 
-1. Crie `src/systems/<empresa>/index.ts` (`DesignSystem`) com os links da documentação em `docs`.
+1. Crie `src/systems/<empresa>/index.ts` (`DesignSystem`) com os links da documentação em `docs` e, para o ícone e o filtro, `color`, `mark` (duas letras, nunca o logotipo da empresa) e `group`.
 2. Inclua em `src/systems/registry.ts`.
 3. Ao adicionar o primeiro componente, crie também `Frame.tsx` (provider e tema) e aponte `loadFrame` para ele.
 
