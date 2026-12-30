@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useId, useMemo, useState, type ComponentType, type ReactNode } from 'react'
 import { useContextMenu } from '../desktop/ContextMenu'
 import { external, useMenus } from '../desktop/menus'
+import { usePrefs } from '../desktop/prefs'
 import { OverlayHost } from '../systems/overlay'
 import type { ComponentDoc, ComponentEntry, Control, DesignSystem, PageDoc, Values } from '../systems/types'
 
@@ -30,8 +31,16 @@ export function ComponentViewer({ system, component }: { system: DesignSystem; c
   return <Loaded system={system} component={component} doc={doc} />
 }
 
+/** Começa no tema do site e o acompanha quando ele muda; a caixa da janela troca só aquele exemplo. */
+function useThemeChoice() {
+  const site = usePrefs().dark
+  const [dark, setDark] = useState(site)
+  useEffect(() => setDark(site), [site])
+  return [dark, setDark] as const
+}
+
 function PageView({ system, component, doc }: { system: DesignSystem; component: ComponentEntry; doc: PageDoc }) {
-  const [dark, setDark] = useState(true)
+  const [dark, setDark] = useThemeChoice()
   const Frame = useMemo(() => lazy(system.loadFrame!), [system])
   const menu = useContextMenu()
   const menus = useMenus()
@@ -72,7 +81,7 @@ function Loaded({ system, component, doc }: { system: DesignSystem; component: C
   const [tab, setTab] = useState<(typeof tabs)[number]>('Preview')
   const [values, setValues] = useState(() => defaults(doc.controls))
   const [changed, setChanged] = useState<string>()
-  const [dark, setDark] = useState(true)
+  const [dark, setDark] = useThemeChoice()
   const [copied, setCopied] = useState(false)
   const id = useId()
   const [host, setHost] = useState<HTMLElement | null>(null)
@@ -217,6 +226,7 @@ interface KnobProps {
 
 /** Um controle do painel lateral, com o nome da prop e a explicação. */
 function Knob({ control: c, name, values, set, Frame, doc }: KnobProps) {
+  const site = usePrefs().dark
   const value = values[c.key]
   const prop = c.prop ?? c.key
   const title = (
@@ -291,8 +301,8 @@ function Knob({ control: c, name, values, set, Frame, doc }: KnobProps) {
         <fieldset className="knob">
           <legend>{title}</legend>
           <Suspense fallback={null}>
-            {/* amostras sempre no tema escuro, como o resto do painel */}
-            <Frame dark>
+            {/* amostras no tema do site, como o resto do painel */}
+            <Frame dark={site}>
               <div className="swatches">
                 {c.options.map((o) => (
                   <label key={o.value} className="swatch">

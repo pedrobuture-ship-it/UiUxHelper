@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Boundary } from './apps/Boundary'
 import { ComponentViewer } from './apps/ComponentViewer'
 import { Explorer } from './apps/Explorer'
@@ -90,7 +90,11 @@ export function App() {
   }, [])
 
   const menu = useContextMenu()
-  const { wallpaper } = usePrefs()
+  const { wallpaper, dark } = usePrefs()
+  // No <html>, para valer também nos menus, que são montados fora do aplicativo.
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+  }, [dark])
   const menus = createMenus({ windows, active, dispatch, snapping, open, help: () => setHelp(true), launcher: () => setLauncherOpen(true), closeLauncher: () => setLauncherOpen(false) })
 
   useShortcuts({

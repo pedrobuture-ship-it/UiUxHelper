@@ -10,6 +10,7 @@ export const iconSizes = ['small', 'medium', 'large'] as const
 
 /** Escolhas de cada visitante, guardadas só no navegador dele. */
 export interface Prefs {
+  dark: boolean
   favorites: string[]
   wallpaper: (typeof wallpapers)[number]['id']
   /** Coluna e linha de cada pasta que foi arrastada na área de trabalho. */
@@ -20,7 +21,7 @@ export interface Prefs {
 }
 
 const key = 'tillingbuture'
-const initial: Prefs = { favorites: [], wallpaper: 'diagonais', positions: {}, iconSize: 'medium', view: 'grid', sort: 'category' }
+const initial: Prefs = { dark: true, favorites: [], wallpaper: 'diagonais', positions: {}, iconSize: 'medium', view: 'grid', sort: 'category' }
 
 /** O que está guardado pode ser de uma versão antiga ou ter sido mexido: cada campo é conferido. */
 function load(): Prefs {
@@ -33,6 +34,7 @@ function load(): Prefs {
   const oneOf = <T extends string>(value: unknown, options: readonly T[], fallback: T) => (options.includes(value as T) ? (value as T) : fallback)
   const cell = (n: unknown) => Number.isInteger(n) && (n as number) >= 0
   return {
+    dark: saved.dark !== false,
     favorites: Array.isArray(saved.favorites) ? saved.favorites.filter((f) => typeof f === 'string') : [],
     wallpaper: oneOf(saved.wallpaper, wallpapers.map((w) => w.id), initial.wallpaper),
     positions: Object.fromEntries(
