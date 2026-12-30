@@ -35,8 +35,10 @@ function PageView({ system, component, doc }: { system: DesignSystem; component:
   const Frame = useMemo(() => lazy(system.loadFrame!), [system])
   const menu = useContextMenu()
   const menus = useMenus()
+  const [host, setHost] = useState<HTMLElement | null>(null)
 
   return (
+    <OverlayHost.Provider value={host}>
     <div
       className="viewer"
       onContextMenu={(e) =>
@@ -64,7 +66,9 @@ function PageView({ system, component, doc }: { system: DesignSystem; component:
           </Frame>
         </Suspense>
       </div>
+      <div className="overlay-host" ref={setHost} />
     </div>
+    </OverlayHost.Provider>
   )
 }
 
