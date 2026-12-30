@@ -5,11 +5,15 @@ import {
   TagDismissRegular, WindowRegular,
   CheckboxCheckedRegular, CheckboxPersonRegular, FormNewRegular, MultiselectLtrRegular, RadioButtonRegular, SearchRegular,
   SelectAllOnRegular, TextboxAlignTopRegular, TextboxRegular, TextboxSettingsRegular, ToggleLeftRegular, TabDesktopRegular,
+  ArrowPreviousRegular, BoardRegular, CardUiRegular, DocumentOnePageRegular, FolderOpenRegular, LayoutColumnTwoRegular,
+  NavigationRegular, PanelLeftRegular, PanelTopContractRegular, StackRegular, TabGroupRegular, TableRegular, TextBulletListTreeRegular,
+  TextBulletListRegular, TimelineRegular, ToolboxRegular, ChevronDownRegular, TabsRegular, MoreHorizontalRegular as PagesRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
 const basics = 'Básicos'
 const forms = 'Formulários'
+const structure = 'Estrutura e navegação'
 const feedback = 'Sobreposição e avisos'
 
 const modules = import.meta.glob<Awaited<ReturnType<ComponentEntry['load']>>>('./components/*.tsx')
@@ -35,7 +39,7 @@ export const primer: DesignSystem = {
     { kind: 'start', name: 'Começar com React', url: 'https://primer.style/product/getting-started/react/' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/primer/react' },
   ],
-  categories: [basics, forms, feedback],
+  categories: [basics, forms, structure, feedback],
   loadFrame: () => import('./Frame'),
   components: [
     entry(basics, 'button', 'Button', ButtonRegular, 'Dispara uma ação.'),
@@ -70,6 +74,25 @@ export const primer: DesignSystem = {
     entry(forms, 'radiogroup', 'Radio group', CheckboxPersonRegular, 'Rádios com rótulo e erro.'),
     entry(forms, 'toggleswitch', 'Toggle switch', ToggleLeftRegular, 'Liga e desliga na hora.'),
     entry(forms, 'segmentedcontrol', 'Segmented control', TabDesktopRegular, 'Troca de visão.'),
+    entry(structure, 'actionlist', 'Action list', TextBulletListRegular, 'Lista de itens clicáveis.'),
+    entry(structure, 'actionbar', 'Action bar', ToolboxRegular, 'Barra de ações que recolhe.'),
+    entry(structure, 'navlist', 'Nav list', PanelLeftRegular, 'Navegação lateral.'),
+    entry(structure, 'treeview', 'Tree view', TextBulletListTreeRegular, 'Arquivos e pastas.'),
+    entry(structure, 'underlinenav', 'Underline nav', NavigationRegular, 'Abas de navegação.'),
+    entry(structure, 'underlinepanels', 'Underline panels', TabsRegular, 'Abas que trocam painéis.'),
+    entry(structure, 'tabs', 'Tabs', TabGroupRegular, 'Base de abas sem aparência.'),
+    entry(structure, 'subnav', 'Sub nav', PanelTopContractRegular, 'Navegação secundária.'),
+    entry(structure, 'breadcrumbs', 'Breadcrumbs', ArrowPreviousRegular, 'O caminho até a página.'),
+    entry(structure, 'pagination', 'Pagination', PagesRegular, 'Listas em páginas.'),
+    entry(structure, 'pageheader', 'Page header', DocumentOnePageRegular, 'Topo de uma página.'),
+    entry(structure, 'pagelayout', 'Page layout', BoardRegular, 'Regiões de uma página.'),
+    entry(structure, 'splitpagelayout', 'Split page layout', LayoutColumnTwoRegular, 'Painel com rolagem própria.'),
+    entry(structure, 'header', 'Header', FolderOpenRegular, 'Barra do topo do site.'),
+    entry(structure, 'stack', 'Stack', StackRegular, 'Empilha com espaços do sistema.'),
+    entry(structure, 'timeline', 'Timeline', TimelineRegular, 'Sequência de eventos.'),
+    entry(structure, 'details', 'Details', ChevronDownRegular, 'Mostra e esconde.'),
+    entry(structure, 'datatable', 'Data table', TableRegular, 'Tabela com ordenação.'),
+    entry(structure, 'card', 'Card', CardUiRegular, 'Resumo de um item.'),
     entry(feedback, 'actionmenu', 'Action menu', MoreCircleRegular, 'Lista de ações num botão.'),
     entry(feedback, 'dialog', 'Dialog', WindowRegular, 'Decisão ou tarefa curta.'),
     entry(feedback, 'tooltip', 'Tooltip', ChatBubblesQuestionRegular, 'Dica ao passar o mouse.'),
