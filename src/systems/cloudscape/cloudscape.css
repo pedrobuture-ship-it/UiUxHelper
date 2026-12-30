@@ -13,3 +13,6 @@
 .cs :is(.usage, .page) table[class*='awsui'] { font-size: inherit; }
 /* App layout em miniatura: a caixa rola sozinha. */
 .cs-screen { overflow: auto; position: relative; isolation: isolate; }
+/* Campos simples das páginas de fundamentos: sem os estilos globais do site, seguem o tema do quadro. */
+.cs .page label.control input { padding: 4px 8px; font: inherit; color: inherit; background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke1); border-radius: 8px; }
+.cs .page label.control input:focus-visible { outline: 2px solid var(--colorStrokeFocus2); outline-offset: 1px; }

@@ -84,9 +84,10 @@ const scopeCloudscape: Plugin = {
     const file = root.source?.input.file ?? ''
     // Os tokens são declarados no body, e vários apontam para outros: sem declará-los de novo no elemento que
     // recebe `.awsui-dark-mode` (o quadro e o que é levado para fora dele), ficariam com o valor claro.
+    // `.cs-light` é o contrário: um trecho claro dentro do quadro escuro (página “Modos visuais”).
     if (/@cloudscape-design[\\/]components[\\/]internal[\\/]base-theme[\\/]/.test(file)) {
       root.walkRules((rule) => {
-        if (rule.selector.trim() === 'body') rule.selector = 'body, :where(.cs, .awsui-dark-mode)'
+        if (rule.selector.trim() === 'body') rule.selector = 'body, :where(.cs, .cs-light, .awsui-dark-mode)'
       })
       return
     }
