@@ -83,16 +83,17 @@ input[type='checkbox'] { accent-color: #3daee9; }
 .playground { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 240px; grid-template-rows: minmax(0, 1fr); }
 .main { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
 .stage { flex: 1; min-width: 0; min-height: 140px; overflow: auto; }
-.stage-frame { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 18px; padding: 20px; }
+/* O Fluent copia a classe para os portais (menus, popovers): eles ficam de fora. */
+.stage-frame:not([data-portal-node]) { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 18px; padding: 20px; }
 .playground .stage .stage-frame { position: relative; padding: 36px 20px 20px; background-image: radial-gradient(#80808040 1px, transparent 1px); background-size: 18px 18px; }
 .stage-label { position: absolute; top: 10px; left: 12px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .65; }
 .knobs .stage-frame { display: block; min-height: 0; padding: 0; background: none; }
-.swatches { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.swatches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .swatch { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 4px 3px; border: 1px solid #4d5258; border-radius: 5px; background: #1b1e20; cursor: pointer; }
 .swatch:hover { border-color: #3daee9; }
 .swatch:has(> input:checked) { border-color: #3daee9; box-shadow: 0 0 0 1px #3daee9; background: #3daee91f; }
 .swatch:has(> input:focus-visible) { outline: 2px solid #fcfcfc; outline-offset: 1px; }
-.swatch small { font: 10px ui-monospace, monospace; }
+.swatch small { font: 10px ui-monospace, monospace; max-width: 100%; overflow-wrap: anywhere; text-align: center; }
 .swatch > input, .segmented input { position: absolute; opacity: 0; pointer-events: none; }
 
 .knobs { min-height: 0; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 14px; background: #292c30; border-left: 1px solid #3b4045; }
@@ -131,6 +132,7 @@ input[type='checkbox'] { accent-color: #3daee9; }
 .example.bad strong { color: #f0626f; }
 .example-box { flex: 1; display: flex; flex-direction: column; gap: 14px; min-width: 0; overflow: hidden; padding: 14px; border: 1px solid #80808055; border-top: 3px solid #27ae60; border-radius: 6px; }
 .example.bad .example-box { border-top-color: #da4453; }
+.bounds { border: 1px dashed #80808090; border-radius: 6px; }
 .row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .stack { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .usage ul { margin: 0; padding-left: 18px; }
@@ -140,6 +142,9 @@ input[type='checkbox'] { accent-color: #3daee9; }
 /* contain: faz o position: fixed dos diálogos valer dentro da janela */
 .overlay-host { position: absolute; inset: 0; contain: layout; pointer-events: none; }
 .overlay-host > * { pointer-events: auto; }
+/* O Fluent mede Drawer e Dialog pela tela (100vw, 100vh); aqui o limite é a janela. */
+.overlay-host .fui-OverlayDrawer { max-width: 100%; max-height: 100%; }
+.overlay-host .fui-DialogSurface { max-height: calc(100% - 16px); overflow: auto; }
 .tile { display: inline-grid; place-items: center; flex: none; width: 1em; height: 1em; border-radius: .14em; border-top: .17em solid #4d5258; background: #eff0f1; color: #1d6fa5; }
 .tile.tile > svg { width: .64em; height: .64em; }
 .file .tile { font-size: 46px; }

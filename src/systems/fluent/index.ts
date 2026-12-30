@@ -1,13 +1,16 @@
 import {
+  AlertRegular,
   AppsListRegular,
   ButtonRegular,
   CardUiRegular,
   CaretDownRegular,
+  ChatBubblesQuestionRegular,
   CheckboxCheckedRegular,
   ChevronDoubleRightRegular,
   ChevronDownRegular,
   ColorFillRegular,
   ColorRegular,
+  CommentRegular,
   DataBarHorizontalRegular,
   DividerShortRegular,
   FormRegular,
@@ -15,11 +18,17 @@ import {
   IconsRegular,
   ImageRegular,
   InfoRegular,
+  LightbulbRegular,
   LinkRegular,
+  MegaphoneRegular,
+  MoreCircleRegular,
+  MoreHorizontalRegular,
   NavigationRegular,
   NumberCircle1Regular,
   NumberSymbolRegular,
   OptionsRegular,
+  PaintBrushRegular,
+  PanelRightRegular,
   PeopleRegular,
   PersonCircleRegular,
   PersonRegular,
@@ -41,6 +50,7 @@ import {
   TextboxAlignTopRegular,
   TextboxRegular,
   ToggleLeftRegular,
+  WindowRegular,
   WrenchRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
@@ -48,6 +58,7 @@ import type { ComponentEntry, DesignSystem } from '../types'
 const basics = 'Básicos'
 const forms = 'Formulários'
 const structure = 'Estrutura e navegação'
+const feedback = 'Sobreposição e avisos'
 
 // Cada módulo de components/ vira um arquivo separado, carregado ao abrir a janela.
 const modules = import.meta.glob<Awaited<ReturnType<ComponentEntry['load']>>>('./components/*.tsx')
@@ -65,7 +76,7 @@ export const fluent: DesignSystem = {
   name: 'Fluent 2',
   vendor: 'Microsoft',
   docsUrl: 'https://fluent2.microsoft.design/components/web/react',
-  categories: [basics, forms, structure],
+  categories: [basics, forms, structure, feedback],
   loadFrame: () => import('./Frame'),
   components: [
     entry(basics, 'avatar', 'Avatar', PersonCircleRegular, 'Representa uma pessoa, equipe ou empresa.'),
@@ -111,5 +122,15 @@ export const fluent: DesignSystem = {
     entry(structure, 'tag', 'Tag', TagDismissRegular, 'Valor escolhido, que se pode remover.'),
     entry(structure, 'toolbar', 'Toolbar', WrenchRegular, 'Barra de ações frequentes.'),
     entry(structure, 'tree', 'Tree', TextBulletListTreeRegular, 'Dados em hierarquia.'),
+    entry(feedback, 'dialog', 'Dialog', WindowRegular, 'Janela que pede uma decisão.'),
+    entry(feedback, 'drawer', 'Drawer', PanelRightRegular, 'Painel lateral secundário.'),
+    entry(feedback, 'fluentprovider', 'Fluent provider', PaintBrushRegular, 'Tema e direção do texto.'),
+    entry(feedback, 'menu', 'Menu', MoreHorizontalRegular, 'Lista temporária de ações.'),
+    entry(feedback, 'messagebar', 'Message bar', AlertRegular, 'Estado de uma tela ou seção.'),
+    entry(feedback, 'overflow', 'Overflow', MoreCircleRegular, 'Manda para um menu o que não cabe.'),
+    entry(feedback, 'popover', 'Popover', CommentRegular, 'Conteúdo extra junto do gatilho.'),
+    entry(feedback, 'teachingpopover', 'Teaching popover', LightbulbRegular, 'Apresenta uma novidade.'),
+    entry(feedback, 'toast', 'Toast', MegaphoneRegular, 'Aviso temporário.'),
+    entry(feedback, 'tooltip', 'Tooltip', ChatBubblesQuestionRegular, 'Dica curta ao passar o mouse.'),
   ],
 }
