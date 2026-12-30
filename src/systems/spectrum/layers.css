@@ -1,0 +1,5 @@
+/*
+ * Ordem das camadas do CSS do React Spectrum. Cada arquivo da biblioteca chega num pedaço próprio do site; sem
+ * declarar a ordem antes de todos, a prioridade dependeria de qual componente foi aberto primeiro.
+ */
+@layer _.prose, _.a, _.b, _.c, _.d, _.e, _.f, _.g, _.h, _.i, _.j, _.k, _.l, _.m;

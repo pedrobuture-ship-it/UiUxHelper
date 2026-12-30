@@ -69,6 +69,39 @@ Cada `Frame` e componente é carregado sob demanda, então uma empresa nova não
 - Cookiebar e Scrim não têm componente React: os exemplos são a marcação do core.
 - Não use o brasão, a marca gov.br nem o botão oficial de login, e mantenha órgãos, sistemas e pessoas dos exemplos inventados.
 
+## Particularidades do Astryx
+
+- O CSS vem pronto, em camadas. Um plugin PostCSS em `vite.config.ts` limita tudo a `.ax`, e as regras globais de campo e foco de `styles.css` não se aplicam dentro dele.
+- Os textos internos saem em português pelo `InternationalizationProvider` do `astryx/Frame.tsx`.
+- `Dialog`, `AlertDialog`, `Drawer`, `BottomSheet`, `Lightbox` e `CommandPalette` usam a camada superior do navegador: ao clicar, cobrem a tela inteira, não só a janela.
+- O tema da pasta é o Neutral; os outros seis só são carregados ao abrir o componente Theme.
+- Menus e dicas dependem de posicionamento por âncora do CSS: em navegadores antigos abrem, mas fora do lugar.
+- No servidor de desenvolvimento, a primeira passada do mouse depois de carregar a página pode não abrir a dica do `Tooltip`; na versão publicada abre.
+- O `BottomSheetSwitcher`, descontinuado, ficou de fora.
+- Sem logotipo do Astryx nem da Meta (política de marcas da Meta).
+
+## Particularidades do Cloudscape
+
+- O CSS global é limitado a `.cs` por um plugin PostCSS em `vite.config.ts`, que também declara de novo os tokens (a biblioteca os põe no `body`) no quadro e no que leva `.awsui-dark-mode`, para o tema escuro valer. As regras globais de campo e foco de `styles.css` não se aplicam aos componentes dele.
+- O tema (as variáveis dos tokens) só é carregado junto de um componente: o `cloudscape/Frame.tsx` põe um `Box` vazio para as páginas que não usam nenhum.
+- O `Modal` se pendura no `body`: `useModalRoot` e `useModalRootLoader` (`cloudscape/context.tsx`) o levam para dentro da janela.
+- A biblioteca só admite um `App layout` por tela: os exemplos vivem numa caixa com rolagem própria e a aba "Quando usar" usa esquemas (`cloudscape/shell.tsx`).
+- O `@cloudscape-design/chart-components` exige o Highcharts, que tem licença comercial: ficaram de fora o `Cartesian chart` e o `Pie chart` novo. Os gráficos mostrados são os do pacote `components`.
+- `Code editor` e `Code view` usam o Ace (BSD-3-Clause).
+- "Cloudscape" é marca da AWS: use o nome só em texto, sem logotipo, sem sugerir vínculo e nunca em nome de domínio.
+
+## Particularidades do Spectrum
+
+- A pasta usa o Spectrum 2 (`@react-spectrum/s2`) e os componentes de conversa (`@react-spectrum/ai`, ainda na versão 0.x: confira a API ao atualizar).
+- A Adobe Clean é fonte proprietária. O plugin `noAdobeFonts` de `vite.config.ts` troca o módulo que a baixaria por `spectrum/noAdobeFonts.ts`, no build e no `npm run dev`, e o texto usa a Source Sans 3. O arquivo exporta um nome comprido, igual ao do pacote publicado: se ele mudar numa atualização, o build falha. Depois de atualizar, confira que nada é pedido a `use.typekit.net`.
+- Os estilos são gerados no build pela macro `style()` (`unplugin-parcel-macros`), que só aceita valores fixos no código.
+- O CSS vem em camadas. `styles.css` não se aplica dentro de `.sp`, e `spectrum.css` usa `all: revert-layer` para os estilos de lista, tabela e link do site não valerem nos exemplos.
+- Menus, dicas, diálogos e avisos são levados para dentro da janela pelo `UNSAFE_PortalProvider` (`spectrum/Frame.tsx`). Um diálogo aberto deixa o resto da página inerte, e a fila de avisos (`ToastQueue`) é uma só para o site: mantenha um `ToastContainer` por vez.
+- As páginas de fundamentos leem os valores de `@adobe/spectrum-tokens` (`spectrum/tokens.ts`); por isso o `tsconfig.json` tem `resolveJsonModule`.
+- Vêm em inglês da biblioteca: o item “Attach a file” do `PromptField`. O `Lightbox` de anexos só mostra algo com um `LightboxPicker`.
+- Os ícones de produtos e o logotipo da Adobe que vêm nos pacotes (inclusive no `PixelLoader`) não são exibidos: são marcas registradas. O `aiDisclaimer` dos exemplos é texto próprio, sem o link da Adobe.
+- A documentação citada é a de `spectrum.adobe.com` e `react-spectrum.adobe.com`, resumida com palavras próprias.
+
 Um erro em um componente fica só na janela dele (`src/apps/Boundary.tsx`).
 
 ## Janelas, menus e pastas

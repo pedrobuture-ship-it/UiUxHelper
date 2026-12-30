@@ -1,9 +1,10 @@
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; margin: 0; overflow: hidden; }
 body { font: 13px 'Noto Sans', system-ui, sans-serif; color: #fcfcfc; color-scheme: dark; user-select: none; }
-button, input, select { font: inherit; color: inherit; }
-input[type='checkbox'] { accent-color: #3daee9; }
-:focus-visible { outline: 2px solid #3daee9; outline-offset: 1px; }
+/* O CSS do Astryx fica em camadas (@layer), que perdem para qualquer regra solta: dentro do quadro dele (.ax) estas não entram. O mesmo vale para o Cloudscape (.cs), que tem estilos próprios, e para o React Spectrum (.sp), também em camadas. */
+button:not(:where(.ax *, .cs *, .sp *, [class*='awsui'])), input:not(:where(.ax *, .cs *, .sp *, [class*='awsui'])), select:not(:where(.ax *, .cs *, .sp *, [class*='awsui'])) { font: inherit; color: inherit; }
+input[type='checkbox']:not(:where(.ax *, .cs *, .sp *, [class*='awsui'])) { accent-color: #3daee9; }
+:focus-visible:not(:where(.ax *, .cs *, .sp *, [class*='awsui'])) { outline: 2px solid #3daee9; outline-offset: 1px; }
 
 /* papéis de parede próprios; a mesma regra pinta as miniaturas do menu */
 .shell { --panel: 46px; height: 100%; display: flex; flex-direction: column; }
@@ -361,7 +362,7 @@ a.file { color: inherit; text-align: center; text-decoration: none; }
 .page h4 { margin: 14px 0 6px; font-size: 13px; }
 .page a:where(:not([class*='ButtonBase'], [data-baseweb])) { color: var(--colorBrandForegroundLink); }
 .page code { font: 12px ui-monospace, monospace; }
-.page ul { display: flex; flex-direction: column; gap: 4px; }
+.page ul:where(:not([class*='awsui'])) { display: flex; flex-direction: column; gap: 4px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
 .info { display: flex; flex-direction: column; gap: 4px; padding: 12px; border: 1px solid var(--colorNeutralStroke2); border-radius: 6px; background: var(--colorNeutralBackground2); }
 .table-scroll { overflow-x: auto; }
@@ -410,7 +411,7 @@ a.file { color: inherit; text-align: center; text-decoration: none; }
 .chip { display: inline-block; width: 12px; height: 12px; margin-right: 5px; vertical-align: -1px; border: 1px solid var(--colorNeutralStroke1); border-radius: 3px; }
 .page td .copy.bar { padding: 0; }
 .page td .bar code:first-of-type { min-width: 0; white-space: nowrap; }
-.page ol { display: flex; flex-direction: column; gap: 4px; margin: 0; padding-left: 20px; }
+.page ol:where(:not([class*='awsui'])) { display: flex; flex-direction: column; gap: 4px; margin: 0; padding-left: 20px; }
 
 /* janela de licenças */
 .licenses { height: 100%; overflow: auto; padding: 20px max(20px, calc(50% - 340px)) 28px; line-height: 1.55; user-select: text; overflow-wrap: break-word; }

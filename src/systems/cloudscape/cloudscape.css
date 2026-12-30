@@ -1,0 +1,18 @@
+/* Ajustes do quadro. O CSS global do Cloudscape entra limitado a .cs (ver vite.config.ts). */
+.cs { display: flex; flex-direction: column; width: 100%; min-height: 100%; text-align: left; }
+.cs > .stage-frame { flex: 1; }
+.knobs .cs { display: block; min-height: 0; }
+.knobs .cs .stage-frame { background: none !important; }
+.cs-portal { display: contents; }
+/* Ocupa a largura do quadro: tabelas, contêineres e campos não se centralizam sozinhos. */
+.cs-wide { width: min(640px, 100%); min-width: 0; }
+.cs-field { width: min(380px, 100%); min-width: 0; }
+.cs-full { width: 100%; min-width: 0; }
+/* Os estilos de lista e tabela do site não valem para as peças do Cloudscape. */
+.cs :is(.usage, .page) :is(ul, ol)[class*='awsui'] { gap: 0; padding-left: 0; }
+.cs :is(.usage, .page) table[class*='awsui'] { font-size: inherit; }
+/* App layout em miniatura: a caixa rola sozinha. */
+.cs-screen { overflow: auto; position: relative; isolation: isolate; }
+/* Campos simples das páginas de fundamentos: sem os estilos globais do site, seguem o tema do quadro. */
+.cs .page label.control input { padding: 4px 8px; font: inherit; color: inherit; background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke1); border-radius: 8px; }
+.cs .page label.control input:focus-visible { outline: 2px solid var(--colorStrokeFocus2); outline-offset: 1px; }

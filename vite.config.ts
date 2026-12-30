@@ -1,5 +1,7 @@
 import react from '@vitejs/plugin-react'
 import type { Plugin } from 'postcss'
+import { fileURLToPath } from 'node:url'
+import macros from 'unplugin-parcel-macros'
 import { defineConfig } from 'vite'
 import { licencas } from './licencas'
 
@@ -41,13 +43,98 @@ const scopeGovbr: Plugin = {
   },
 }
 
+/**
+ * O CSS do Astryx vale para a página toda (reset e tokens em :root), e o Theme dele repete o nome do tema no
+ * <html>. Aqui tudo passa a valer só dentro do quadro .ax. As camadas (@layer) da biblioteca são mantidas.
+ */
+const scopeAstryx: Plugin = {
+  postcssPlugin: 'escopo-astryx',
+  Once(root) {
+    const file = root.source?.input.file ?? ''
+    if (!/@astryxdesign[\\/][\w-]+[\\/].*\.css$/.test(file)) return
+    const reset = /reset\.css$/.test(file)
+    // O @scope de cada tema nunca pode começar no <html>.
+    root.walkAtRules('scope', (at) => {
+      at.params = at.params.replace(/^\((\[data-astryx-theme="[\w-]+"\])\)/, '($1:where(:not(html)))')
+    })
+    root.walkRules((rule) => {
+      for (let parent = rule.parent as { type?: string; name?: string; parent?: unknown } | undefined; parent; parent = parent.parent as typeof parent) {
+        if (parent.type === 'atrule' && (parent.name === 'scope' || parent.name?.endsWith('keyframes'))) return
+      }
+      // Esquema de cores do documento: quem decide é o Theme do quadro.
+      if (rule.selectors.every((s) => /^(:root|html|:where\(html)/.test(s)) && rule.nodes.every((n) => n.type !== 'decl' || n.prop === 'color-scheme')) {
+        rule.remove()
+        return
+      }
+      rule.selectors = rule.selectors.map((s) => {
+        if (s === ':root') return '.ax'
+        if (!reset) return s
+        const page = s.replace(/^:where\((?:html|body)\)/, ':where(.ax)')
+        return page === s ? `:where(.ax) ${s}` : page
+      })
+    })
+  },
+}
+
+/**
+ * O CSS dos componentes do Cloudscape usa classes próprias; só o global-styles (normalize e fonte) vale para a
+ * página toda. Aqui os seletores dele passam a valer apenas dentro do quadro .cs, sem ganhar especificidade.
+ */
+const scopeCloudscape: Plugin = {
+  postcssPlugin: 'escopo-cloudscape',
+  Once(root) {
+    const file = root.source?.input.file ?? ''
+    // Os tokens são declarados no body, e vários apontam para outros: sem declará-los de novo no elemento que
+    // recebe `.awsui-dark-mode` (o quadro e o que é levado para fora dele), ficariam com o valor claro.
+    // `.cs-light` é o contrário: um trecho claro dentro do quadro escuro (página “Modos visuais”).
+    if (/@cloudscape-design[\\/]components[\\/]internal[\\/]base-theme[\\/]/.test(file)) {
+      root.walkRules((rule) => {
+        if (rule.selector.trim() === 'body') rule.selector = 'body, :where(.cs, .cs-light, .awsui-dark-mode)'
+      })
+      return
+    }
+    if (!/@cloudscape-design[\\/]global-styles[\\/]index\.css$/.test(file)) return
+    root.walkRules((rule) => {
+      const parent = rule.parent as { type?: string; name?: string } | undefined
+      if (parent?.type === 'atrule' && parent.name?.endsWith('keyframes')) return
+      rule.selectors = rule.selectors.map((s) => {
+        if (s.includes('.awsui-')) return s
+        const rest = s.replace(/^(?:html|body)(?![\w-])/, '')
+        return rest === s ? `:where(.cs) ${s}` : `:where(.cs)${rest}`
+      })
+    })
+  },
+}
+
+/**
+ * O Provider do React Spectrum baixa a Adobe Clean, fonte proprietária da Adobe, dos servidores dela. Este site não
+ * tem licença para usá-la: o módulo que faz isso é trocado por um vazio (ver systems/spectrum/noAdobeFonts.ts).
+ */
+const noAdobeFonts = {
+  name: 'sem-fontes-da-adobe',
+  // Antes do resolvedor do Vite, que senão responderia primeiro.
+  enforce: 'pre' as const,
+  resolveId(source: string, importer?: string) {
+    if (source === './Fonts.mjs' && /@react-spectrum[\\/]s2[\\/]dist[\\/]private[\\/]/.test(importer ?? '')) {
+      return fileURLToPath(new URL('./src/systems/spectrum/noAdobeFonts.ts', import.meta.url))
+    }
+  },
+}
+
 export default defineConfig({
-  plugins: [react(), licencas()],
+  // macros vem antes do react: gera em tempo de build o CSS de `style()` do React Spectrum.
+  plugins: [macros.vite(), noAdobeFonts, react(), licencas()],
   // No `npm run dev`, prepara de uma vez as bibliotecas de todos os componentes. Descobrindo uma só ao abrir
   // a janela, o Vite recarrega a página no meio (acontecia no “Comparar com”).
-  optimizeDeps: { entries: ['index.html', 'src/**/*.{ts,tsx}'] },
+  // O mesmo desvio das fontes vale para as dependências preparadas pelo servidor de desenvolvimento. A macro
+  // `style` só existe em tempo de build: não é dependência do navegador, e sem excluí-la a varredura falha.
+  optimizeDeps: {
+    entries: ['index.html', 'src/**/*.{ts,tsx}'],
+    exclude: ['@react-spectrum/s2/style'],
+    rolldownOptions: { plugins: [noAdobeFonts] },
+  },
   css: {
-    postcss: { plugins: [scopeRoot, scopeGovbr] },
+    postcss: { plugins: [scopeRoot, scopeGovbr, scopeAstryx, scopeCloudscape] },
     preprocessorOptions: { scss: { quietDeps: true } },
   },
 })

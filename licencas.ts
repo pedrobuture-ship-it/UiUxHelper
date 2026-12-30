@@ -15,6 +15,9 @@ const reviewed: Record<string, string> = {
   '@fortawesome/fontawesome-free@5': 'CC-BY-4.0 AND OFL-1.1 AND MIT',
 }
 
+/** Subpastas que alguns pacotes usam para as licenças do que embutem (fontes e paletas do Astryx). */
+const nested = ['fonts', 'src/theme/syntax']
+
 const read = (path: string) => readFileSync(path, 'utf8').trim()
 
 /** Pasta de um pacote, procurada como o Node faz: subindo pelos node_modules. */
@@ -42,7 +45,11 @@ function notices(warn: (message: string) => void) {
     const checked = reviewed[`${pkg.name}@${String(pkg.version).split('.')[0]}`]
     const license = checked ?? String(pkg.license ?? 'não declarada')
     if (!checked && !allowed.test(license)) warn(`licença a conferir antes de publicar: ${pkg.name} (${license})`)
-    const files = readdirSync(dir).filter((f) => /^(licen[cs]e|notice|copying)/i.test(f) && statSync(join(dir, f)).isFile())
+    const files = readdirSync(dir).filter((f) => /^(licen[cs]e|notice|copying|third[-_]party[-_]licen[cs]es)/i.test(f) && statSync(join(dir, f)).isFile())
+    // Fontes e trechos de terceiros que vêm dentro do pacote, com licença própria.
+    for (const folder of nested.filter((f) => existsSync(join(dir, f)))) {
+      files.push(...readdirSync(join(dir, folder)).filter((f) => /licen[cs]e/i.test(f)).map((f) => join(folder, f)))
+    }
     const author = typeof pkg.author === 'string' ? pkg.author : pkg.author?.name
     const source = typeof pkg.repository === 'string' ? pkg.repository : pkg.repository?.url
     const body = files.length
