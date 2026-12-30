@@ -13,6 +13,11 @@ A licença MIT deste projeto (arquivo `LICENSE`) cobre o código e os textos daq
 | Biblioteca | De | Licença |
 | --- | --- | --- |
 | Fluent UI e Fluent Icons | Microsoft | MIT |
+| Astryx (core e sete temas), Copyright (c) 2026 Meta Platforms, Inc. | Meta | MIT |
+| StyleX | Meta | MIT |
+| Lucide (ícones do Astryx) | Lucide Icons and Contributors | ISC |
+| Fontes dos temas do Astryx: Albert Sans, Crimson Text, DM Sans, Figtree, Fraunces, Fustat, JetBrains Mono, Manufacturing Consent, Montserrat, Outfit, Playwrite US Trad, Poppins, Sarina e UnifrakturMaguntia | Autores de cada fonte | OFL-1.1 |
+| Paletas de código do Astryx: One Dark Pro, Dracula, Monokai, Nord, Tokyo Night, Catppuccin e GitHub | Autores de cada tema | MIT |
 | Primer React, Primitives e Octicons | GitHub | MIT |
 | Carbon | IBM | Apache-2.0 |
 | Base Web e Styletron | Uber | MIT |

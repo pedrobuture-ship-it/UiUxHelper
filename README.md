@@ -69,6 +69,17 @@ Cada `Frame` e componente é carregado sob demanda, então uma empresa nova não
 - Cookiebar e Scrim não têm componente React: os exemplos são a marcação do core.
 - Não use o brasão, a marca gov.br nem o botão oficial de login, e mantenha órgãos, sistemas e pessoas dos exemplos inventados.
 
+## Particularidades do Astryx
+
+- O CSS vem pronto, em camadas. Um plugin PostCSS em `vite.config.ts` limita tudo a `.ax`, e as regras globais de campo e foco de `styles.css` não se aplicam dentro dele.
+- Os textos internos saem em português pelo `InternationalizationProvider` do `astryx/Frame.tsx`.
+- `Dialog`, `AlertDialog`, `Drawer`, `BottomSheet`, `Lightbox` e `CommandPalette` usam a camada superior do navegador: ao clicar, cobrem a tela inteira, não só a janela.
+- O tema da pasta é o Neutral; os outros seis só são carregados ao abrir o componente Theme.
+- Menus e dicas dependem de posicionamento por âncora do CSS: em navegadores antigos abrem, mas fora do lugar.
+- No servidor de desenvolvimento, a primeira passada do mouse depois de carregar a página pode não abrir a dica do `Tooltip`; na versão publicada abre.
+- O `BottomSheetSwitcher`, descontinuado, ficou de fora.
+- Sem logotipo do Astryx nem da Meta (política de marcas da Meta).
+
 Um erro em um componente fica só na janela dele (`src/apps/Boundary.tsx`).
 
 ## Janelas, menus e pastas
