@@ -122,3 +122,9 @@ export const fieldDocs = [
   { name: 'size' as const, type: "'S' | 'M' | 'L' | 'XL'", default: "'M'", description: 'Tamanho do campo.' },
   { name: 'isDisabled' as const, type: 'boolean', default: 'false', description: 'Desativa o campo.' },
 ]
+
+/** Controles sem o tamanho ou outra chave que o componente não tem. */
+export const without = <T extends { key: string }>(list: T[], ...keys: string[]) => list.filter((c) => !keys.includes(c.key))
+
+/** O React Aria avisa quando um campo ganha ou perde o rótulo já montado; a chave remonta a prévia. */
+export const labelKey = (v: Values) => (v.label ? 'com-rotulo' : 'sem-rotulo')

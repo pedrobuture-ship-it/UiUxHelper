@@ -33,3 +33,7 @@
 /* Caixa que serve de "tela" para o que no site real ocupa a página: navegação, leiaute, conversa. */
 .sp-box { position: relative; contain: layout; overflow: auto; width: 100%; flex: none; border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; }
 .sp-demo { display: grid; place-items: center; min-height: 64px; padding: 12px; border-radius: 8px; background: var(--colorNeutralBackground3); }
+
+/* O React Aria mede o espaço livre pela tela; aqui o limite é a janela do visualizador. Listas longas rolam. */
+.overlay-host:has(> .sp-portal) { container-type: size; }
+.sp-portal [data-placement] :is([role='listbox'], [role='menu']) { max-height: 45cqh; }
