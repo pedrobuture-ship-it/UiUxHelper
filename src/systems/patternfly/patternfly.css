@@ -51,3 +51,6 @@
 /* Na coluna dos exemplos, as peças pequenas não se esticam. */
 .ptf .example-box > :is(.pf-v6-c-button, .pf-v6-c-menu-toggle, .pf-v6-c-label, .pf-v6-c-badge, .pf-v6-c-switch, .pf-v6-c-toggle-group) { align-self: flex-start; }
 .ptf .example-box .pf-v6-c-action-list, .ptf .example-box .pf-v6-c-action-list__group { flex-wrap: wrap; }
+.ptf .ptf-skip-shown { inset-inline-start: var(--pf-t--global--spacer--md); }
+/* A tela de entrada é feita para a janela inteira: na prévia ela cresce conforme o conteúdo. */
+.ptf .ptf-login .pf-v6-c-login { min-height: 0; }
