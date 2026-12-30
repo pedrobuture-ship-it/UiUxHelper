@@ -15,7 +15,7 @@ export function Launcher({ onOpen }: { onOpen: (target: Target) => void }) {
         normalize(`${c.name} ${c.category} ${system.name} ${system.vendor}`).includes(q),
       ),
     }))
-    .filter((g) => g.components.length > 0)
+    .filter((g) => g.components.length > 0 || normalize(`${g.system.name} ${g.system.vendor}`).includes(q))
   const first = groups[0]
 
   return (
@@ -30,7 +30,9 @@ export function Launcher({ onOpen }: { onOpen: (target: Target) => void }) {
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === 'Enter' && first) {
-              onOpen({ kind: 'component', systemId: first.system.id, componentId: first.components[0].id })
+              const systemId = first.system.id
+              const component = first.components[0]
+              onOpen(component ? { kind: 'component', systemId, componentId: component.id } : { kind: 'folder', systemId })
             }
           }}
         />

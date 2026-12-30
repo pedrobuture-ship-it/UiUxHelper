@@ -1,8 +1,19 @@
+import { BookOpenRegular, CodeRegular, ColorRegular, RocketRegular } from '@fluentui/react-icons'
 import { ComponentIcon } from '../desktop/icons'
-import type { DesignSystem } from '../systems/types'
+import type { DesignSystem, DocLink } from '../systems/types'
 import type { Target } from '../wm/useWindows'
 
+const docIcons: Record<DocLink['kind'], typeof BookOpenRegular> = {
+  components: BookOpenRegular,
+  foundations: ColorRegular,
+  start: RocketRegular,
+  repo: CodeRegular,
+}
+
 export function Explorer({ system, onOpen }: { system: DesignSystem; onOpen: (target: Target) => void }) {
+  const docs = system.docs ?? []
+  const count = system.components.length + docs.length
+
   return (
     <div className="explorer">
       <div className="address">
@@ -29,13 +40,26 @@ export function Explorer({ system, onOpen }: { system: DesignSystem; onOpen: (ta
             </div>
           </section>
         ))}
+        {docs.length > 0 && (
+          <section>
+            <h2>Documentação oficial</h2>
+            <div>
+              {docs.map((doc) => (
+                <a key={doc.url} className="file" href={doc.url} title={doc.url} target="_blank" rel="noreferrer">
+                  <ComponentIcon glyph={docIcons[doc.kind]} />
+                  <span>{doc.name} ↗</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
       <div className="statusbar">
         <span>
-          {system.components.length} {system.components.length === 1 ? 'item' : 'itens'}
+          {count} {count === 1 ? 'item' : 'itens'}
         </span>
         <a href={system.docsUrl} target="_blank" rel="noreferrer">
-          Documentação oficial ↗
+          Site oficial ↗
         </a>
       </div>
     </div>

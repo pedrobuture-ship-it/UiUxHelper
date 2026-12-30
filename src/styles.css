@@ -25,6 +25,8 @@ input[type='checkbox'] { accent-color: #3daee9; }
 .file svg { width: 48px; height: 48px; }
 .file:hover { background: #3daee92b; border-color: #3daee9aa; }
 .desktop-icons .file { text-shadow: 0 1px 3px #000c; }
+.desktop-icons small { color: #b6bec6; font-size: 11px; }
+a.file { color: inherit; text-align: center; text-decoration: none; }
 
 /* janela estilo Breeze */
 .window {

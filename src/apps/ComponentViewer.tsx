@@ -30,7 +30,7 @@ export function ComponentViewer({ system, component }: { system: DesignSystem; c
 
 function PageView({ system, component, doc }: { system: DesignSystem; component: ComponentEntry; doc: PageDoc }) {
   const [dark, setDark] = useState(true)
-  const Frame = useMemo(() => lazy(system.loadFrame), [system])
+  const Frame = useMemo(() => lazy(system.loadFrame!), [system])
 
   return (
     <div className="viewer">
@@ -64,7 +64,7 @@ function Loaded({ system, component, doc }: { system: DesignSystem; component: C
   const [copied, setCopied] = useState(false)
   const id = useId()
   const [host, setHost] = useState<HTMLElement | null>(null)
-  const Frame = useMemo(() => lazy(system.loadFrame), [system])
+  const Frame = useMemo(() => lazy(system.loadFrame!), [system])
 
   const lines = doc.code(values)
   // A mudança pode não gerar linha: o valor padrão não precisa ser escrito.

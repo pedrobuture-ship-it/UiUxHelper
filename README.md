@@ -27,8 +27,9 @@ Crie `src/systems/<empresa>/pages/<id>.tsx` exportando um `PageDoc` (o component
 
 ## Adicionar uma empresa
 
-1. Crie `src/systems/<empresa>/` com `index.ts` (`DesignSystem`) e `Frame.tsx` (provider e tema).
+1. Crie `src/systems/<empresa>/index.ts` (`DesignSystem`) com os links da documentação em `docs`.
 2. Inclua em `src/systems/registry.ts`.
+3. Ao adicionar o primeiro componente, crie também `Frame.tsx` (provider e tema) e aponte `loadFrame` para ele.
 
 Cada `Frame` e componente é carregado sob demanda, então uma empresa nova não pesa no carregamento inicial. CSS global de uma biblioteca vaza para a página: nesse caso, isole o preview com Shadow DOM ou iframe dentro do `Frame`.
 

@@ -72,15 +72,24 @@ export interface ComponentEntry {
   load: () => Promise<{ default: ComponentDoc | PageDoc }>
 }
 
+/** Link para uma página específica da documentação oficial. */
+export interface DocLink {
+  kind: 'components' | 'foundations' | 'start' | 'repo'
+  name: string
+  url: string
+}
+
 /** Uma empresa / design system. Cada um vira uma pasta na área de trabalho. */
 export interface DesignSystem {
   id: string
   name: string
   vendor: string
   docsUrl: string
+  /** Links mostrados na pasta. */
+  docs?: DocLink[]
   /** Ordem das categorias na pasta e no lançador. */
   categories: string[]
-  /** Tema e estilos do design system, isolados em volta do preview. */
-  loadFrame: () => Promise<{ default: ComponentType<{ dark: boolean; children: ReactNode }> }>
+  /** Tema e estilos do design system, isolados em volta do preview. Obrigatório quando há componentes. */
+  loadFrame?: () => Promise<{ default: ComponentType<{ dark: boolean; children: ReactNode }> }>
   components: ComponentEntry[]
 }

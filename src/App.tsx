@@ -77,6 +77,7 @@ export function App() {
               <button className="file" onClick={() => open({ kind: 'folder', systemId: system.id })}>
                 <FolderIcon />
                 <span>{system.name}</span>
+                <small>{system.vendor}</small>
               </button>
             </li>
           ))}
