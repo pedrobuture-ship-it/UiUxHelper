@@ -4,6 +4,8 @@ import { ComponentViewer } from './apps/ComponentViewer'
 import { Explorer } from './apps/Explorer'
 import { LicensesLink } from './desktop/About'
 import { useContextMenu } from './desktop/ContextMenu'
+import { DesktopIcons } from './desktop/DesktopIcons'
+import { usePrefs } from './desktop/prefs'
 import { createMenus, MenusContext } from './desktop/menus'
 import { ComponentIcon, FolderIcon } from './desktop/icons'
 import { Launcher } from './desktop/Launcher'
@@ -83,6 +85,7 @@ export function App() {
   }, [])
 
   const menu = useContextMenu()
+  const { wallpaper } = usePrefs()
   const menus = createMenus({ windows, active, dispatch, snapping, open, help: () => setHelp(true), launcher: () => setLauncherOpen(true) })
 
   useShortcuts({
@@ -96,23 +99,13 @@ export function App() {
 
   return (
     <MenusContext.Provider value={menus}>
-    <div className="shell">
+    <div className="shell" data-wallpaper={wallpaper}>
       <main
         className="desktop"
         onPointerDown={() => setLauncherOpen(false)}
         onContextMenu={(e) => !(e.target as Element).closest('.window, .assist, .flyout, .divider') && menu(e, menus.desktop())}
       >
-        <ul className="desktop-icons">
-          {systems.map((system) => (
-            <li key={system.id}>
-              <button className="file" onClick={() => open({ kind: 'folder', systemId: system.id })} onContextMenu={(e) => menu(e, menus.folder(system))}>
-                <FolderIcon system={system} />
-                <span>{system.name}</span>
-                <small>{system.vendor}</small>
-              </button>
-            </li>
-          ))}
-        </ul>
+        <DesktopIcons onOpen={open} />
         <p className="about">
           Projeto independente, sem vínculo com as empresas citadas. <LicensesLink />
         </p>

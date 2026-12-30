@@ -5,22 +5,29 @@ button, input, select { font: inherit; color: inherit; }
 input[type='checkbox'] { accent-color: #3daee9; }
 :focus-visible { outline: 2px solid #3daee9; outline-offset: 1px; }
 
-/* papel de parede próprio: planos diagonais */
-.shell {
-  --panel: 46px;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
+/* papéis de parede próprios; a mesma regra pinta as miniaturas do menu */
+.shell { --panel: 46px; height: 100%; display: flex; flex-direction: column; }
+[data-wallpaper='diagonais'] {
   background:
     linear-gradient(118deg, transparent 52%, #3daee92e 52.1%, #3daee908 70%, transparent 70.1%),
     linear-gradient(62deg, transparent 38%, #8e5bd62b 38.1%, #8e5bd608 60%, transparent 60.1%),
     linear-gradient(145deg, transparent 64%, #f6821f26 64.1%, transparent 82%),
     radial-gradient(circle at 75% 25%, #24506e 0, #1a2b42 40%, #12151f 100%);
 }
+[data-wallpaper='serra'] { background: #141a2c url('./assets/serra.svg') center bottom / cover no-repeat; }
+[data-wallpaper='preto'] { background: #000; }
+.thumb { width: 40px; height: 26px; border: 1px solid #4d5258; border-radius: 3px; }
+.menu-icon:has(.thumb) { width: 40px; height: 26px; }
+[aria-checked='true'] .thumb { border: 2px solid #3daee9; }
 .desktop { position: relative; flex: 1; min-height: 0; overflow: hidden; isolation: isolate; }
 
 /* ícones */
 .desktop-icons { list-style: none; margin: 0; padding: 12px; display: flex; flex-direction: column; flex-wrap: wrap; gap: 8px; height: 100%; width: max-content; }
+/* na grade, só os ícones pegam o ponteiro: o resto continua sendo área de trabalho */
+.desktop-icons.free { position: absolute; inset: 0; width: auto; padding: 0; pointer-events: none; }
+.free li { position: absolute; width: 86px; pointer-events: auto; }
+.free li.moving { z-index: 1; opacity: .8; }
+.free .file { touch-action: none; }
 .about { position: absolute; right: 12px; bottom: 4px; margin: 0; font-size: 11px; color: #b6bec6; text-shadow: 0 1px 3px #000c; }
 .about a, .launcher footer a { color: #3daee9; }
 .folder text { fill: #fff; font: 700 11px 'Noto Sans', system-ui, sans-serif; text-anchor: middle; text-shadow: none; }

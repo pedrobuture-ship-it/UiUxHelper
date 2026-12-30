@@ -52,9 +52,11 @@ const index = systems.flatMap((system) =>
 )
 
 /** Sem texto, lista as pastas. Com texto, todas as palavras precisam casar; o melhor nome vem primeiro. */
-export function search(query: string): Result[] {
+export function search(query: string, favorites: string[] = []): Result[] {
   const terms = normalize(query).split(/\s+/).filter(Boolean)
-  if (!terms.length) return systems.map((system) => ({ system }))
+  // As favoritas vêm primeiro; o resto mantém a ordem das pastas.
+  const starred = (id: string) => Number(favorites.includes(id))
+  if (!terms.length) return [...systems].sort((a, b) => starred(b.id) - starred(a.id)).map((system) => ({ system }))
   return index
     .map((item) => {
       // Um equivalente vale um pouco menos que a palavra digitada.

@@ -4,6 +4,7 @@ import { LicensesLink } from './About'
 import { useContextMenu } from './ContextMenu'
 import { ComponentIcon, FolderIcon, LauncherIcon } from './icons'
 import { useMenus } from './menus'
+import { usePrefs } from './prefs'
 import { expand, normalize, search, type Result } from './search'
 
 const limit = 50
@@ -29,7 +30,7 @@ function Name({ text, query }: { text: string; query: string }) {
 export function Launcher({ onOpen }: { onOpen: (target: Target) => void }) {
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState(0)
-  const found = search(query)
+  const found = search(query, usePrefs().favorites)
   const results = found.slice(0, limit)
   const menu = useContextMenu()
   const menus = useMenus()

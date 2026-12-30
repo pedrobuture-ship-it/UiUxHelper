@@ -6,6 +6,7 @@ import { windowId, type Dispatch, type Target, type Win } from '../wm/useWindows
 import type { Snapping } from '../wm/Window'
 import type { MenuEntry, MenuItem } from './ContextMenu'
 import { FolderIcon } from './icons'
+import { getPrefs, setPrefs, toggleFavorite, wallpapers } from './prefs'
 
 export const linkTo = (target: Target) => `${location.origin}${location.pathname}#/${windowId(target)}`
 export const copy = (text: string) => void navigator.clipboard?.writeText(text).catch(() => {})
@@ -70,6 +71,11 @@ export function createMenus({ active, dispatch, snapping, open, help, launcher }
   const link = (target: Target): MenuItem => ({ label: 'Copiar link', run: () => copy(linkTo(target)) })
   const official = (url: string, label = 'Abrir site oficial ↗'): MenuItem => ({ label, run: () => external(url) })
 
+  const favorite = (system: DesignSystem): MenuItem => ({
+    label: getPrefs().favorites.includes(system.id) ? 'Remover dos favoritos' : 'Adicionar aos favoritos',
+    run: () => toggleFavorite(system.id),
+  })
+
   return {
     component(system: DesignSystem, component: ComponentEntry, from?: Target): MenuEntry[] {
       const target: Target = { kind: 'component', systemId: system.id, componentId: component.id }
@@ -84,11 +90,11 @@ export function createMenus({ active, dispatch, snapping, open, help, launcher }
 
     folder(system: DesignSystem): MenuEntry[] {
       const target: Target = { kind: 'folder', systemId: system.id }
-      return [{ label: 'Abrir', run: () => open(target) }, { label: 'Abrir ao lado', run: () => beside(target) }, 'separator', link(target), official(system.docsUrl)]
+      return [{ label: 'Abrir', run: () => open(target) }, { label: 'Abrir ao lado', run: () => beside(target) }, favorite(system), 'separator', link(target), official(system.docsUrl)]
     },
 
     explorer(system: DesignSystem): MenuEntry[] {
-      return [link({ kind: 'folder', systemId: system.id }), official(system.docsUrl), 'separator', { label: 'Atalhos do teclado', hint: 'Alt Shift H', run: help }]
+      return [favorite(system), link({ kind: 'folder', systemId: system.id }), official(system.docsUrl), 'separator', { label: 'Atalhos do teclado', hint: 'Alt Shift H', run: help }]
     },
 
     /** Dentro de um componente ou página aberta; `extra` são as ações que só o visualizador sabe fazer. */
@@ -117,6 +123,17 @@ export function createMenus({ active, dispatch, snapping, open, help, launcher }
       return [
         { label: 'Lançador de aplicativos', hint: 'Ctrl K', run: launcher },
         { label: 'Mostrar área de trabalho', run: () => dispatch({ type: 'showDesktop' }) },
+        'separator',
+        { label: 'Organizar ícones', disabled: !Object.keys(getPrefs().positions).length, run: () => setPrefs({ positions: {} }) },
+        {
+          label: 'Papel de parede',
+          items: wallpapers.map((w) => ({
+            label: w.name,
+            icon: <span className="thumb" data-wallpaper={w.id} />,
+            checked: getPrefs().wallpaper === w.id,
+            run: () => setPrefs({ wallpaper: w.id }),
+          })),
+        },
         'separator',
         { label: 'Atalhos do teclado', hint: 'Alt Shift H', run: help },
       ]

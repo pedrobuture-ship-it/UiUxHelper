@@ -170,7 +170,7 @@ function Menu({ items, at, close, back, focusFirst }: MenuProps) {
               item.run?.()
             }}
           >
-            <span className="menu-icon">{item.checked ? '●' : item.icon}</span>
+            <span className="menu-icon">{item.icon ?? (item.checked ? '●' : null)}</span>
             <span className="menu-label">{item.label}</span>
             {item.hint && <small>{item.hint}</small>}
             {item.items && <span className="menu-arrow">▸</span>}
