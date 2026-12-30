@@ -1,5 +1,5 @@
 import {
-  AppsRegular, ArrowAutofitWidthRegular, ArrowDownloadRegular, ArrowUploadRegular, ButtonRegular, CalendarAddRegular, CalendarEditRegular, CalendarLtrRegular, CalendarMonthRegular, CalendarWeekNumbersRegular, CheckboxCheckedRegular, ChevronDownRegular, ChevronRightRegular, CircleRegular, ClockRegular, ColumnTripleRegular, CursorClickRegular, DismissRegular, FlashRegular, FormRegular, GridRegular, GroupRegular, LineHorizontal3Regular, LinkRegular, LinkSquareRegular, MoreHorizontalRegular, NavigationRegular, NumberSymbolRegular, NumberSymbolSquareRegular, OptionsRegular, PanelBottomRegular, PanelLeftContractRegular, PanelLeftRegular, RadioButtonRegular, SearchRegular, SquareHintRegular, SquareRegular, TabDesktopRegular, TextBoldRegular, TextBulletListSquareSearchRegular, TextBulletListTreeRegular, TextboxMoreRegular, TextboxRegular, ToggleLeftRegular, ToggleRightRegular,
+  AppsRegular, ArrowAutofitWidthRegular, ArrowDownloadRegular, ArrowUploadRegular, ButtonRegular, CalendarAddRegular, CalendarEditRegular, CalendarLtrRegular, CalendarMonthRegular, CalendarWeekNumbersRegular, CheckboxCheckedRegular, ChevronCircleDownRegular, ChevronDownRegular, ChevronDownUpRegular, ChevronRightRegular, CircleRegular, ClockRegular, ColumnTripleRegular, CursorClickRegular, DismissRegular, DocumentRegular, FlashRegular, FormRegular, GridDotsRegular, GridRegular, GroupRegular, IconsRegular, ImageRegular, LineHorizontal1Regular, LineHorizontal3Regular, LinkRegular, LinkSquareRegular, ListRegular, MoreHorizontalRegular, NavigationRegular, NumberSymbolRegular, NumberSymbolSquareRegular, OptionsRegular, PanelBottomRegular, PanelLeftContractRegular, PanelLeftRegular, PeopleRegular, PersonRegular, RadioButtonRegular, SearchRegular, ShapesRegular, SquareHintRegular, SquareRegular, SquareShadowRegular, TabDesktopRegular, TableRegular, TagMultipleRegular, TagRegular, TextBoldRegular, TextBulletListSquareSearchRegular, TextBulletListTreeRegular, TextboxMoreRegular, TextboxRegular, ToggleLeftRegular, ToggleRightRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 // A ordem das camadas do CSS da biblioteca precisa vir antes de qualquer componente.
@@ -10,6 +10,7 @@ const formularios = 'Formulários'
 const datas = 'Datas e horas'
 const cor = 'Cor'
 const navegacao = 'Navegação'
+const conteudo = 'Coleções e conteúdo'
 
 type Load = ComponentEntry['load']
 const modules = import.meta.glob<Awaited<ReturnType<Load>>>(['./components/*.tsx', './pages/*.tsx'])
@@ -41,7 +42,7 @@ export const spectrum: DesignSystem = {
     { kind: 'start', name: 'Instalação', url: 'https://react-spectrum.adobe.com/getting-started' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/adobe/react-spectrum' },
   ],
-  categories: [acoes, formularios, datas, cor, navegacao],
+  categories: [acoes, formularios, datas, cor, navegacao, conteudo],
   loadFrame: () => import('./Frame'),
   components: [
     entry(acoes, 'button', 'Button', CursorClickRegular, 'Ações, com quatro níveis de ênfase e variantes especiais.'),
@@ -90,5 +91,20 @@ export const spectrum: DesignSystem = {
     entry(navegacao, 'sidenav', 'SideNav', PanelLeftRegular, 'Navegação lateral.'),
     entry(navegacao, 'sidenavpanel', 'SideNavPanel', PanelLeftContractRegular, 'Lateral que recolhe para ícones.'),
     entry(navegacao, 'treeview', 'TreeView', TextBulletListTreeRegular, 'Hierarquia que abre e fecha.'),
+    entry(conteudo, 'tableview', 'TableView', TableRegular, 'Dados em linhas e colunas.'),
+    entry(conteudo, 'listview', 'ListView', ListRegular, 'Lista de itens com ações.'),
+    entry(conteudo, 'cardview', 'CardView', GridDotsRegular, 'Coleção de cartões.'),
+    entry(conteudo, 'card', 'Card', SquareShadowRegular, 'Resumo de um objeto.'),
+    entry(conteudo, 'taggroup', 'TagGroup', TagMultipleRegular, 'Rótulos, filtros e categorias.'),
+    entry(conteudo, 'accordion', 'Accordion', ChevronDownUpRegular, 'Várias seções que abrem e fecham.'),
+    entry(conteudo, 'disclosure', 'Disclosure', ChevronCircleDownRegular, 'Uma seção que abre e fecha.'),
+    entry(conteudo, 'divider', 'Divider', LineHorizontal1Regular, 'Separa grupos.'),
+    entry(conteudo, 'avatar', 'Avatar', PersonRegular, 'Representa uma pessoa ou organização.'),
+    entry(conteudo, 'avatargroup', 'AvatarGroup', PeopleRegular, 'Várias pessoas juntas.'),
+    entry(conteudo, 'image', 'Image', ImageRegular, 'Imagem com carregamento e erro.'),
+    entry(conteudo, 'labeledvalue', 'LabeledValue', TagRegular, 'Valor só de leitura, com rótulo.'),
+    entry(conteudo, 'illustratedmessage', 'IllustratedMessage', DocumentRegular, 'Ilustração com mensagem.'),
+    entry(conteudo, 'icons', 'Ícones', IconsRegular, 'Os ícones do pacote.'),
+    entry(conteudo, 'illustrations', 'Ilustrações', ShapesRegular, 'As ilustrações do pacote.'),
   ],
 }
