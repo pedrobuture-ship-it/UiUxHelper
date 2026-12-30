@@ -8,6 +8,7 @@ import {
   WarningRegular, PanelRightRegular, CommentRegular, WindowNewRegular, AlertRegular, QuestionCircleRegular, TopSpeedRegular, CheckmarkCircleRegular, LayoutRowTwoRegular, SpinnerIosRegular, DropRegular,
   PinRegular, AppGenericRegular, BorderOutsideRegular, SettingsRegular,
   HeartRegular, LightbulbRegular, BracesRegular, AccessibilityRegular, DesignIdeasRegular, CodeRegular,
+  ColorFillRegular, WeatherMoonRegular, TextGrammarCheckmarkRegular, RulerRegular, PhoneLaptopRegular, ShapeUnionRegular, LayerDiagonalRegular, ShapesRegular, PlayCircleRegular, DrawImageRegular, CursorHoverRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
@@ -19,6 +20,7 @@ const display = 'Exibição de dados'
 const feedback = 'Avisos e retorno'
 const other = 'Outros'
 const base = 'Fundamentos · Base'
+const visual = 'Fundamentos · Visual'
 
 type Load = ComponentEntry['load']
 const modules = import.meta.glob<Awaited<ReturnType<Load>>>(['./components/*.tsx', './pages/*.tsx'])
@@ -48,7 +50,7 @@ export const antd: DesignSystem = {
     { kind: 'start', name: 'Começar com React', url: 'https://ant.design/docs/react/introduce/' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/ant-design/ant-design' },
   ],
-  categories: [base, general, layout, navigation, entryData, display, feedback, other],
+  categories: [base, visual, general, layout, navigation, entryData, display, feedback, other],
   loadFrame: () => import('./Frame'),
   components: [
     page(base, 'principles', 'Valores', HeartRegular, 'Os quatro critérios de decisão.'),
@@ -57,6 +59,17 @@ export const antd: DesignSystem = {
     page(base, 'accessibility', 'Acessibilidade', AccessibilityRegular, 'Contraste medido e cuidados.'),
     page(base, 'start-design', 'Começar: design', DesignIdeasRegular, 'Kits e modelos.'),
     page(base, 'start-develop', 'Começar: código', CodeRegular, 'Instalar e configurar.'),
+    page(visual, 'color', 'Cor', ColorFillRegular, 'Paletas e papéis.'),
+    page(visual, 'dark', 'Tema escuro', WeatherMoonRegular, 'O algoritmo escuro.'),
+    page(visual, 'typography', 'Tipografia', TextGrammarCheckmarkRegular, 'Fonte do sistema e escala.'),
+    page(visual, 'spacing', 'Espaçamento', RulerRegular, 'Unidade de 4, grade de 8.'),
+    page(visual, 'layout', 'Leiaute', PhoneLaptopRegular, '24 colunas e cortes.'),
+    page(visual, 'shapes', 'Formas', ShapeUnionRegular, 'Cantos e linhas.'),
+    page(visual, 'elevation', 'Elevação', LayerDiagonalRegular, 'Sombras e alturas.'),
+    page(visual, 'iconography', 'Iconografia', ShapesRegular, 'Três estilos de ícone.'),
+    page(visual, 'motion', 'Movimento', PlayCircleRegular, 'Durações e curvas.'),
+    page(visual, 'illustration', 'Ilustração', DrawImageRegular, 'HiTu e o que vem no pacote.'),
+    page(visual, 'states', 'Estados', CursorHoverRegular, 'Mouse, foco, erro e desativado.'),
     entry(general, 'button', 'Button', CursorClickRegular, 'Dispara uma ação, em cinco níveis de ênfase.'),
     entry(general, 'float-button', 'FloatButton', AddCircleRegular, 'Botão que flutua sobre a página.'),
     entry(general, 'icon', 'Icon', IconsRegular, 'Ícones SVG em três estilos.'),
