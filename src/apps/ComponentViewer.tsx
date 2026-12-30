@@ -24,8 +24,8 @@ export function ComponentViewer({ system, component }: { system: DesignSystem; c
     }
   }, [component])
 
-  if (failed) return <p className="loading">Não foi possível carregar. Recarregue a página.</p>
-  if (!doc) return <p className="loading">Carregando…</p>
+  if (failed) return <p className="wait">Não foi possível carregar. Recarregue a página.</p>
+  if (!doc) return <p className="wait">Carregando…</p>
   if ('Page' in doc) return <PageView system={system} component={component} doc={doc} />
   return <Loaded system={system} component={component} doc={doc} />
 }
@@ -56,7 +56,7 @@ function PageView({ system, component, doc }: { system: DesignSystem; component:
         </a>
       </div>
       <div className="stage usage-tab">
-        <Suspense fallback={<p className="loading">Carregando…</p>}>
+        <Suspense fallback={<p className="wait">Carregando…</p>}>
           <Frame dark={dark}>
             <article className="usage page">
               <doc.Page dark={dark} />
@@ -115,7 +115,7 @@ function Loaded({ system, component, doc }: { system: DesignSystem; component: C
         <div className="playground">
           <div className="main">
             <div className="stage">
-              <Suspense fallback={<p className="loading">Carregando…</p>}>
+              <Suspense fallback={<p className="wait">Carregando…</p>}>
                 <Frame dark={dark}>
                   <span className="stage-label">Resultado</span>
                   <doc.Preview values={values} />
@@ -168,7 +168,7 @@ function Loaded({ system, component, doc }: { system: DesignSystem; component: C
 
       {tab === 'Quando usar' && (
         <div className="stage usage-tab">
-          <Suspense fallback={<p className="loading">Carregando…</p>}>
+          <Suspense fallback={<p className="wait">Carregando…</p>}>
             <Frame dark={dark}>
               <doc.Usage />
             </Frame>

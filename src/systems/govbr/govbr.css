@@ -1,0 +1,73 @@
+/* Ajustes do quadro. O CSS do GOV.BR em si entra com o prefixo .gv (ver vite.config.ts). */
+.gv {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100%;
+  background: var(--background);
+  color: var(--color);
+  color-scheme: light;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-scale-base);
+  line-height: var(--font-line-height-medium);
+  /* A Rawline, fonte oficial, é a Raleway com algarismos alinhados. */
+  font-variant-numeric: lining-nums;
+  /* Nomes que os blocos comuns (systems/page.tsx) usam, apontando para os tokens do GOV.BR. */
+  --colorNeutralBackground1: var(--background);
+  --colorNeutralBackground1Hover: var(--background-alternative);
+  --colorNeutralBackground2: var(--background-alternative);
+  --colorNeutralBackground3: var(--gray-20);
+  --colorNeutralStroke1: var(--gray-40);
+  --colorNeutralStroke2: var(--gray-20);
+  --colorBrandBackground: var(--blue-warm-vivid-70);
+  --colorNeutralForegroundOnBrand: var(--pure-0);
+  --colorBrandForegroundLink: var(--interactive);
+  --colorStrokeFocus2: var(--focus-color);
+  --durationSlow: 300ms;
+  --curveDecelerateMid: cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* O "fundo escuro" do GOV.BR, para o texto e o que não tem versão escura própria. */
+.gv.gv-dark {
+  color-scheme: dark;
+  --background: var(--background-dark);
+  --background-rgb: var(--background-dark-rgb);
+  --background-alternative: var(--blue-warm-vivid-80);
+  --color: var(--color-dark);
+  --color-rgb: var(--color-dark-rgb);
+  --interactive: var(--interactive-dark);
+  --interactive-rgb: var(--interactive-dark-rgb);
+  --visited: var(--visited-dark);
+  --hover: var(--hover-dark);
+  --pressed: var(--pressed-dark);
+  --focus-color: var(--focus-color-dark);
+  --colorNeutralBackground3: var(--blue-warm-vivid-70);
+  --colorNeutralStroke1: var(--blue-warm-vivid-50);
+  --colorNeutralStroke2: var(--blue-warm-vivid-70);
+  --colorBrandBackground: var(--blue-warm-20);
+  --colorNeutralForegroundOnBrand: var(--blue-warm-vivid-90);
+}
+
+/* Sem versão escura no GOV.BR: continuam claros por dentro. */
+.gv-dark .br-tag.interaction-select { --color: var(--color-light); --color-rgb: var(--color-light-rgb); --interactive: var(--interactive-light); color: var(--color-light); }
+.gv-dark .br-skeleton { --interactive-dark: var(--blue-warm-vivid-70); --background-alternative: var(--blue-warm-vivid-80); animation-duration: 1.6s; }
+
+/* Fora do fluxo (camada da janela e calendário) a caixa só leva o CSS, sem pintar nada. */
+.overlay-host > .gv,
+.gv.gv-portal { display: contents; }
+.overlay-host .br-scrim { position: absolute; }
+
+.knobs .gv { display: block; min-height: 0; background: none; }
+.gv-field { width: 100%; max-width: 320px; }
+
+/* O CSS do GOV.BR tem .row (grade) e .code (código em linha), nomes que o site também usa. */
+.gv .example-box .row,
+.gv .usage .row { margin-inline: 0; }
+.gv .source.code { display: flex; margin: 18px 0 0; padding: 0; background: #141618; color: #eff0f1; font-weight: 400; }
+.gv .source.code pre { margin: 0; background: none; color: inherit; }
+.gv .source.code pre code { background: none; color: inherit; }
+.gv .snippet pre { margin: 0; background: none; }
+.gv .snippet code { background: none; color: inherit; }
+.gv .usage h3 { font-size: 13px; line-height: 1.4; }
+.gv .usage.page h3 { font-size: 16px; }
+.gv .usage ul { margin-bottom: 0; }

@@ -268,7 +268,7 @@ a.file { color: inherit; text-align: center; text-decoration: none; }
 .props table { width: 100%; border-collapse: collapse; }
 .props th, .props td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid #31363b; }
 .props th { position: sticky; top: 0; background: #292c30; }
-.loading { padding: 20px; }
+.wait { padding: 20px; }
 
 /* a janela estreita empilha o playground */
 /* estreita: coluna única, com as opções logo abaixo do resultado */

@@ -4,7 +4,7 @@
 
 Este é um projeto independente da Buture Tech, **sem vínculo, patrocínio ou endosso** de nenhuma das empresas ou órgãos citados, atuais ou futuros.
 
-Nomes e marcas pertencem aos seus donos e aparecem só para identificar cada sistema de design. Nenhum logotipo oficial é usado: os ícones das pastas têm uma cor aproximada e duas letras.
+Nomes e marcas pertencem aos seus donos e aparecem só para identificar cada sistema de design. Nenhum logotipo oficial é usado: os ícones das pastas têm uma cor aproximada e duas letras. Nas páginas do GOV.BR não há brasão, a marca gov.br nem o botão de login oficial; órgãos, sistemas e pessoas dos exemplos são inventados.
 
 A licença MIT deste projeto (arquivo `LICENSE`) cobre o código e os textos daqui. Ela não cobre as bibliotecas de terceiros nem as marcas.
 
@@ -16,6 +16,9 @@ A licença MIT deste projeto (arquivo `LICENSE`) cobre o código e os textos daq
 | Primer React, Primitives e Octicons | GitHub | MIT |
 | Carbon | IBM | Apache-2.0 |
 | Base Web e Styletron | Uber | MIT |
+| Padrão Digital de Governo (core e componentes React) | SERPRO e Dataprev | MIT |
+| Font Awesome Free 5 (ícones do GOV.BR) | Fonticons | Ícones CC BY 4.0, fontes OFL-1.1, código MIT |
+| Raleway (fonte) | The Raleway Project Authors | OFL-1.1 |
 | IBM Plex (fontes) | IBM | OFL-1.1 |
 | React | Meta | MIT |
 

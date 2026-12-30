@@ -11,7 +11,7 @@ export class Boundary extends Component<{ children: ReactNode }, { failed: boole
   render() {
     if (!this.state.failed) return this.props.children
     return (
-      <div className="loading" role="alert">
+      <div className="wait" role="alert">
         <p>Este componente parou de funcionar.</p>
         <button type="button" onClick={() => this.setState({ failed: false })}>
           Abrir de novo
