@@ -10,6 +10,9 @@ import {
   SearchRegular, TagMultipleRegular, PersonRegular, PeopleRegular, TextQuoteRegular, BookInformationRegular,
   CodeRegular, CodeBlockRegular, BranchCompareRegular, MailInboxRegular, IconsRegular, KeyboardRegular,
   MarkdownRegular, TextTRegular, TextHeader1Regular, ImageRegular, TimerRegular, CalendarDateRegular, TagRegular,
+  WindowRegular, RatioOneToOneRegular, CardUiRegular, SlideMultipleRegular, AlignCenterHorizontalRegular,
+  ChevronDownUpRegular, LineHorizontal1Regular, GridRegular, LayoutColumnTwoRegular, ResizeRegular,
+  ArrowSortRegular, LayoutRowTwoRegular, AppsRegular, StackRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
@@ -123,5 +126,21 @@ export const astryx: DesignSystem = {
     entry(content, 'timer', 'Timer', TimerRegular, 'Tempo decorrido.'),
     entry(content, 'timestamp', 'Timestamp', CalendarDateRegular, 'Data legível.'),
     entry(content, 'token', 'Token', TagRegular, 'Etiqueta.'),
+    entry(layout, 'appshell', 'App shell', WindowRegular, 'A moldura da aplicação.'),
+    entry(layout, 'aspectratio', 'Aspect ratio', RatioOneToOneRegular, 'Proporção fixa.'),
+    entry(layout, 'card', 'Card', CardUiRegular, 'Um item independente.'),
+    entry(layout, 'carousel', 'Carousel', SlideMultipleRegular, 'Fileira que rola.'),
+    entry(layout, 'center', 'Center', AlignCenterHorizontalRegular, 'Conteúdo no meio.'),
+    entry(layout, 'clickablecard', 'Clickable card', CursorClickRegular, 'Cartão que abre algo.'),
+    entry(layout, 'collapsible', 'Collapsible', ChevronDownUpRegular, 'Mostrar e esconder.'),
+    entry(layout, 'divider', 'Divider', LineHorizontal1Regular, 'Separação.'),
+    entry(layout, 'grid', 'Grid', GridRegular, 'Linhas e colunas.'),
+    entry(layout, 'layout', 'Layout', LayoutColumnTwoRegular, 'Cinco regiões.'),
+    entry(layout, 'resizable', 'Resizable', ResizeRegular, 'Painel ajustável.'),
+    entry(layout, 'scrollablearea', 'Scrollable area', ArrowSortRegular, 'Rolagem acessível.'),
+    entry(layout, 'section', 'Section', LayoutRowTwoRegular, 'Região da página.'),
+    entry(layout, 'selectablecard', 'Selectable card', CheckboxCheckedRegular, 'Cartão que se marca.'),
+    entry(layout, 'selectablecardgroup', 'Selectable card group', AppsRegular, 'Escolha em cartões.'),
+    entry(layout, 'stack', 'Stack', StackRegular, 'Em linha ou coluna.'),
   ],
 }

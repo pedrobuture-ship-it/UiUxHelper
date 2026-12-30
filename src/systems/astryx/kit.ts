@@ -28,6 +28,7 @@ const paths: Record<string, string> = {
   MediaTheme: 'theme',
   MetadataListItem: 'MetadataList',
   RadioListItem: 'RadioList',
+  StackItem: 'Stack',
   NavHeadingMenu: 'NavMenu', NavHeadingMenuItem: 'NavMenu',
   TopNavMenu: 'TopNav', TopNavMegaMenu: 'TopNav', TopNavMegaMenuItem: 'TopNav', SideNavCollapseButton: 'SideNav',
   ResizeHandle: 'Resizable', useResizable: 'Resizable',
