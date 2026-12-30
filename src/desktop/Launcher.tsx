@@ -1,22 +1,57 @@
-import { useState } from 'react'
-import { systems } from '../systems/registry'
+import { useEffect, useState, type KeyboardEvent } from 'react'
 import type { Target } from '../wm/useWindows'
 import { LicensesLink } from './About'
 import { ComponentIcon, FolderIcon, LauncherIcon } from './icons'
-import { normalize } from './search'
+import { expand, normalize, search, type Result } from './search'
+
+const limit = 50
+
+/** Destaca o primeiro trecho do nome que casa com o que foi digitado. */
+function Name({ text, query }: { text: string; query: string }) {
+  // Sem acentos o texto mantém o tamanho, então os índices valem para o original.
+  const plain = normalize(text)
+  for (const term of normalize(query).split(/\s+/).filter(Boolean).flatMap(expand)) {
+    const at = plain.indexOf(term)
+    if (at >= 0)
+      return (
+        <span>
+          {text.slice(0, at)}
+          <mark>{text.slice(at, at + term.length)}</mark>
+          {text.slice(at + term.length)}
+        </span>
+      )
+  }
+  return <span>{text}</span>
+}
 
 export function Launcher({ onOpen }: { onOpen: (target: Target) => void }) {
   const [query, setQuery] = useState('')
-  const q = normalize(query.trim())
-  const groups = systems
-    .map((system) => ({
-      system,
-      components: system.components.filter((c) =>
-        normalize(`${c.name} ${c.category} ${system.name} ${system.vendor} ${system.group}`).includes(q),
-      ),
-    }))
-    .filter((g) => g.components.length > 0 || normalize(`${g.system.name} ${g.system.vendor} ${g.system.group}`).includes(q))
-  const first = groups[0]
+  const [selected, setSelected] = useState(0)
+  const found = search(query)
+  const results = found.slice(0, limit)
+
+  useEffect(() => {
+    document.getElementById(`result-${selected}`)?.scrollIntoView({ block: 'nearest' })
+  }, [selected, query])
+
+  const open = ({ system, component }: Result) =>
+    onOpen(component ? { kind: 'component', systemId: system.id, componentId: component.id } : { kind: 'folder', systemId: system.id })
+
+  const onKeyDown = (e: KeyboardEvent) => {
+    const step = { ArrowDown: 1, ArrowUp: -1 }[e.key]
+    if (step && results.length) {
+      e.preventDefault()
+      setSelected((selected + step + results.length) % results.length)
+    } else if (e.key === 'Enter' && results[selected]) {
+      open(results[selected])
+    } else if (e.key === 'Escape' && query) {
+      // O primeiro Esc limpa a busca; o segundo fecha o lançador.
+      e.preventDefault()
+      e.stopPropagation()
+      setQuery('')
+      setSelected(0)
+    }
+  }
 
   return (
     <nav className="launcher" aria-label="Lançador de aplicativos">
@@ -25,49 +60,56 @@ export function Launcher({ onOpen }: { onOpen: (target: Target) => void }) {
         <input
           autoFocus
           type="search"
-          placeholder="Pesquisar componentes e fundamentos…"
+          role="combobox"
+          aria-label="Pesquisar"
+          aria-expanded="true"
+          aria-controls="launcher-results"
+          aria-activedescendant={results.length ? `result-${selected}` : undefined}
+          placeholder="Pesquisar: botão, tabela, carbon cor…"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' && first) {
-              const systemId = first.system.id
-              const component = first.components[0]
-              onOpen(component ? { kind: 'component', systemId, componentId: component.id } : { kind: 'folder', systemId })
-            }
+          onChange={(e) => {
+            setQuery(e.target.value)
+            setSelected(0)
           }}
+          onKeyDown={onKeyDown}
         />
       </header>
-      <div className="launcher-list">
-        {groups.map(({ system, components }) => (
-          <div key={system.id}>
-            <button className="launcher-group" onClick={() => onOpen({ kind: 'folder', systemId: system.id })}>
-              <FolderIcon system={system} /> {system.name} <small>{system.vendor}</small>
-            </button>
-            {system.categories.map((category) => {
-              const items = components.filter((c) => c.category === category)
-              return (
-                items.length > 0 && (
-                  <section key={category}>
-                    <h2>{category}</h2>
-                    {items.map((c) => (
-                      <button
-                        key={c.id}
-                        className="launcher-item"
-                        onClick={() => onOpen({ kind: 'component', systemId: system.id, componentId: c.id })}
-                      >
-                        <ComponentIcon glyph={c.icon} /> <span>{c.name}</span> <small>{c.description}</small>
-                      </button>
-                    ))}
-                  </section>
-                )
-              )
-            })}
-          </div>
-        ))}
-        {!first && <p className="empty">Nada encontrado.</p>}
-      </div>
+      <h2 role="status">
+        {!query.trim() ? 'Pastas' : found.length > limit ? `${limit} de ${found.length} resultados` : `${found.length} ${found.length === 1 ? 'resultado' : 'resultados'}`}
+      </h2>
+      <ul className="launcher-list" id="launcher-results" role="listbox">
+        {results.map((result, i) => {
+          const { system, component } = result
+          return (
+            <li
+              key={`${system.id}/${component?.id ?? ''}`}
+              id={`result-${i}`}
+              role="option"
+              aria-selected={i === selected}
+              onMouseMove={() => setSelected(i)}
+              onClick={() => open(result)}
+            >
+              {component ? <ComponentIcon glyph={component.icon} /> : <FolderIcon system={system} />}
+              <span className="result">
+                <Name text={component?.name ?? system.name} query={query} />
+                <small>{component?.description ?? system.vendor}</small>
+              </span>
+              {component && (
+                <span className="where">
+                  <i style={{ background: system.color }} />
+                  {system.name}
+                </span>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+      {!results.length && <p className="empty">Nada encontrado. Tente o nome em inglês ou em português, como “botão” ou “tabela”.</p>}
       <footer>
-        Buture Tech · projeto independente · <LicensesLink />
+        <span>↑ ↓ escolhe · Enter abre · Ctrl K</span>
+        <span>
+          Buture Tech · <LicensesLink />
+        </span>
       </footer>
     </nav>
   )

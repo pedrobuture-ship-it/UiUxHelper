@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ComponentViewer } from './apps/ComponentViewer'
 import { Explorer } from './apps/Explorer'
-import { Folders } from './desktop/Folders'
+import { LicensesLink } from './desktop/About'
 import { ComponentIcon, FolderIcon } from './desktop/icons'
 import { Launcher } from './desktop/Launcher'
 import { Panel } from './desktop/Panel'
@@ -64,7 +64,13 @@ export function App() {
   }, [active?.id, windows.length])
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setLauncherOpen(false)
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLauncherOpen(false)
+      if (e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey)) {
+        e.preventDefault()
+        setLauncherOpen((o) => !o)
+      }
+    }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
@@ -72,7 +78,20 @@ export function App() {
   return (
     <div className="shell">
       <main className="desktop" onPointerDown={() => setLauncherOpen(false)}>
-        <Folders onOpen={(systemId) => open({ kind: 'folder', systemId })} />
+        <ul className="desktop-icons">
+          {systems.map((system) => (
+            <li key={system.id}>
+              <button className="file" onClick={() => open({ kind: 'folder', systemId: system.id })}>
+                <FolderIcon system={system} />
+                <span>{system.name}</span>
+                <small>{system.vendor}</small>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <p className="about">
+          Projeto independente, sem vínculo com as empresas citadas. <LicensesLink />
+        </p>
 
         {preview && <div className="snap-preview" style={snapStyle(preview)} />}
 

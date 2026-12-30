@@ -29,7 +29,7 @@ Crie `src/systems/<empresa>/pages/<id>.tsx` exportando um `PageDoc` (o component
 
 Antes de escrever código, confira que os termos da empresa e a licença da biblioteca permitem publicar um site gratuito com os componentes. Sem isso, a pasta fica só com links.
 
-1. Crie `src/systems/<empresa>/index.ts` (`DesignSystem`) com os links da documentação em `docs` e, para o ícone e o filtro, `color`, `mark` (duas letras, nunca o logotipo da empresa) e `group`.
+1. Crie `src/systems/<empresa>/index.ts` (`DesignSystem`) com os links da documentação em `docs` e, para o ícone e a busca, `color`, `mark` (duas letras, nunca o logotipo da empresa) e `group`.
 2. Inclua em `src/systems/registry.ts`.
 3. Ao adicionar o primeiro componente, crie também `Frame.tsx` (provider e tema) e aponte `loadFrame` para ele.
 4. Ao instalar a biblioteca, acrescente uma linha na tabela de `NOTICE.md`. O texto da licença entra sozinho; se o build avisar `licença a conferir`, resolva antes de publicar.
