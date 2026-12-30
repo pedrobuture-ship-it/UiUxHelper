@@ -5,6 +5,7 @@ import {
   ArrowSwapRegular, ArrowUploadRegular, ChevronUpDownRegular, MentionRegular, OptionsRegular, OrganizationRegular, RadioButtonRegular, StarRegular, ToggleRightRegular,
   PersonCircleRegular, AlertBadgeRegular, CalendarMonthRegular, SquareShadowRegular, SlideMultipleRegular, ChevronDownUpRegular, DocumentTextRegular, BoxRegular, ImageRegular, ListRegular,
   ChatRegular, QrCodeRegular, SelectAllOnRegular, DataTrendingRegular, TableRegular, TagRegular, TimelineRegular, ChatHelpRegular, CompassNorthwestRegular, BranchForkRegular,
+  WarningRegular, PanelRightRegular, CommentRegular, WindowNewRegular, AlertRegular, QuestionCircleRegular, TopSpeedRegular, CheckmarkCircleRegular, LayoutRowTwoRegular, SpinnerIosRegular, DropRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
@@ -13,6 +14,7 @@ const layout = 'Leiaute'
 const navigation = 'Navegação'
 const entryData = 'Entrada de dados'
 const display = 'Exibição de dados'
+const feedback = 'Avisos e retorno'
 
 type Load = ComponentEntry['load']
 const modules = import.meta.glob<Awaited<ReturnType<Load>>>(['./components/*.tsx', './pages/*.tsx'])
@@ -41,7 +43,7 @@ export const antd: DesignSystem = {
     { kind: 'start', name: 'Começar com React', url: 'https://ant.design/docs/react/introduce/' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/ant-design/ant-design' },
   ],
-  categories: [general, layout, navigation, entryData, display],
+  categories: [general, layout, navigation, entryData, display, feedback],
   loadFrame: () => import('./Frame'),
   components: [
     entry(general, 'button', 'Button', CursorClickRegular, 'Dispara uma ação, em cinco níveis de ênfase.'),
@@ -100,5 +102,16 @@ export const antd: DesignSystem = {
     entry(display, 'tooltip', 'Tooltip', ChatHelpRegular, 'Dica ao passar o mouse.'),
     entry(display, 'tour', 'Tour', CompassNorthwestRegular, 'Apresentação passo a passo.'),
     entry(display, 'tree', 'Tree', BranchForkRegular, 'Hierarquia que abre e fecha.'),
+    entry(feedback, 'alert', 'Alert', WarningRegular, 'Aviso que fica na página.'),
+    entry(feedback, 'drawer', 'Drawer', PanelRightRegular, 'Painel que sai da borda.'),
+    entry(feedback, 'message', 'message', CommentRegular, 'Retorno curto que some.'),
+    entry(feedback, 'modal', 'Modal', WindowNewRegular, 'Diálogo que pede uma decisão.'),
+    entry(feedback, 'notification', 'notification', AlertRegular, 'Aviso no canto da tela.'),
+    entry(feedback, 'popconfirm', 'Popconfirm', QuestionCircleRegular, 'Confirmação junto do botão.'),
+    entry(feedback, 'progress', 'Progress', TopSpeedRegular, 'Quanto já foi feito.'),
+    entry(feedback, 'result', 'Result', CheckmarkCircleRegular, 'Desfecho de uma operação.'),
+    entry(feedback, 'skeleton', 'Skeleton', LayoutRowTwoRegular, 'Silhueta enquanto carrega.'),
+    entry(feedback, 'spin', 'Spin', SpinnerIosRegular, 'Indicador de espera.'),
+    entry(feedback, 'watermark', 'Watermark', DropRegular, 'Marca-d\'água sobre o conteúdo.'),
   ],
 }
