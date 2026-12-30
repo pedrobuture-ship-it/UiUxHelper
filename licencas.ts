@@ -1,4 +1,5 @@
-// Gera /licencas.txt com a licença do projeto, os avisos e a licença de cada pacote que entra no site.
+// Gera /licencas.txt com a licença do projeto e a de cada pacote que entra no site.
+// Os avisos (NOTICE.md) aparecem formatados na janela de licenças.
 // Percorre as `dependencies` do package.json (CSS e Sass inclusive), então uma biblioteca nova entra sozinha.
 import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -52,7 +53,6 @@ function notices(warn: (message: string) => void) {
   const rule = '='.repeat(72)
   const parts = [
     read('LICENSE'),
-    read('NOTICE.md'),
     'BIBLIOTECAS DE TERCEIROS',
     ...[...packages].sort(([a], [b]) => a.localeCompare(b)).map(([name, body]) => `${name}\n\n${body}`),
     // Para os pacotes MIT que não trazem o próprio texto.

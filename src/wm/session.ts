@@ -13,6 +13,7 @@ const snaps = ['max', 'left', 'right', 'top', 'bottom', 'tl', 'tr', 'bl', 'br']
 
 const isTarget = (t: Target | undefined): t is Target =>
   t?.kind === 'home' ||
+  t?.kind === 'licenses' ||
   (t?.kind === 'folder' && systems.some((s) => s.id === t.systemId)) ||
   (t?.kind === 'component' && !!findComponent(t.systemId, t.componentId))
 

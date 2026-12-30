@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { Boundary } from './apps/Boundary'
 import { ComponentViewer } from './apps/ComponentViewer'
 import { Explorer } from './apps/Explorer'
+import { Licenses, LicensesIcon } from './apps/Licenses'
 import { LicensesLink } from './desktop/About'
 import { useContextMenu } from './desktop/ContextMenu'
 import { DesktopIcons } from './desktop/DesktopIcons'
@@ -18,19 +19,21 @@ import { useWindows, windowId, type Target, type Win } from './wm/useWindows'
 import { useSnapping } from './wm/useSnapping'
 import { Window } from './wm/Window'
 
-/** Link direto: #/<design-system>/<componente>, #/<design-system> ou #/componentes */
+/** Link direto: #/<design-system>/<componente>, #/<design-system>, #/componentes ou #/licencas */
 function targetFromHash(): Target | undefined {
   const [systemId, componentId] = location.hash.replace(/^#\/?/, '').split('/')
   if (componentId) {
     return findComponent(systemId, componentId) && { kind: 'component', systemId, componentId }
   }
   if (systemId === 'componentes') return { kind: 'home' }
+  if (systemId === 'licencas') return { kind: 'licenses' }
   return systems.some((s) => s.id === systemId) ? { kind: 'folder', systemId } : undefined
 }
 
 function describe(win: Win) {
   const { target } = win
   if (target.kind === 'home') return { title: 'Componentes', icon: <FolderIcon system={ROOT} /> }
+  if (target.kind === 'licenses') return { title: 'Licenças', icon: <ComponentIcon glyph={LicensesIcon} /> }
   if (target.kind === 'folder') {
     const system = systems.find((s) => s.id === target.systemId)!
     return { title: system.name, icon: <FolderIcon system={system} /> }
@@ -139,7 +142,9 @@ export function App() {
               snapping={snapping}
               onMenu={(e) => menu(e, menus.window(win, target.kind === 'component' ? findComponent(target.systemId, target.componentId) : undefined))}
             >
-              {target.kind !== 'component' ? (
+              {target.kind === 'licenses' ? (
+                <Licenses />
+              ) : target.kind !== 'component' ? (
                 <Explorer win={win} active={win.id === active?.id} dispatch={dispatch} onOpen={open} />
               ) : (
                 <Boundary>

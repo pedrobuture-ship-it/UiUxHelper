@@ -7,6 +7,7 @@ export type Rect = { x: number; y: number; w: number; h: number }
 export type Target =
   /** A pasta que mostra todas as empresas. */
   | { kind: 'home' }
+  | { kind: 'licenses' }
   | { kind: 'folder'; systemId: string }
   | { kind: 'component'; systemId: string; componentId: string }
 
@@ -38,7 +39,7 @@ type Action =
 
 /** Nome do que se mostra, usado no link direto. A janela pode navegar e passar a mostrar outro. */
 export const windowId = (t: Target) =>
-  t.kind === 'home' ? 'componentes' : t.kind === 'folder' ? t.systemId : `${t.systemId}/${t.componentId}`
+  t.kind === 'home' ? 'componentes' : t.kind === 'licenses' ? 'licencas' : t.kind === 'folder' ? t.systemId : `${t.systemId}/${t.componentId}`
 
 const showing = (wins: Win[], target: Target) => wins.find((w) => windowId(w.target) === windowId(target))
 
