@@ -1,9 +1,10 @@
 import {
-  ArrowRightRegular, CursorClickRegular, EmojiSparkleRegular, LineHorizontal1Regular, LinkRegular, MoreHorizontalRegular, PanelBottomRegular, PersonCircleRegular, PresenceAvailableRegular, TagMultipleRegular, TagRegular, TextFontRegular, TextHeader1Regular, TimerRegular,
+  AddSubtractCircleRegular, ArrowRightRegular, ArrowUploadRegular, CalendarLtrRegular, CheckboxCheckedRegular, ChevronDownRegular, ClockRegular, CursorClickRegular, EmojiSparkleRegular, FormRegular, GlobeClockRegular, LineHorizontal1Regular, LinkRegular, MoreHorizontalRegular, OptionsRegular, PanelBottomRegular, PasswordRegular, PaymentRegular, PersonCircleRegular, PhoneRegular, PresenceAvailableRegular, RadioButtonRegular, StarRegular, TagMultipleRegular, TagRegular, TextBulletListSquareSearchRegular, TextFontRegular, TextHeader1Regular, TextboxMoreRegular, TextboxRegular, TimerRegular, ToggleRightRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
 const basics = 'Básicos'
+const forms = 'Formulários'
 
 type Load = ComponentEntry['load']
 const modules = import.meta.glob<Awaited<ReturnType<Load>>>('./components/*.tsx')
@@ -33,7 +34,7 @@ export const baseweb: DesignSystem = {
     { kind: 'start', name: 'Instalação', url: 'https://baseweb.design/getting-started/setup/' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/uber/baseweb' },
   ],
-  categories: [basics],
+  categories: [basics, forms],
   loadFrame: () => import('./Frame'),
   components: [
     entry(basics, 'button', 'Button', CursorClickRegular, 'Dispara uma ação.'),
@@ -50,5 +51,23 @@ export const baseweb: DesignSystem = {
     entry(basics, 'typography', 'Typography', TextFontRegular, 'Os estilos de texto.'),
     entry(basics, 'heading', 'Heading', TextHeader1Regular, 'Títulos com o nível certo.'),
     entry(basics, 'divider', 'Divider', LineHorizontal1Regular, 'Separa grupos.'),
+    entry(forms, 'form-control', 'Form control', FormRegular, 'Rótulo, legenda e mensagens.'),
+    entry(forms, 'input', 'Input', TextboxRegular, 'Texto de uma linha.'),
+    entry(forms, 'textarea', 'Textarea', TextboxMoreRegular, 'Texto de várias linhas.'),
+    entry(forms, 'select', 'Select', ChevronDownRegular, 'Escolhe numa lista.'),
+    entry(forms, 'combobox', 'Combobox', TextBulletListSquareSearchRegular, 'Campo com sugestões.'),
+    entry(forms, 'checkbox', 'Checkbox', CheckboxCheckedRegular, 'Opções independentes.'),
+    entry(forms, 'radio', 'Radio group', RadioButtonRegular, 'Uma entre poucas.'),
+    entry(forms, 'switch', 'Switch', ToggleRightRegular, 'Liga e desliga na hora.'),
+    entry(forms, 'slider', 'Slider', OptionsRegular, 'Número ou intervalo num trilho.'),
+    entry(forms, 'pin-code', 'Pin code', PasswordRegular, 'Código digitado casa a casa.'),
+    entry(forms, 'phone-input', 'Phone input', PhoneRegular, 'Telefone com país.'),
+    entry(forms, 'payment-card', 'Payment card', PaymentRegular, 'Número de cartão.'),
+    entry(forms, 'datepicker', 'Datepicker', CalendarLtrRegular, 'Datas e períodos.'),
+    entry(forms, 'timepicker', 'Time picker', ClockRegular, 'Horários.'),
+    entry(forms, 'timezonepicker', 'Timezone picker', GlobeClockRegular, 'Fusos horários.'),
+    entry(forms, 'file-uploader', 'File uploader', ArrowUploadRegular, 'Envio de arquivos.'),
+    entry(forms, 'stepper', 'Stepper', AddSubtractCircleRegular, 'Menos e mais.'),
+    entry(forms, 'rating', 'Rating', StarRegular, 'Nota por estrelas ou carinhas.'),
   ],
 }

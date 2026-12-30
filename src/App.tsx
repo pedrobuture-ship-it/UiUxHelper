@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { Boundary } from './apps/Boundary'
 import { ComponentViewer } from './apps/ComponentViewer'
 import { Explorer } from './apps/Explorer'
 import { LicensesLink } from './desktop/About'
@@ -109,7 +110,9 @@ export function App() {
               {target.kind === 'folder' ? (
                 <Explorer system={systems.find((s) => s.id === target.systemId)!} onOpen={open} />
               ) : (
-                <ComponentViewer {...findComponent(target.systemId, target.componentId)!} />
+                <Boundary>
+                  <ComponentViewer {...findComponent(target.systemId, target.componentId)!} />
+                </Boundary>
               )}
             </Window>
           )
