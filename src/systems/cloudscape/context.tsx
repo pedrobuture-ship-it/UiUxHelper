@@ -30,3 +30,21 @@ export function useModalRoot() {
   )
   return [root ?? undefined, node] as const
 }
+
+/**
+ * Para componentes que abrem o próprio modal (preferências de coleção): criam o destino dentro da janela e o
+ * removem ao fechar.
+ */
+export function useModalRootLoader() {
+  const host = useOverlayHost()
+  const dark = useDark()
+  return {
+    getModalRoot: () => {
+      const element = document.createElement('div')
+      element.className = `${themeClass(dark)} cs-portal`
+      ;(host ?? document.body).appendChild(element)
+      return Promise.resolve(element)
+    },
+    removeModalRoot: (element: HTMLElement | null) => element?.remove(),
+  }
+}
