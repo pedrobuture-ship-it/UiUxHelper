@@ -1,6 +1,6 @@
 import { InfoLabel, type InfoLabelProps } from '@fluentui/react-components'
 import { example, flag, jsx, propTable, str, text } from '../../code'
-import type { ComponentDoc, Values } from '../../types'
+import type { ComponentDoc } from '../../types'
 import { Usage } from '../../usage'
 
 const sizes = [

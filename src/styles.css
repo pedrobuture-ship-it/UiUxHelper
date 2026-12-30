@@ -90,10 +90,10 @@ input[type='checkbox'] { accent-color: #3daee9; }
 .swatches { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .swatch { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 4px 3px; border: 1px solid #4d5258; border-radius: 5px; background: #1b1e20; cursor: pointer; }
 .swatch:hover { border-color: #3daee9; }
-.swatch:has(:checked) { border-color: #3daee9; box-shadow: 0 0 0 1px #3daee9; background: #3daee91f; }
-.swatch:has(:focus-visible) { outline: 2px solid #fcfcfc; outline-offset: 1px; }
+.swatch:has(> input:checked) { border-color: #3daee9; box-shadow: 0 0 0 1px #3daee9; background: #3daee91f; }
+.swatch:has(> input:focus-visible) { outline: 2px solid #fcfcfc; outline-offset: 1px; }
 .swatch small { font: 10px ui-monospace, monospace; }
-.swatch input, .segmented input { position: absolute; opacity: 0; pointer-events: none; }
+.swatch > input, .segmented input { position: absolute; opacity: 0; pointer-events: none; }
 
 .knobs { min-height: 0; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 14px; background: #292c30; border-left: 1px solid #3b4045; }
 .knob { display: flex; flex-direction: column; gap: 5px; min-width: 0; margin: 0; padding: 0; border: 0; }

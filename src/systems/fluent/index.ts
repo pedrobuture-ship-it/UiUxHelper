@@ -1,23 +1,40 @@
 import {
   ButtonRegular,
+  CaretDownRegular,
+  CheckboxCheckedRegular,
+  ChevronDownRegular,
+  ColorFillRegular,
+  ColorRegular,
+  DataBarHorizontalRegular,
   DividerShortRegular,
+  FormRegular,
   IconsRegular,
   ImageRegular,
   InfoRegular,
   LinkRegular,
   NumberCircle1Regular,
+  NumberSymbolRegular,
+  OptionsRegular,
   PeopleRegular,
   PersonCircleRegular,
   PersonRegular,
+  RadioButtonRegular,
+  SearchRegular,
   SpinnerIosRegular,
   SquareHintRegular,
+  StarRegular,
+  TagMultipleRegular,
   TagRegular,
-  DataBarHorizontalRegular,
+  TextDescriptionRegular,
   TextTRegular,
+  TextboxAlignTopRegular,
+  TextboxRegular,
+  ToggleLeftRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
 const basics = 'Básicos'
+const forms = 'Formulários'
 
 // Cada módulo de components/ vira um arquivo separado, carregado ao abrir a janela.
 const modules = import.meta.glob<Awaited<ReturnType<ComponentEntry['load']>>>('./components/*.tsx')
@@ -35,7 +52,7 @@ export const fluent: DesignSystem = {
   name: 'Fluent 2',
   vendor: 'Microsoft',
   docsUrl: 'https://fluent2.microsoft.design/components/web/react',
-  categories: [basics],
+  categories: [basics, forms],
   loadFrame: () => import('./Frame'),
   components: [
     entry(basics, 'avatar', 'Avatar', PersonCircleRegular, 'Representa uma pessoa, equipe ou empresa.'),
@@ -53,5 +70,21 @@ export const fluent: DesignSystem = {
     entry(basics, 'skeleton', 'Skeleton', SquareHintRegular, 'Antecipa a estrutura do conteúdo que está carregando.'),
     entry(basics, 'spinner', 'Spinner', SpinnerIosRegular, 'Indica que algo está sendo processado.'),
     entry(basics, 'text', 'Text', TextTRegular, 'Texto com a tipografia do Fluent.'),
+    entry(forms, 'checkbox', 'Checkbox', CheckboxCheckedRegular, 'Liga e desliga opções independentes.'),
+    entry(forms, 'colorpicker', 'Color picker', ColorRegular, 'Escolha livre de uma cor.'),
+    entry(forms, 'combobox', 'Combobox', CaretDownRegular, 'Lista que também aceita digitação.'),
+    entry(forms, 'dropdown', 'Dropdown', ChevronDownRegular, 'Escolha de opções numa lista.'),
+    entry(forms, 'field', 'Field', FormRegular, 'Rótulo, ajuda e validação em volta de um campo.'),
+    entry(forms, 'input', 'Input', TextboxRegular, 'Texto curto de uma linha.'),
+    entry(forms, 'radiogroup', 'Radio group', RadioButtonRegular, 'Uma escolha entre poucas opções.'),
+    entry(forms, 'rating', 'Rating', StarRegular, 'Avaliação em estrelas.'),
+    entry(forms, 'searchbox', 'Searchbox', SearchRegular, 'Campo de busca.'),
+    entry(forms, 'select', 'Select', OptionsRegular, 'Lista nativa do navegador.'),
+    entry(forms, 'slider', 'Slider', TextboxAlignTopRegular, 'Valor aproximado num intervalo.'),
+    entry(forms, 'spinbutton', 'Spin button', NumberSymbolRegular, 'Número ajustado em passos.'),
+    entry(forms, 'swatchpicker', 'Swatch picker', ColorFillRegular, 'Escolha entre amostras.'),
+    entry(forms, 'switch', 'Switch', ToggleLeftRegular, 'Liga ou desliga na hora.'),
+    entry(forms, 'tagpicker', 'Tag picker', TagMultipleRegular, 'Vários itens escolhidos como tags.'),
+    entry(forms, 'textarea', 'Textarea', TextDescriptionRegular, 'Texto longo.'),
   ],
 }
