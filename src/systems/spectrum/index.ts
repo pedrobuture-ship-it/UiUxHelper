@@ -1,5 +1,5 @@
 import {
-  ArrowAutofitWidthRegular, ArrowDownloadRegular, ArrowUploadRegular, ButtonRegular, CheckboxCheckedRegular, ChevronDownRegular, ColumnTripleRegular, CursorClickRegular, DismissRegular, FlashRegular, FormRegular, GridRegular, GroupRegular, LinkSquareRegular, MoreHorizontalRegular, NavigationRegular, NumberSymbolRegular, OptionsRegular, PanelBottomRegular, RadioButtonRegular, SearchRegular, TextBoldRegular, TextBulletListSquareSearchRegular, TextBulletListTreeRegular, TextboxMoreRegular, TextboxRegular, ToggleLeftRegular, ToggleRightRegular,
+  AppsRegular, ArrowAutofitWidthRegular, ArrowDownloadRegular, ArrowUploadRegular, ButtonRegular, CalendarAddRegular, CalendarEditRegular, CalendarLtrRegular, CalendarMonthRegular, CalendarWeekNumbersRegular, CheckboxCheckedRegular, ChevronDownRegular, CircleRegular, ClockRegular, ColumnTripleRegular, CursorClickRegular, DismissRegular, FlashRegular, FormRegular, GridRegular, GroupRegular, LineHorizontal3Regular, LinkSquareRegular, MoreHorizontalRegular, NavigationRegular, NumberSymbolRegular, NumberSymbolSquareRegular, OptionsRegular, PanelBottomRegular, RadioButtonRegular, SearchRegular, SquareHintRegular, SquareRegular, TextBoldRegular, TextBulletListSquareSearchRegular, TextBulletListTreeRegular, TextboxMoreRegular, TextboxRegular, ToggleLeftRegular, ToggleRightRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 // A ordem das camadas do CSS da biblioteca precisa vir antes de qualquer componente.
@@ -7,6 +7,8 @@ import './layers.css'
 
 const acoes = 'Ações'
 const formularios = 'Formulários'
+const datas = 'Datas e horas'
+const cor = 'Cor'
 
 type Load = ComponentEntry['load']
 const modules = import.meta.glob<Awaited<ReturnType<Load>>>(['./components/*.tsx', './pages/*.tsx'])
@@ -38,7 +40,7 @@ export const spectrum: DesignSystem = {
     { kind: 'start', name: 'Instalação', url: 'https://react-spectrum.adobe.com/getting-started' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/adobe/react-spectrum' },
   ],
-  categories: [acoes, formularios],
+  categories: [acoes, formularios, datas, cor],
   loadFrame: () => import('./Frame'),
   components: [
     entry(acoes, 'button', 'Button', CursorClickRegular, 'Ações, com quatro níveis de ênfase e variantes especiais.'),
@@ -69,5 +71,17 @@ export const spectrum: DesignSystem = {
     entry(formularios, 'selectboxgroup', 'SelectBoxGroup', GridRegular, 'Opções em caixas ilustradas.'),
     entry(formularios, 'segmentedcontrol', 'SegmentedControl', ColumnTripleRegular, 'Troca de visão.'),
     entry(formularios, 'dropzone', 'DropZone', ArrowDownloadRegular, 'Área para arrastar arquivos.'),
+    entry(datas, 'calendar', 'Calendar', CalendarLtrRegular, 'Escolha de dias num mês.'),
+    entry(datas, 'rangecalendar', 'RangeCalendar', CalendarMonthRegular, 'Escolha de um período.'),
+    entry(datas, 'datefield', 'DateField', CalendarEditRegular, 'Data digitada por partes.'),
+    entry(datas, 'timefield', 'TimeField', ClockRegular, 'Hora digitada por partes.'),
+    entry(datas, 'datepicker', 'DatePicker', CalendarAddRegular, 'Campo de data com calendário.'),
+    entry(datas, 'daterangepicker', 'DateRangePicker', CalendarWeekNumbersRegular, 'Período com calendário.'),
+    entry(cor, 'colorarea', 'ColorArea', SquareRegular, 'Dois canais de cor num plano.'),
+    entry(cor, 'colorslider', 'ColorSlider', LineHorizontal3Regular, 'Um canal de cor por vez.'),
+    entry(cor, 'colorwheel', 'ColorWheel', CircleRegular, 'O matiz num círculo.'),
+    entry(cor, 'colorfield', 'ColorField', NumberSymbolSquareRegular, 'Cor digitada em hexadecimal.'),
+    entry(cor, 'colorswatch', 'ColorSwatch', SquareHintRegular, 'Amostra de uma cor.'),
+    entry(cor, 'colorswatchpicker', 'ColorSwatchPicker', AppsRegular, 'Escolha numa paleta pronta.'),
   ],
 }
