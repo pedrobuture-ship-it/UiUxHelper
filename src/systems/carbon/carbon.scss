@@ -1,0 +1,38 @@
+@use 'sass:meta';
+
+// O CSS do Carbon é global; aqui ele só vale dentro de .cb, para não vazar para a área de trabalho.
+// :where() não soma especificidade, então a cascata do Carbon continua como no original.
+:where(.cb) {
+  @include meta.load-css('@carbon/react', $with: ('css--font-face': false, 'use-akamai-cdn': false));
+}
+
+.cb { display: flex; flex-direction: column; min-height: 100%; width: 100%; }
+
+// Nomes de variáveis que os blocos comuns (systems/page.tsx) usam, apontando para os tokens do Carbon.
+.cb .carbon-theme {
+  flex: 1;
+  background: var(--cds-background);
+  color: var(--cds-text-primary);
+  color-scheme: var(--cds-color-scheme, light);
+  --colorNeutralBackground1: var(--cds-background);
+  --colorNeutralBackground1Hover: var(--cds-background-hover);
+  --colorNeutralBackground2: var(--cds-layer-01);
+  --colorNeutralBackground3: var(--cds-layer-02);
+  --colorNeutralStroke1: var(--cds-border-strong-01);
+  --colorNeutralStroke2: var(--cds-border-subtle-01);
+  --colorBrandBackground: var(--cds-button-primary);
+  --colorNeutralForegroundOnBrand: var(--cds-text-on-color);
+  --colorBrandForegroundLink: var(--cds-link-primary);
+  --colorStrokeFocus2: var(--cds-focus);
+  --durationSlow: 240ms;
+  --curveDecelerateMid: cubic-bezier(0, 0, 0.38, 0.9);
+}
+
+.knobs .cb { display: block; min-height: 0; }
+.overlay-host > .cb { display: block; min-height: 0; }
+.overlay-host .cds--modal { padding: 8px; }
+.overlay-host .cds--modal-container { max-width: 100%; max-height: 100%; }
+
+.knobs .cb .carbon-theme { background: none; }
+.knobs .swatch .cds--btn { min-width: 0; max-width: 100%; padding-inline: 10px; }
+.knobs .swatch > span { display: flex; justify-content: center; max-width: 100%; overflow: hidden; }

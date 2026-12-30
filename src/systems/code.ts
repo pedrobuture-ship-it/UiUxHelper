@@ -42,7 +42,9 @@ export function jsx(tag: string, attrs: Maybe[] = [], children?: CodeLine[]): Co
 }
 
 interface Example {
-  /** Nomes importados de @fluentui/react-components. */
+  /** Pacote dos componentes. */
+  from?: string
+  /** Nomes importados dele. */
   imports: string[]
   /** Linhas de import além da principal. */
   extraImports?: Maybe[]
@@ -51,9 +53,9 @@ interface Example {
   body: CodeLine[]
 }
 
-export function example({ imports, extraImports = [], setup = [], body }: Example): CodeLine[] {
+export function example({ from = '@fluentui/react-components', imports, extraImports = [], setup = [], body }: Example): CodeLine[] {
   return [
-    ...(imports.length ? [line(`import { ${imports.join(', ')} } from '@fluentui/react-components'`)] : []),
+    ...(imports.length ? [line(`import { ${imports.join(', ')} } from '${from}'`)] : []),
     ...extraImports.filter((l): l is CodeLine => !!l),
     line(''),
     line('export function Example() {'),

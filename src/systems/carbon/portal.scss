@@ -1,0 +1,16 @@
+// O ComboButton monta o menu direto no body, fora de .cb, e não deixa escolher outro lugar.
+// Aqui vão só os estilos de menu para esse caso, com o tema do preview que o abriu.
+@use '@carbon/styles/scss/components/menu/menu' as m;
+@use '@carbon/styles/scss/theme';
+@use '@carbon/styles/scss/themes';
+
+body { @include m.menu; }
+
+body > .cds--menu {
+  @include theme.theme(themes.$g100);
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+}
+
+body:has(.carbon-theme.cds--white .cds--combo-button__container--open) > .cds--menu {
+  @include theme.theme(themes.$white);
+}
