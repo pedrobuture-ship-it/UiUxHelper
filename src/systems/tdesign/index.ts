@@ -1,11 +1,13 @@
 import {
   AlignTopRegular, ArrowCircleUpRegular, ChevronDownRegular, ChevronRightRegular, CursorClickRegular, GridRegular, LinkSquareRegular, MoreHorizontalRegular, NavigationRegular, PanelRightRegular, StepsRegular, TabDesktopRegular, IconsRegular, LineHorizontal1Regular, LinkRegular, PanelLeftRegular, ResizeRegular, SettingsRegular, TextFontSizeRegular,
+  CheckboxCheckedRegular, TextboxRegular, TextboxSettingsRegular, NumberSymbolRegular, RadioButtonRegular, ArrowAutofitWidthRegular, OptionsRegular, ToggleLeftRegular, TagRegular, TextFieldRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
 const basics = 'Básicos'
 const layout = 'Leiaute'
 const navigation = 'Navegação'
+const forms = 'Formulários'
 
 type Load = ComponentEntry['load']
 const modules = import.meta.glob<Awaited<ReturnType<Load>>>(['./components/*.tsx', './pages/*.tsx'])
@@ -34,7 +36,7 @@ export const tdesign: DesignSystem = {
     { kind: 'start', name: 'Instalação', url: 'https://tdesign.tencent.com/react/getting-started' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/Tencent/tdesign-react' },
   ],
-  categories: [basics, layout, navigation],
+  categories: [basics, layout, navigation, forms],
   loadFrame: () => import('./Frame'),
   components: [
     entry(basics, 'button', 'Button', CursorClickRegular, 'Dispara uma ação.'),
@@ -56,5 +58,15 @@ export const tdesign: DesignSystem = {
     entry(navigation, 'steps', 'Steps', StepsRegular, 'Etapas de um processo.'),
     entry(navigation, 'sticky-tool', 'StickyTool', PanelRightRegular, 'Atalhos presos à lateral.'),
     entry(navigation, 'tabs', 'Tabs', TabDesktopRegular, 'Alterna conteúdos do mesmo nível.'),
+    entry(forms, 'checkbox', 'Checkbox', CheckboxCheckedRegular, 'Várias escolhas de um conjunto.'),
+    entry(forms, 'input', 'Input', TextboxRegular, 'Texto curto.'),
+    entry(forms, 'input-adornment', 'InputAdornment', TextboxSettingsRegular, 'Complementos antes e depois do campo.'),
+    entry(forms, 'input-number', 'InputNumber', NumberSymbolRegular, 'Número com botões de ajuste.'),
+    entry(forms, 'radio', 'Radio', RadioButtonRegular, 'Uma escolha entre poucas.'),
+    entry(forms, 'range-input', 'RangeInput', ArrowAutofitWidthRegular, 'Começo e fim num campo só.'),
+    entry(forms, 'slider', 'Slider', OptionsRegular, 'Número pela posição numa trilha.'),
+    entry(forms, 'switch', 'Switch', ToggleLeftRegular, 'Liga ou desliga na hora.'),
+    entry(forms, 'tag-input', 'TagInput', TagRegular, 'Vários valores como etiquetas.'),
+    entry(forms, 'textarea', 'Textarea', TextFieldRegular, 'Texto longo.'),
   ],
 }
