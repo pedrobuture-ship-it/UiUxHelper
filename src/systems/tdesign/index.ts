@@ -6,12 +6,14 @@ import {
   PersonCircleRegular, AlertBadgeRegular, CalendarMonthRegular, CardUiRegular, ChevronDownUpRegular, CommentRegular, TextBulletListRegular, MailInboxRegular, ImageRegular, ZoomInRegular, AppsListRegular, SpinnerIosRegular,
   DataBarHorizontalRegular, QrCodeRegular, StarRegular, DocumentOnePageRegular, DataTrendingRegular, SlideMultipleRegular, TableRegular, TagMultipleRegular, TimelineRegular, TooltipQuoteRegular, DropRegular,
   AccessibilityRegular, BracesRegular, CodeRegular, DesignIdeasRegular, LayerDiagonalRegular, PhoneLaptopRegular, PlayCircleRegular, RulerRegular, ShapeUnionRegular, WeatherMoonRegular,
+  ClipboardTextEditRegular, DocumentRegular, HourglassRegular, LightbulbRegular, MapRegular, MegaphoneLoudRegular, TextGrammarCheckmarkRegular,
   WarningRegular, WindowRegular, PanelRightExpandRegular, CompassNorthwestRegular, ChatEmptyRegular, AlertRegular, QuestionCircleRegular, WindowNewRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
 const base = 'Fundamentos · Base'
 const visual = 'Fundamentos · Visual'
+const experience = 'Fundamentos · Conteúdo e experiência'
 const basics = 'Básicos'
 const layout = 'Leiaute'
 const navigation = 'Navegação'
@@ -47,7 +49,7 @@ export const tdesign: DesignSystem = {
     { kind: 'start', name: 'Instalação', url: 'https://tdesign.tencent.com/react/getting-started' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/Tencent/tdesign-react' },
   ],
-  categories: [base, visual, basics, layout, navigation, forms, data, feedback],
+  categories: [base, visual, experience, basics, layout, navigation, forms, data, feedback],
   loadFrame: () => import('./Frame'),
   components: [
     page(base, 'principles', 'Princípios', CompassNorthwestRegular, 'Os quatro valores de design.'),
@@ -64,6 +66,13 @@ export const tdesign: DesignSystem = {
     page(visual, 'iconography', 'Ícones', IconsRegular, 'Linha de 2px.'),
     page(visual, 'motion', 'Movimento', PlayCircleRegular, 'Durações e curvas.'),
     page(visual, 'dark-mode', 'Modo escuro', WeatherMoonRegular, 'O mesmo CSS, outro tema.'),
+    page(experience, 'content', 'Escrita', TextGrammarCheckmarkRegular, 'Textos curtos e claros.'),
+    page(experience, 'navigation-pattern', 'Navegação', MapRegular, 'Onde estou e para onde vou.'),
+    page(experience, 'emptystates', 'Telas vazias', DocumentRegular, 'Sugerir o próximo passo.'),
+    page(experience, 'forms-pattern', 'Formulários', ClipboardTextEditRegular, 'Arranjos e controles.'),
+    page(experience, 'notifications', 'Avisos', MegaphoneLoudRegular, 'Qual aviso usar.'),
+    page(experience, 'loading-pattern', 'Espera', HourglassRegular, 'Giro, esqueleto ou barra.'),
+    page(experience, 'onboarding', 'Onboarding', LightbulbRegular, 'Apresentar passo a passo.'),
     entry(basics, 'button', 'Button', CursorClickRegular, 'Dispara uma ação.'),
     entry(basics, 'icon', 'Icon', IconsRegular, 'Os ícones do pacote próprio.'),
     entry(basics, 'link', 'Link', LinkRegular, 'Leva a outra página.'),

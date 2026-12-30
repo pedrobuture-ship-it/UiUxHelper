@@ -1,26 +1,11 @@
 import { Button, Guide, type GuideProps } from 'tdesign-react'
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { jsx, line, propTable, raw, str } from '../../code'
 import { bool, choice } from '../../controls'
 import type { ComponentDoc, Values } from '../../types'
 import { Usage } from '../../usage'
+import { useThemedGuide } from '../demo'
 import { example, lines } from '../kit'
-
-/** O Guide desenha direto no <body>, fora do quadro, e não aceita outro destino: os pedaços recebem o tema aqui. */
-function useThemedGuide(open: boolean, mode: string) {
-  useEffect(() => {
-    if (!open) return
-    const paint = () =>
-      document.querySelectorAll('body > [class*="t-guide"], body .t-guide__popup').forEach((el) => {
-        if (!el.classList.contains('tdf')) el.classList.add('tdf')
-        el.setAttribute('theme-mode', mode)
-      })
-    const observer = new MutationObserver(paint)
-    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] })
-    paint()
-    return () => observer.disconnect()
-  }, [open, mode])
-}
 
 function Demo({ values: v }: { values: Values }) {
   const [current, setCurrent] = useState(-1)
