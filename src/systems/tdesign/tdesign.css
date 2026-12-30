@@ -52,3 +52,5 @@
 .tdf .td-box { position: relative; width: min(440px, 100%); height: 220px; overflow: hidden; contain: layout; border: 1px dashed var(--td-component-border); border-radius: var(--td-radius-medium); }
 .tdf .td-scroll { position: relative; width: min(440px, 100%); height: 220px; overflow: auto; border: 1px dashed var(--td-component-border); border-radius: var(--td-radius-medium); }
 .tdf .td-block { display: grid; place-items: center; min-height: 40px; padding: 4px 8px; border-radius: var(--td-radius-default); background: var(--td-bg-color-component); }
+/* Amostras de tema dentro de uma página: um quadro pequeno, com os próprios tokens. */
+.tdf .tdf.td-sample { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: auto; min-height: 0; padding: 16px; border: 1px solid var(--td-component-stroke); border-radius: var(--td-radius-medium); }

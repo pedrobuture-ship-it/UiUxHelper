@@ -5,12 +5,13 @@ import {
   ColorRegular, CalendarLtrRegular, FormRegular, ClockRegular, ArrowUploadRegular,
   PersonCircleRegular, AlertBadgeRegular, CalendarMonthRegular, CardUiRegular, ChevronDownUpRegular, CommentRegular, TextBulletListRegular, MailInboxRegular, ImageRegular, ZoomInRegular, AppsListRegular, SpinnerIosRegular,
   DataBarHorizontalRegular, QrCodeRegular, StarRegular, DocumentOnePageRegular, DataTrendingRegular, SlideMultipleRegular, TableRegular, TagMultipleRegular, TimelineRegular, TooltipQuoteRegular, DropRegular,
-  AccessibilityRegular, BracesRegular, CodeRegular, DesignIdeasRegular,
+  AccessibilityRegular, BracesRegular, CodeRegular, DesignIdeasRegular, LayerDiagonalRegular, PhoneLaptopRegular, PlayCircleRegular, RulerRegular, ShapeUnionRegular, WeatherMoonRegular,
   WarningRegular, WindowRegular, PanelRightExpandRegular, CompassNorthwestRegular, ChatEmptyRegular, AlertRegular, QuestionCircleRegular, WindowNewRegular,
 } from '@fluentui/react-icons'
 import type { ComponentEntry, DesignSystem } from '../types'
 
 const base = 'Fundamentos · Base'
+const visual = 'Fundamentos · Visual'
 const basics = 'Básicos'
 const layout = 'Leiaute'
 const navigation = 'Navegação'
@@ -46,7 +47,7 @@ export const tdesign: DesignSystem = {
     { kind: 'start', name: 'Instalação', url: 'https://tdesign.tencent.com/react/getting-started' },
     { kind: 'repo', name: 'Código-fonte', url: 'https://github.com/Tencent/tdesign-react' },
   ],
-  categories: [base, basics, layout, navigation, forms, data, feedback],
+  categories: [base, visual, basics, layout, navigation, forms, data, feedback],
   loadFrame: () => import('./Frame'),
   components: [
     page(base, 'principles', 'Princípios', CompassNorthwestRegular, 'Os quatro valores de design.'),
@@ -54,6 +55,15 @@ export const tdesign: DesignSystem = {
     page(base, 'accessibility', 'Acessibilidade', AccessibilityRegular, 'O que a documentação pede.'),
     page(base, 'start-design', 'Começar: design', DesignIdeasRegular, 'Bibliotecas do Figma.'),
     page(base, 'start-develop', 'Começar: código', CodeRegular, 'Instalar e usar em React.'),
+    page(visual, 'color', 'Cor', ColorRegular, 'Paletas, papéis e estados.'),
+    page(visual, 'typography', 'Tipografia', TextFontSizeRegular, 'Fontes do sistema e a escala.'),
+    page(visual, 'spacing', 'Espaçamento', RulerRegular, 'Base de 8 e medidas.'),
+    page(visual, 'layout-pattern', 'Layout', PhoneLaptopRegular, 'Áreas, colunas e telas.'),
+    page(visual, 'shapes', 'Formas', ShapeUnionRegular, 'Raios e linhas.'),
+    page(visual, 'elevation', 'Elevação', LayerDiagonalRegular, 'Três níveis de sombra.'),
+    page(visual, 'iconography', 'Ícones', IconsRegular, 'Linha de 2px.'),
+    page(visual, 'motion', 'Movimento', PlayCircleRegular, 'Durações e curvas.'),
+    page(visual, 'dark-mode', 'Modo escuro', WeatherMoonRegular, 'O mesmo CSS, outro tema.'),
     entry(basics, 'button', 'Button', CursorClickRegular, 'Dispara uma ação.'),
     entry(basics, 'icon', 'Icon', IconsRegular, 'Os ícones do pacote próprio.'),
     entry(basics, 'link', 'Link', LinkRegular, 'Leva a outra página.'),
